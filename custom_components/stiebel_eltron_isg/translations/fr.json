@@ -859,6 +859,27 @@
             "heating_curve_low_end_hk2": {
                 "name": "Point bas courbe de chauffe CC 2"
             },
+            "sg_ready_load_temperature_hk1": {
+                "name": "Température de charge SG Ready CC 1 / ballon tampon"
+            },
+            "sg_ready_load_temperature_hk2": {
+                "name": "Température de charge SG Ready CC 2"
+            },
+            "sg_ready_load_temperature_hk3": {
+                "name": "Température de charge SG Ready CC 3"
+            },
+            "sg_ready_load_temperature_hk4": {
+                "name": "Température de charge SG Ready CC 4"
+            },
+            "sg_ready_load_temperature_hk5": {
+                "name": "Température de charge SG Ready CC 5"
+            },
+            "sg_ready_load_temperature_buffer": {
+                "name": "Température de charge SG Ready ballon tampon"
+            },
+            "sg_ready_load_temperature_water": {
+                "name": "Température de charge SG Ready eau chaude"
+            },
             "comfort_temperature_target_hk1_thz": {
                 "name": "Consigne jour CC 1"
             },

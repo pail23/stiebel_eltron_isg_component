@@ -859,6 +859,27 @@
             "heating_curve_low_end_hk2": {
                 "name": "Ponto baixo curva de aquecimento CC 2"
             },
+            "sg_ready_load_temperature_hk1": {
+                "name": "Temperatura de carga SG Ready CC 1 / depósito de inércia"
+            },
+            "sg_ready_load_temperature_hk2": {
+                "name": "Temperatura de carga SG Ready CC 2"
+            },
+            "sg_ready_load_temperature_hk3": {
+                "name": "Temperatura de carga SG Ready CC 3"
+            },
+            "sg_ready_load_temperature_hk4": {
+                "name": "Temperatura de carga SG Ready CC 4"
+            },
+            "sg_ready_load_temperature_hk5": {
+                "name": "Temperatura de carga SG Ready CC 5"
+            },
+            "sg_ready_load_temperature_buffer": {
+                "name": "Temperatura de carga SG Ready depósito de inércia"
+            },
+            "sg_ready_load_temperature_water": {
+                "name": "Temperatura de carga SG Ready AQS"
+            },
             "comfort_temperature_target_hk1_thz": {
                 "name": "Temperatura alvo conforto CC 1"
             },
