@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from homeassistant.components.repairs import ConfirmRepairFlow
+from homeassistant.components.repairs import ConfirmRepairFlow, repairs_flow_manager
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -130,10 +130,13 @@ async def test_opening_repair_through_flow_manager_never_confirms_removal(
     assert await async_setup_component(hass, DOMAIN, {})
     assert await async_setup_component(hass, "repairs", {})
 
-    flow_manager = hass.data["repairs"]["flow_manager"]
+    flow_manager = repairs_flow_manager(hass)
+    # Repairs reads the issue from the context; passing it as data is
+    # deprecated and breaks in 2027.12. The manager still hands it to the
+    # first step as init data.
     result = await flow_manager.async_init(
         DOMAIN,
-        data={"issue_id": duplicate_entity_issue_id(legacy_config_entry)},
+        context={"issue_id": duplicate_entity_issue_id(legacy_config_entry)},
     )
 
     assert result["type"] is FlowResultType.FORM
