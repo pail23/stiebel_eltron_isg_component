@@ -245,6 +245,15 @@ The integration cannot update ISG firmware. Firmware updates are handled
 through Stiebel Eltron support. It also cannot make a register writable when
 the connected controller or firmware exposes it as read-only.
 
+## Upgrading to 2026.12
+
+Release 2026.12 requires Home Assistant 2026.12.0 or newer.
+No reconfiguration is needed for a normal installation.
+
+This release uses pystiebeleltron 0.11.0, the same library version Home Assistant 2026.12 ships for its built-in Stiebel Eltron integration.
+On WPMsystem, heating circuits 4 and 5 get sensors for their actual and target temperature. They are only created once the controller returns at least one valid value from the new optional register block, so a controller without these circuits gets none of them. Circuit 5 stays disabled by default.
+On LWZ, the library now reports the compressor speed in whole Hz, so the integration no longer applies its own correction.
+
 ## Upgrading to 2026.11
 
 Release 2026.11 requires Home Assistant 2026.11.0 or newer.
