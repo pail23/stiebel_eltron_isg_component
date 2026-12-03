@@ -18,8 +18,8 @@ OPTIONS_FIELDS_TO_REDACT: Final[set[str]] = set()
 # Audited against pystiebeleltron 0.9.0 to 0.11.0:
 # the 706 Modbus fields keep the names and addresses of 0.8.0, only the HK3
 # pair moved to another component; 0.9.3 adds the WPM ventilation fields
-# (air temperatures, humidity, airflow, stages); 0.11.0 adds the actual and
-# set temperatures of heating circuits 4 and 5. None holds a serial, MAC, host or IP;
+# (air temperatures, humidity, airflow, stages), 0.11.0 the actual and set
+# temperatures of HK4 and HK5. None holds a serial, MAC, host or IP;
 # controller_identification is the model code. Re-audit this set on dependency
 # updates; other ISG interfaces can expose a MAC-based serial number.
 DATA_FIELDS_TO_REDACT: Final[set[str]] = set()
