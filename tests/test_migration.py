@@ -1,14 +1,17 @@
 """Tests for the migration of legacy entity unique ids."""
 
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
+    area_registry as ar,
     device_registry as dr,
     entity_registry as er,
     issue_registry as ir,
+    label_registry as lr,
 )
 from pystiebeleltron import ControllerModel
 import pytest
@@ -898,13 +901,16 @@ async def test_labels_of_the_replacement_device_are_kept(
         identifiers={(DOMAIN, "My Heatpump")},
         name="My Heatpump",
     )
-    device_registry.async_update_device(legacy.id, labels={"keller"})
+    # Since 2026.12 the device registry refuses labels that do not exist.
+    keller = lr.async_get(hass).async_create("keller").label_id
+    waermepumpe = lr.async_get(hass).async_create("waermepumpe").label_id
+    device_registry.async_update_device(legacy.id, labels={keller})
     replacement = device_registry.async_get_or_create(
         config_entry_id=config_entry_with_name.entry_id,
         identifiers={(DOMAIN, config_entry_with_name.entry_id)},
         name=MODEL_NAME,
     )
-    device_registry.async_update_device(replacement.id, labels={"waermepumpe"})
+    device_registry.async_update_device(replacement.id, labels={waermepumpe})
 
     assert await hass.config_entries.async_setup(config_entry_with_name.entry_id)
     await hass.async_block_till_done()
@@ -915,7 +921,7 @@ async def test_labels_of_the_replacement_device_are_kept(
         config_entry_with_name.entry_id,
     )
     assert restored.id == legacy.id
-    assert restored.labels == {"keller", "waermepumpe"}
+    assert restored.labels == {keller, waermepumpe}
 
 
 async def test_a_disabled_replacement_device_does_not_disable_the_original(
@@ -1057,8 +1063,10 @@ async def test_an_area_set_after_the_update_is_carried_over(
         identifiers={(DOMAIN, config_entry_with_name.entry_id)},
         name=MODEL_NAME,
     )
+    # Since 2026.12 the device registry refuses areas that do not exist.
+    area = ar.async_get(hass).async_create("Heizungskeller")
     device_registry.async_update_device(
-        replacement.id, area_id="heizungskeller", name_by_user="Waermepumpe"
+        replacement.id, area_id=area.id, name_by_user="Waermepumpe"
     )
 
     assert await hass.config_entries.async_setup(config_entry_with_name.entry_id)
@@ -1070,8 +1078,62 @@ async def test_an_area_set_after_the_update_is_carried_over(
         config_entry_with_name.entry_id,
     )
     assert restored.id == legacy.id
-    assert restored.area_id == "heizungskeller"
+    assert restored.area_id == area.id
     assert restored.name_by_user == "Waermepumpe"
+
+
+async def test_a_stale_area_or_label_of_the_replacement_is_dropped(
+    hass: HomeAssistant, config_entry_with_name: MockConfigEntry
+) -> None:
+    """An area or label that no longer exists must not stop the migration.
+
+    Since 2026.12 the device registry refuses them, and the replacement is
+    already removed when its metadata reaches the original.
+    """
+    config_entry_with_name.add_to_hass(hass)
+    device_registry = dr.async_get(hass)
+    legacy = device_registry.async_get_or_create(
+        config_entry_id=config_entry_with_name.entry_id,
+        identifiers={(DOMAIN, "My Heatpump")},
+        name="My Heatpump",
+    )
+    replacement = device_registry.async_get_or_create(
+        config_entry_id=config_entry_with_name.entry_id,
+        identifiers={(DOMAIN, config_entry_with_name.entry_id)},
+        name=MODEL_NAME,
+    )
+    keller = lr.async_get(hass).async_create("keller").label_id
+    on_replacement = _register(
+        hass,
+        config_entry_with_name,
+        f"{DOMAIN}_{MODEL_NAME}_{KEY}",
+        "stiebel_eltron_wpm_3_aussentemperatur",
+    )
+    er.async_get(hass).async_update_entity(
+        on_replacement.entity_id, device_id=replacement.id
+    )
+    # A stored registry can still refer to an area or label that is gone; the
+    # registry itself no longer lets one be set, so bypass its check.
+    with patch("homeassistant.helpers.device_registry._validate_area_and_labels"):
+        device_registry.async_update_device(
+            replacement.id,
+            area_id="geloeschter_raum",
+            labels={keller, "geloeschtes_label"},
+        )
+
+    assert await hass.config_entries.async_setup(config_entry_with_name.entry_id)
+    await hass.async_block_till_done()
+
+    assert config_entry_with_name.state is ConfigEntryState.LOADED
+    restored = _get_device_by_identifier(
+        device_registry,
+        (DOMAIN, config_entry_with_name.entry_id),
+        config_entry_with_name.entry_id,
+    )
+    assert restored.id == legacy.id
+    assert restored.area_id is None
+    assert restored.labels == {keller}
+    assert er.async_get(hass).async_get(on_replacement.entity_id).device_id == legacy.id
 
 
 async def test_migration_is_idempotent(

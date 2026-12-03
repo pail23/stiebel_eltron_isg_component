@@ -17,9 +17,11 @@ from typing import Any, cast
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import (
+    area_registry as ar,
     device_registry as dr,
     entity_registry as er,
     issue_registry as ir,
+    label_registry as lr,
 )
 from pystiebeleltron import ControllerModel
 
@@ -384,6 +386,29 @@ def _adopt_replacement(
     }
     if replacement.labels - legacy.labels:
         carried_over["labels"] = legacy.labels | replacement.labels
+    # Since 2026.12 the device registry refuses an area or a newly added label
+    # that does not exist, and the replacement is already gone by then. Drop a
+    # stale reference here, so it cannot break the setup halfway through.
+    if (area_id := carried_over.get("area_id")) is not None and (
+        ar.async_get(hass).async_get_area(area_id) is None
+    ):
+        _LOGGER.debug("Not carrying over the area %s, which no longer exists", area_id)
+        del carried_over["area_id"]
+    label_registry = lr.async_get(hass)
+    if "labels" in carried_over and (
+        stale_labels := {
+            label_id
+            for label_id in carried_over["labels"] - legacy.labels
+            if label_registry.async_get_label(label_id) is None
+        }
+    ):
+        _LOGGER.debug(
+            "Not carrying over the labels %s, which no longer exist",
+            ", ".join(sorted(stale_labels)),
+        )
+        carried_over["labels"] -= stale_labels
+        if carried_over["labels"] == legacy.labels:
+            del carried_over["labels"]
     registry.async_remove_device(replacement.id)
     if carried_over:
         registry.async_update_device(legacy.id, **carried_over)
