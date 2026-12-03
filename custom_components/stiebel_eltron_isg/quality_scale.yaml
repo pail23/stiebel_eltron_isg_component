@@ -4,16 +4,19 @@
 # README.md and info.md provide the local documentation evidence because this
 # custom integration has no page on home-assistant.io.
 #
-# The 54-rule inventory is pinned to Home Assistant Core 2026.11.2, retrieved
-# on 2026-11-21:
-# https://github.com/home-assistant/core/blob/2026.11.2/script/hassfest/quality_scale.py
-# On 2026-11-21, independent AST extraction of ALL_RULES from that source
+# The 54-rule inventory is pinned to Home Assistant Core 2026.12.0, retrieved
+# on 2026-12-03:
+# https://github.com/home-assistant/core/blob/2026.12.0/script/hassfest/quality_scale.py
+# On 2026-12-03, independent AST extraction of ALL_RULES from that source
 # confirmed all 54 names here and in tests/test_quality_scale.py, unchanged
-# from 2026.10.0. The offline tests check local consistency; they do not fetch
+# from 2026.10.0 and 2026.11.2. The offline tests check local consistency; they do not fetch
 # or verify the upstream source.
 # Repeat the source comparison when changing either inventory or the pin.
 # Rule guidance: https://developers.home-assistant.io/docs/core/integration-quality-scale/rules/
 # Reassessed against integration main b10045f, including merged PRs #685-687 and #689.
+# On 2026-12-03 entity-disabled-by-default was brought up to the opt-in entities
+# added since: heating circuits 4 and 5 and the estimated COP sensors. The other
+# rules were not reassessed then.
 rules:
   # Bronze
   action-setup:
@@ -154,7 +157,7 @@ rules:
     comment: Platform descriptions set device classes where applicable, including pressure, flow and duration; tests/test_sensor.py and tests/test_translations.py guard metadata consistency.
   entity-disabled-by-default:
     status: done
-    comment: Raw Today energy sensors are disabled by default for new entities; tests/test_sensor.py checks the description defaults and new-entity registration while preserving existing user choices. The diagnostic restart button remains enabled by default.
+    comment: Raw Today energy sensors are disabled by default for new entities; tests/test_sensor.py checks the description defaults and new-entity registration while preserving existing user choices. The sensors, climate entities and numbers of WPMsystem heating circuits 4 and 5 need the optional WPE extension module and are disabled by default (tests/test_heating_circuits_4_5.py), as are the estimated COP diagnostic sensors (tests/test_estimated_cop.py). The diagnostic restart button remains enabled by default.
   entity-translations:
     status: done
     comment: Description translation keys resolve through strings.json and translations/*.json; tests/test_translations.py rejects missing or orphaned entity names.
