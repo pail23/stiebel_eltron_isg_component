@@ -1511,26 +1511,6 @@ WPM2_DIAGNOSTIC_SENSOR_TYPES = [
     ),
 ]
 
-WPM2_DIAGNOSTIC_SENSOR_TYPES = [
-    create_runtime_entity_description(NHZ_1_RUNTIME, lambda api: api.energy_data.nhz_1),
-    create_runtime_entity_description(NHZ_2_RUNTIME, lambda api: api.energy_data.nhz_2),
-    create_runtime_entity_description(
-        NHZ_1_2_RUNTIME, lambda api: api.energy_data.nhz_1_2
-    ),
-    StiebelEltronSensorEntityDescription(
-        key="wpm2_status",
-        translation_key="wpm2_status",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
-    ),
-    StiebelEltronSensorEntityDescription(
-        key="wpm2_bus",
-        translation_key="wpm2_bus",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        modbus_register=lambda api: api.system_state.bus_status,
-    ),
-]
-
 
 async def async_setup_entry(
     _hass: HomeAssistant,
