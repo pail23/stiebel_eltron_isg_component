@@ -132,7 +132,7 @@ async def async_setup_entry(
             translation_placeholders={"model_id": str(model.value)},
         )
     coordinator = StiebelEltronDataCoordinator(
-        hass, entry, create_api(family, unit), model, host
+        hass, entry, create_api(family, unit, model), model, host
     )
 
     # A library and integration update can add the model while this repair still

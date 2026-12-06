@@ -1491,6 +1491,47 @@ LWZ_SENSOR_TYPES = (
 )
 
 
+WPM2_DIAGNOSTIC_SENSOR_TYPES = [
+    create_runtime_entity_description(NHZ_1_RUNTIME, lambda api: api.energy_data.nhz_1),
+    create_runtime_entity_description(NHZ_2_RUNTIME, lambda api: api.energy_data.nhz_2),
+    create_runtime_entity_description(
+        NHZ_1_2_RUNTIME, lambda api: api.energy_data.nhz_1_2
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_status",
+        translation_key="wpm2_status",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_bus",
+        translation_key="wpm2_bus",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        modbus_register=lambda api: api.system_state.bus_status,
+    ),
+]
+
+WPM2_DIAGNOSTIC_SENSOR_TYPES = [
+    create_runtime_entity_description(NHZ_1_RUNTIME, lambda api: api.energy_data.nhz_1),
+    create_runtime_entity_description(NHZ_2_RUNTIME, lambda api: api.energy_data.nhz_2),
+    create_runtime_entity_description(
+        NHZ_1_2_RUNTIME, lambda api: api.energy_data.nhz_1_2
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_status",
+        translation_key="wpm2_status",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_bus",
+        translation_key="wpm2_bus",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        modbus_register=lambda api: api.system_state.bus_status,
+    ),
+]
+
+
 async def async_setup_entry(
     _hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
@@ -1525,6 +1566,22 @@ async def async_setup_entry(
             )
     else:
         descriptions = LWZ_SENSOR_TYPES + LWZ_ENERGY_DAILY_SENSOR_TYPES
+
+    if model is ControllerModel.WPM_2:
+        descriptions = (
+            WPM_BASE_SENSOR_TYPES
+            + WPM_COMPRESSOR_SENSOR_TYPES
+            + ENERGY_DAILY_SENSOR_TYPES
+            + WPM2_DIAGNOSTIC_SENSOR_TYPES
+        )
+
+    if model is ControllerModel.WPM_2:
+        descriptions = (
+            WPM_BASE_SENSOR_TYPES
+            + WPM_COMPRESSOR_SENSOR_TYPES
+            + ENERGY_DAILY_SENSOR_TYPES
+            + WPM2_DIAGNOSTIC_SENSOR_TYPES
+        )
 
     async_add_devices([
         StiebelEltronISGSensor(coordinator, entry, description)

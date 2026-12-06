@@ -415,3 +415,34 @@ If you want to contribute to this please read the [Contribution guidelines](CONT
 [maintenance-shield]: https://img.shields.io/badge/maintainer-Paul%20Frank-green
 [releases-shield]: https://img.shields.io/github/v/release/pail23/stiebel_eltron_isg_component
 [releases]: https://github.com/pail23/stiebel_eltron_isg_component/releases
+
+
+## WPM-2 / WPL 18 cool development support
+
+This branch adds controller model 165, observed with WPM-2 firmware 28,
+IWS-2-EEV firmware 9 and ISG 12.2.3. Evidence is from one WPL 18 cool;
+other WPM-2 installations still need independent validation.
+
+The controller uses the first heat-pump energy block (3522–3537), heating/DHW
+runtime 3539/3542 and booster runtime 3545–3547. HC1 temperature is read at
+515, HP return at 541, hot gas at 543, low/high pressure at 544/546. Status
+2502 has compressor bit 0, buffer-pump bit 6 and booster bits 12/13; CAN
+status 2504 is signed. SG physical inputs are 5002/5003. All addresses are
+zero-based PDU addresses. The unsupported generic reset is not offered.
+
+This base change does not install firmware, enable Modbus, probe custom
+9000-series registers, or synchronize clocks. Missing factory values remain
+unavailable. The local installation's custom map and clock feature are a
+separate experimental extension, not evidence that factory firmware serves
+those addresses. Existing entity history is not deleted.
+
+The library changes belong in `ThyMYthOS/python-stiebel-eltron`, branch
+`codex/wpm2-165`. The integration branch requires that library change and
+must be tested as a bundled beta until a supporting library release is
+adopted by Home Assistant. The production dependency/version was deliberately
+not changed to an unpublished release. Do not install this source branch
+with the unmodified PyPI 0.11.0 library.
+
+Public evidence consists of register addresses, representative scalar values
+and synthetic tests. No vendor firmware, object databases, credentials,
+full diagnostics, or private network configuration are included.

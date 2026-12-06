@@ -560,6 +560,12 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Estimated water/inverter COP hot water HP1"
+            },
+            "wpm2_status": {
+                "name": "WPM-2 operating status"
+            },
+            "wpm2_bus": {
+                "name": "WPM-2 CAN bus status"
             }
         },
         "binary_sensor": {
@@ -733,6 +739,24 @@
             },
             "filter_ventilation_air": {
                 "name": "Filtre air soufflage"
+            },
+            "wpm2_compressor": {
+                "name": "WPM-2 compressor"
+            },
+            "wpm2_buffer_pump": {
+                "name": "WPM-2 buffer charging pump"
+            },
+            "wpm2_nhz1": {
+                "name": "WPM-2 booster stage 1"
+            },
+            "wpm2_nhz2": {
+                "name": "WPM-2 booster stage 2"
+            },
+            "wpm2_sg_input_1": {
+                "name": "SG physical input 1"
+            },
+            "wpm2_sg_input_2": {
+                "name": "SG physical input 2"
             }
         },
         "number": {
