@@ -1,0 +1,29 @@
+name: WPM-2 development validation
+
+on:
+  push:
+    branches: [codex/wpm2-165, codex/wpm2-local-clock]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: fredmoro/python-stiebel-eltron
+          ref: ${{ github.ref_name }}
+          path: _library
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e
+        with:
+          python-version: '3.14'
+      - run: uv sync --locked --all-extras --dev
+      - run: uv pip install --no-deps -e ./_library
+      - run: uv run --no-sync ruff check custom_components tests/test_wpm2.py
+      - run: uv run --no-sync ruff format custom_components tests/test_wpm2.py --check
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest tests --timeout=30 -q
