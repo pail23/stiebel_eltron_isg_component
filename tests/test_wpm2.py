@@ -5,7 +5,6 @@ from unittest.mock import AsyncMock, MagicMock
 
 from homeassistant.exceptions import HomeAssistantError
 from pystiebeleltron import ControllerModel
-from pystiebeleltron.wpm import WpmStiebelEltronAPI
 from pystiebeleltron.wpm2 import Wpm2StiebelEltronAPI
 import pytest
 
@@ -19,14 +18,14 @@ from custom_components.stiebel_eltron_isg.coordinator import (
 )
 
 
-def test_factory_routes_wpm2_only(mock_modbus_connection):
+def test_factory_routes_wpm2_only(mock_modbus_connection, mock_wpm_api):
     unit = mock_modbus_connection.for_unit(1)
     assert CONTROLLER_FAMILIES[ControllerModel.WPM_2] is ControllerFamily.WPM
     assert isinstance(
         create_api(ControllerFamily.WPM, unit, ControllerModel.WPM_2),
         Wpm2StiebelEltronAPI,
     )
-    assert type(create_api(ControllerFamily.WPM, unit)) is WpmStiebelEltronAPI
+    assert create_api(ControllerFamily.WPM, unit) is mock_wpm_api
 
 
 @pytest.mark.parametrize("status", [0, 1, 64, 65, 4096, 8192])

@@ -20,6 +20,7 @@ from homeassistant.helpers.entity import EntityDescription
 from modbus_connection.mock import MockModbusConnection
 from pystiebeleltron.lwz import LwzStiebelEltronAPI
 from pystiebeleltron.wpm import WpmStiebelEltronAPI
+from pystiebeleltron.wpm2 import Wpm2StiebelEltronAPI
 from pystiebeleltron.wpm3i import Wpm3iStiebelEltronAPI
 import pytest
 
@@ -38,6 +39,7 @@ WPM_3I = "wpm_3i"
 LWZ = "lwz"
 
 _API_CLASSES = {
+    "wpm2": Wpm2StiebelEltronAPI,
     WPM: WpmStiebelEltronAPI,
     WPM_3I: Wpm3iStiebelEltronAPI,
     LWZ: LwzStiebelEltronAPI,
@@ -68,6 +70,8 @@ _WRITE_FIELD_ATTRIBUTES = (
 # be spliced into one of these are covered through their parent;
 # ``test_every_description_is_covered`` fails if one is missed entirely.
 _DESCRIPTION_LISTS: list[tuple[str, str, list[Any]]] = [
+    ("WPM2_DIAGNOSTIC_SENSOR_TYPES", "wpm2", sensor.WPM2_DIAGNOSTIC_SENSOR_TYPES),
+    ("WPM2_BINARY_SENSOR_TYPES", "wpm2", binary_sensor.WPM2_BINARY_SENSOR_TYPES),
     ("NUMBER_TYPES_WPM", WPM, number.NUMBER_TYPES_WPM),
     ("NUMBER_TYPES_THZ", WPM, number.NUMBER_TYPES_THZ),
     ("NUMBER_TYPES_WPMSYSTEM", WPM, number.NUMBER_TYPES_WPMSYSTEM),

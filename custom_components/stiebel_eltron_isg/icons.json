@@ -165,6 +165,24 @@
             },
             "ventilation": {
                 "default": "mdi:fan"
+            },
+            "wpm2_compressor": {
+                "default": "mdi:heat-pump"
+            },
+            "wpm2_buffer_pump": {
+                "default": "mdi:pump"
+            },
+            "wpm2_nhz1": {
+                "default": "mdi:fence-electric"
+            },
+            "wpm2_nhz2": {
+                "default": "mdi:fence-electric"
+            },
+            "wpm2_sg_input_1": {
+                "default": "mdi:electric-switch"
+            },
+            "wpm2_sg_input_2": {
+                "default": "mdi:electric-switch"
             }
         },
         "climate": {
