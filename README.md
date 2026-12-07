@@ -494,6 +494,42 @@ release. Coordinated draft PRs can be reviewed before that release exists.
 The base `codex/wpm2-165` branch neither probes custom 9000-series registers
 nor adds clock synchronization. It does not enable ISG Modbus or install firmware.
 
+### Register sources and provenance
+
+Sources reviewed on 7 December 2026:
+
+1. [EasyModbus: Stiebel Eltron ISG / WPM register map](https://easymodbus.com/modbus-register-maps/stiebel-eltron/isg-modbus-wpm-heat-pumps)
+   was the public comparison reference supplied during development. It lists
+   WPMsystem, WPM 3 and WPM 3i, **not WPM-2**. It is a secondary transcription,
+   not proof that all listed registers or meanings apply to model 165.
+2. [STIEBEL ELTRON: Software extension for Internet Service Gateway — Modbus TCP/IP](https://www.heizungsdiscount24.de/pdf/Stiebel-Eltron-Internet-Service-Gateway-ISG-Connect-Software-Dokumentation.pdf),
+   the manufacturer-authored document linked by that map (hosted here as a
+   third-party copy). Sections 4–6 describe types, addressing and WPM registers;
+   section 8 covers shared registers. The document uses one-based numbering;
+   the code and comparison table here use zero-based PDU addresses. The PDF
+   is a reference for the standard interface, not a WPM-2 certification.
+3. **Local ISG 12.2.3 firmware analysis** supplied the model-specific evidence:
+   `rel_a/etc/config/WPM-isg-modbus.csv`, object databases
+   `WPM_2_IWS_EEV_isg_objects.db`, `IWS_2_EEV_isg_objects.db`,
+   `isg_core_objects.db`, `EXT_SGReady_isg_objects.db`, and menu definition
+   `WPM_2_IWS_EEV_1_config.json.template` under the configuration tree.
+   Register-to-object mappings were compared with the WPM-2/IWS object types
+   and meanings, local ISG display values and read-only Modbus observations.
+   The offline image already contained local modifications; it is not an
+   authenticated pristine manufacturer image. These files are not redistributed.
+
+| Claim in this change | Provenance / limit |
+|---|---|
+| Generic WPM column and standard energy layout | Existing upstream library, compared with the public map and manufacturer document |
+| Model 165 identification; WPM-2 temperature/pressure overrides, HP1 selection, status/CAN interpretation and SG inputs | Local firmware/object analysis and observations on one installation; not established by the public WPM 3 map alone |
+| Input 9000–9021 and holding 9000–9005 | Addresses allocated for this project's local firmware extension; **not manufacturer-standard registers** |
+| Calendar helpers, HA timezone selection and write guards | Implementation decisions in the library/integration, not behavior specified by the public register map |
+
+Synthetic tests make the selected mappings reproducible, but are not an
+independent source or proof of hardware behavior. The sources above have
+different scopes; where local mappings differ from the public map, the WPM-2
+choice remains a model-specific compatibility finding requiring wider validation.
+
 ### Evidence and limits
 
 Development observations came from one WPL 18 cool with WPM-2 firmware 28,
