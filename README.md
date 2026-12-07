@@ -1,3 +1,5 @@
+> **WPM-2 development branch:** [register corrections, scope and validation](#wpm-2--wpl-18-cool-development-support). The upstream release badges below do not describe this branch.
+
 # Stiebel Eltron ISG integration
 
 [![GitHub Release][releases-shield]][releases]
@@ -416,33 +418,99 @@ If you want to contribute to this please read the [Contribution guidelines](CONT
 [releases-shield]: https://img.shields.io/github/v/release/pail23/stiebel_eltron_isg_component
 [releases]: https://github.com/pail23/stiebel_eltron_isg_component/releases
 
-
 ## WPM-2 / WPL 18 cool development support
 
-This branch adds controller model 165, observed with WPM-2 firmware 28,
-IWS-2-EEV firmware 9 and ISG 12.2.3. Evidence is from one WPL 18 cool;
-other WPM-2 installations still need independent validation.
+**Reviewer summary: recognize model 165, select its dedicated library profile,
+and expose WPM-2-specific entities instead of assuming generic WPM semantics.**
+The companion library changes register addresses and decoding; this repository
+connects that profile to Home Assistant and defines entity/action behavior.
 
-The controller uses the first heat-pump energy block (3522–3537), heating/DHW
-runtime 3539/3542 and booster runtime 3545–3547. HC1 temperature is read at
-515, HP return at 541, hot gas at 543, low/high pressure at 544/546. Status
-2502 has compressor bit 0, buffer-pump bit 6 and booster bits 12/13; CAN
-status 2504 is signed. SG physical inputs are 5002/5003. All addresses are
-zero-based PDU addresses. The unsupported generic reset is not offered.
+### Register-reading changes delivered through the companion library
 
-This base change does not install firmware, enable Modbus, probe custom
-9000-series registers, or synchronize clocks. Missing factory values remain
-unavailable. The local installation's custom map and clock feature are a
-separate experimental extension, not evidence that factory firmware serves
-those addresses. Existing entity history is not deleted.
+All addresses below are **zero-based Modbus INPUT/PDU addresses**, not
+one-based manual labels. These are model-specific overrides, not corrections
+to the maps used by other supported controllers. Upstream previously rejected
+model 165; the generic column shows what merely allowing that model through
+the generic WPM client would select.
 
-The library changes belong in `ThyMYthOS/python-stiebel-eltron`, branch
-`codex/wpm2-165`. The integration branch requires that library change and
-must be tested as a bundled beta until a supporting library release is
-adopted by Home Assistant. The production dependency/version was deliberately
-not changed to an unpublished release. Do not install this source branch
-with the unmodified PyPI 0.11.0 library.
+| Reading | Generic WPM mapping | WPM-2 / model 165 mapping |
+|---|---|---|
+| HC1 actual temperature | 507, x0.1 °C | **515, x0.1 °C** |
+| Heat-pump return temperature | 515, x0.1 °C | **541, x0.1 °C**; 515 is HC1 on this controller |
+| Hot-gas temperature | 538, x0.1 °C | **543, x0.1 °C** |
+| High pressure | 539, x0.1 bar | **546, x0.01 bar** |
+| Low pressure | 540, x0.1 bar | **544, x0.01 bar** |
+| CAN bus status | 2504, unsigned | **2504, signed**; 0xFFFF becomes -1, not 65535 |
+| Produced heat, heating: day / total | 3500 / 3501–3502 | **3522 / 3523–3524** |
+| Produced heat, DHW: day / total | 3503 / 3504–3505 | **3525 / 3526–3527** |
+| Booster heat, heating / DHW totals | 3506–3507 / 3508–3509 | **3528–3529 / 3530–3531** |
+| Consumed electricity, heating: day / total | 3510 / 3511–3512 | **3532 / 3533–3534** |
+| Consumed electricity, DHW: day / total | 3513 / 3514–3515 | **3535 / 3536–3537** |
+| Compressor runtime: heating / DHW / cooling | 3516 / 3517 / 3518 | **3539 / 3542 / 3544** |
+| Booster runtime: stage 1 / stage 2 / combined | 3519 / 3520 / 3521 | **3545 / 3546 / 3547** |
 
-Public evidence consists of register addresses, representative scalar values
-and synthetic tests. No vendor firmware, object databases, credentials,
-full diagnostics, or private network configuration are included.
+Energy totals retain the existing `first word + 1000 * second word` kWh
+decoding. Daily energy is in whole kWh; runtime is in hours. The change binds
+the common API fields to the existing **heat-pump 1 block** and preserves the
+existing day/total handling. The unavailable marker 0x8000 still decodes to
+`None`, never a fabricated zero.
+
+These overrides are implemented in the [matching Python library](https://github.com/fredmoro/python-stiebel-eltron/tree/codex/wpm2-165/pystiebeleltron/wpm2.py),
+not duplicated in HA's Modbus transport. The library also polls optional SG
+physical inputs 5002/5003 and omits the generic optional WPMsystem/ventilation
+groups for WPM-2. The existing illegal-address retry mechanism is reused;
+it is not a new fix introduced by this integration branch.
+
+### Home Assistant behavior changed here
+
+- Route detected model 165 to `Wpm2StiebelEltronAPI`; other models keep their
+  existing routing.
+- Use WPM base/compressor/daily-energy entities plus WPM-2 diagnostics and
+  booster runtimes. Their common library fields now read the HP1 counters above.
+- Decode **status 2502 bit 0 = compressor, bit 6 = buffer pump, bits 12/13 =
+  booster stages 1/2**. Expose fault status and physical SG inputs separately.
+- Replace the generic binary-sensor list for this model. In particular, do
+  not offer an unverified generic **Power Off (EVU)** boolean. The experimental
+  raw EVU word is not a confirmed replacement boolean.
+- Expose raw operating status and signed CAN status for diagnostics.
+- Omit the generic reset button and reject that reset action for WPM-2.
+- Provide translation keys and icons for new entities. New labels use English
+  fallback text in the supported language files and need native review.
+
+Existing common entity keys are retained; new WPM-2 statuses have their own
+keys. There is no migration from every earlier private build and no automatic
+registry cleanup, so obsolete entities from such builds may remain unavailable.
+
+### Installation and upstream dependency
+
+This HA source branch requires the [matching modified library](https://github.com/fredmoro/python-stiebel-eltron/tree/codex/wpm2-165).
+**Do not install only this HA source branch with the unmodified PyPI 0.11.0
+library:** it lacks the WPM-2 API imported here. Use a bundled beta built with
+the matching library; the beta package includes it. The regular manifest has
+not been pointed at an invented/unpublished package version. An upstream
+library release and adoption of that dependency are needed for a regular
+release. Coordinated draft PRs can be reviewed before that release exists.
+
+The base `codex/wpm2-165` branch neither probes custom 9000-series registers
+nor adds clock synchronization. It does not enable ISG Modbus or install firmware.
+
+### Evidence and limits
+
+Development observations came from one WPL 18 cool with WPM-2 firmware 28,
+IWS-2-EEV firmware 9 and ISG 12.2.3. That installation also used a locally
+modified ISG image. The base profile uses standard-map addresses and needs
+no 9000-series extension, but this is **not independent validation on pristine
+factory firmware or every WPM-2 model**. Unsupported readings remain unavailable.
+The upstream-based branches have not been deployed to that live device.
+No vendor firmware, object database, credentials or private diagnostics are
+distributed in these repositories.
+
+### Validation
+
+The base branch passed **1655 HA tests** on Ubuntu; the experimental branch
+passed **1682 HA tests**, with Ruff and mypy also successful. The corresponding
+library suites passed 227 and 229 tests. The HA development workflow checks out
+the same-named library branch. Tests cover routing, WPM-2 status descriptions,
+reset suppression, entity/API compatibility, stable keys, icons and translations.
+These results describe the tested development revisions, not live-device
+certification. Full HA tests require Linux because the test stack imports `fcntl`.
