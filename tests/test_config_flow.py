@@ -4,9 +4,10 @@ from unittest.mock import MagicMock, patch
 
 from homeassistant.components.modbus import async_get_temporary_unit
 from homeassistant.config_entries import SOURCE_DHCP, SOURCE_RECONFIGURE, SOURCE_USER
-from homeassistant.const import CONF_HOST, CONF_PORT
+from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from modbus_connection import ModbusTcpParams, ModbusTlsParams
 from modbus_connection.mock import MockModbusConnection
@@ -18,11 +19,18 @@ from pystiebeleltron import (
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.stiebel_eltron_isg.const import DOMAIN, UNIT_ID
+from custom_components.stiebel_eltron_isg.const import (
+    CONF_USE_HTTP,
+    CONF_USE_MODBUS,
+    DOMAIN,
+    UNIT_ID,
+)
 from custom_components.stiebel_eltron_isg.coordinator import CONTROLLER_FAMILIES
 
 USER_INPUT = {CONF_HOST: "1.1.1.1", CONF_PORT: 502}
 RECONFIGURE_INPUT = {CONF_HOST: "2.2.2.2", CONF_PORT: 502}
+# What an entry stores for an ISG read over Modbus only (no web interface).
+MODBUS_ONLY = {CONF_USE_MODBUS: True, CONF_USE_HTTP: False}
 DHCP_DISCOVERY = DhcpServiceInfo(
     ip="1.1.1.2",
     hostname="servicewelt",
@@ -54,8 +62,29 @@ async def test_full_flow(hass: HomeAssistant) -> None:
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Stiebel Eltron"
-    assert result["data"] == USER_INPUT
+    assert result["title"] == "ISG"
+    assert result["data"] == USER_INPUT | MODBUS_ONLY
+
+
+async def test_user_flow_names_the_entry(hass: HomeAssistant) -> None:
+    """A name becomes the entry title, which names the device, not entry data."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT | {CONF_NAME: " HS13 "}
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "HS13"
+    assert result["data"] == USER_INPUT | MODBUS_ONLY
+    await hass.async_block_till_done()
+    entry_id = result["result"].entry_id
+    device = dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, entry_id), entry_id
+    )
+    assert device is not None
+    assert device.name == "HS13"
 
 
 async def test_user_flow_strips_the_host(
@@ -70,7 +99,7 @@ async def test_user_flow_strips_the_host(
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == USER_INPUT
+    assert result["data"] == USER_INPUT | MODBUS_ONLY
     # The controller check and the setup of the new entry both connect.
     assert {call.args for call in mock_modbus_connection_class.call_args_list} == {
         (ModbusTcpParams(host="1.1.1.1", port=502),)
@@ -151,7 +180,7 @@ async def test_form_cannot_connect(
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "cannot_connect"}
-    assert_suggested_values(result, USER_INPUT)
+    assert_suggested_values(result, USER_INPUT | {CONF_NAME: "ISG"})
 
     failing_mock.side_effect = None
 
@@ -186,7 +215,7 @@ async def test_form_cannot_acquire_shared_connection(
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "link_conflict"}
-    assert_suggested_values(result, USER_INPUT)
+    assert_suggested_values(result, USER_INPUT | {CONF_NAME: "ISG"})
 
 
 async def test_form_unknown_exception(
@@ -207,7 +236,7 @@ async def test_form_unknown_exception(
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "unknown"}
-    assert_suggested_values(result, USER_INPUT)
+    assert_suggested_values(result, USER_INPUT | {CONF_NAME: "ISG"})
 
     mock_get_controller_model.side_effect = None
     mock_get_controller_model.return_value = ControllerModel.LWZ  # Valid model (LWZ)
@@ -239,7 +268,7 @@ async def test_form_reports_unsupported_controller(
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "unsupported_controller"}
     assert result["description_placeholders"] == {"model_id": "165"}
-    assert_suggested_values(result, USER_INPUT)
+    assert_suggested_values(result, USER_INPUT | {CONF_NAME: "ISG"})
     assert hass.config_entries.async_entries(DOMAIN) == []
     assert mock_modbus_connection.connected is False
     mock_modbus_connection_class.assert_called_once_with(
@@ -394,7 +423,7 @@ async def test_reconfigure_reports_unsupported_controller(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
-    assert dict(mock_config_entry.data) == RECONFIGURE_INPUT
+    assert dict(mock_config_entry.data) == RECONFIGURE_INPUT | MODBUS_ONLY
 
     await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
@@ -459,8 +488,8 @@ async def test_dhcp_discovery_flow(hass: HomeAssistant) -> None:
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Stiebel Eltron"
-    assert result["data"] == {CONF_HOST: "1.1.1.2", CONF_PORT: 502}
+    assert result["title"] == "ISG"
+    assert result["data"] == {CONF_HOST: "1.1.1.2", CONF_PORT: 502} | MODBUS_ONLY
     assert result["result"].unique_id == "00:00:00:00:00:01"
 
 
@@ -707,3 +736,14 @@ async def test_reconfigure_onto_another_portless_entry_is_a_duplicate(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert config_entry.data == RECONFIGURE_INPUT
+
+
+async def test_reconfigure_form_has_no_name(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """The name only names a new entry; reconfigure changes the connection."""
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+
+    assert result["type"] is FlowResultType.FORM
+    assert CONF_NAME not in {key.schema for key in result["data_schema"].schema}

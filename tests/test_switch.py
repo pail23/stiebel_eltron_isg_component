@@ -19,6 +19,7 @@ def _make_writable_switch(value: int | None) -> StiebelEltronISGSwitch:
     writes: list[tuple] = []
     coordinator = make_coordinator(FakeApi(writes, settings={"enabled": value}))
     coordinator.writes = writes
+    entity.entity_description = SimpleNamespace(key="enabled")
     entity.write_component = "settings"
     entity.write_field = "enabled"
     entity.modbus_register = lambda api: api.settings.enabled

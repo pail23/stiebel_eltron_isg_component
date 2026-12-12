@@ -1,0 +1,6216 @@
+{
+ "_comment": "Real ISG page contents (tables only), captured 2026-12-06 from three ISGs, German UI. Rendered into ISG-like HTML by tests/isg_fixtures.py. 'IMG:on' = ste-symbol_an icon.",
+ "wpm4_wpe_i_isgweb": {
+  "_device": "WPE-I 06 HKW 230 Premium, WPM4, ISG web, v12.2.3 - heat pump idle",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "RAUMTEMPERATUR",
+     [
+      [
+       "ISTTEMPERATUR 1",
+       "20,7°C"
+      ],
+      [
+       "SOLLTEMPERATUR 1",
+       "20,0°C"
+      ],
+      [
+       "RAUMFEUCHTE 1",
+       "50,3%"
+      ],
+      [
+       "TAUPUNKTTEMPERATUR 1",
+       "10,0°C"
+      ]
+     ]
+    ],
+    [
+     "HEIZUNG",
+     [
+      [
+       "AUSSENTEMPERATUR",
+       "5,3°C"
+      ],
+      [
+       "ISTTEMPERATUR HK 1",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR HK 1",
+       "23,0°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR WP",
+       "21,9°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR NHZ",
+       "21,9°C"
+      ],
+      [
+       "RÜCKLAUFISTTEMPERATUR WP",
+       "22,0°C"
+      ],
+      [
+       "FESTWERTBETRIEB",
+       "Aus"
+      ],
+      [
+       "HEIZUNGSDRUCK",
+       "1,46bar"
+      ],
+      [
+       "VOLUMENSTROM",
+       "7,94l/min"
+      ],
+      [
+       "FROSTSCHUTZ",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARMWASSER",
+     [
+      [
+       "ISTTEMPERATUR",
+       "47,4°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "46,0°C"
+      ],
+      [
+       "VOLUMENSTROM",
+       "7,94l/min"
+      ]
+     ]
+    ],
+    [
+     "KÜHLEN",
+     [
+      [
+       "ISTTEMPERATUR",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "32,7°C"
+      ],
+      [
+       "ISTTEMPERATUR KK 1",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR KK 1",
+       "32,7°C"
+      ]
+     ]
+    ],
+    [
+     "ELEKTRISCHE NACHERWÄRMUNG",
+     [
+      [
+       "BIVALENZTEMPERATUR HZG",
+       "-20,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE HZG",
+       "Aus"
+      ],
+      [
+       "BIVALENZTEMPERATUR WW",
+       "-20,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE WW",
+       "Aus"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Deaktiviert",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROZESSDATEN",
+     [
+      [
+       "RÜCKLAUFTEMPERATUR",
+       "22,1°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR",
+       "21,6°C"
+      ],
+      [
+       "VERDAMPFERTEMPERATUR",
+       "22,0°C"
+      ],
+      [
+       "VERDICHTEREINTRITTSTEMPERATUR",
+       "32,4°C"
+      ],
+      [
+       "HEISSGASTEMPERATUR",
+       "33,6°C"
+      ],
+      [
+       "VERFLÜSSIGERTEMPERATUR",
+       "25,2°C"
+      ],
+      [
+       "ÖLSUMPFTEMPERATUR",
+       "49,7°C"
+      ],
+      [
+       "DRUCK NIEDERDRUCK",
+       "8,60bar"
+      ],
+      [
+       "DRUCK HOCHDRUCK",
+       "8,56bar"
+      ],
+      [
+       "WP WASSERVOLUMENSTROM",
+       "8,0l/min"
+      ],
+      [
+       "STROM INVERTER",
+       "0,0A"
+      ],
+      [
+       "SPANNUNG INVERTER",
+       "214,7V"
+      ],
+      [
+       "ISTDREHZAHL VERDICHTER",
+       "0Hz"
+      ],
+      [
+       "SOLLDREHZAHL VERDICHTER",
+       "0Hz"
+      ],
+      [
+       "RÜCKLAUFTEMPERATUR WÄRMEQUELLE",
+       "16,4°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR WÄRMEQUELLE",
+       "15,1°C"
+      ],
+      [
+       "WÄRMEQUELLENDRUCK",
+       "2,2bar"
+      ],
+      [
+       "LEISTUNG WÄRMEQUELLENPUMPE",
+       "0,0%"
+      ],
+      [
+       "INVERTER AUFNAHMELEISTUNG",
+       "0,0kW"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "25,992KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "12,417MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "13,217KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "6,190MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARMWASSER SUMME",
+       "0,007MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "2,090KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "1,297MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "3,444KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "1,326MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "7573h"
+      ],
+      [
+       "VD WARMWASSER",
+       "1352h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "26h"
+      ],
+      [
+       "PASSIVKÜHLUNG",
+       "5489h"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "3386"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "BETRIEBSSTATUS",
+     [
+      [
+       "HEIZKREIS 1 PUMPE",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "STATUS ANLAGE",
+     [
+      [
+       "PUFFERLADEPUMPE 1",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "STATUS WÄRMEPUMPE",
+     [
+      [
+       "RESTSTILLSTANDSZEIT",
+       "0min"
+      ],
+      [
+       "PASSIVKÜHLVENTIL HEIZEN",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE WÄRMEPUMPE",
+     [
+      [
+       "SOLL-ÜBERHITZUNG",
+       "0,0°C"
+      ],
+      [
+       "IST-ÜBERHITZUNG-V",
+       "1,2°C"
+      ],
+      [
+       "REGELABWEICHUNG",
+       "0,0K"
+      ],
+      [
+       "P-FAKTOR",
+       "1,00"
+      ],
+      [
+       "I-FAKTOR",
+       "1,00"
+      ],
+      [
+       "D-FAKTOR",
+       "1,00"
+      ],
+      [
+       "VORSTEUER-ÖFFUNGSGRAD EXV",
+       "0,0%"
+      ],
+      [
+       "ÖFFUNGSGRAD EXV",
+       "0,0%"
+      ],
+      [
+       "UNTERK COND",
+       "-12,3°C"
+      ],
+      [
+       "UMGEBUNGSTEMPERATUR INVERTER",
+       "28,7°C"
+      ],
+      [
+       "TEMPERATUR INV-VERDICHTER",
+       "23,4°C"
+      ],
+      [
+       "STROM MOTOR",
+       "0,1A"
+      ],
+      [
+       "ADAPTION ÜBERHITZUNG",
+       "1,1K"
+      ],
+      [
+       "BETRIEBSART KÄLTEKREISREGLER",
+       "0,0"
+      ],
+      [
+       "BETRIEBSART PASSIVKÜHLUNG",
+       "0,0"
+      ],
+      [
+       "SOLL-ÜBERHITZUNG SAUGGAS VERDICHTER",
+       "8,0K"
+      ],
+      [
+       "IST-ÜBERHITZUNG SAUGGAS VERDICHTER",
+       "9,4K"
+      ],
+      [
+       "VERDICHTERDREHZAHLGRENZE",
+       "102,4"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,6": [
+    [
+     "INTERNE BERECHNUNG",
+     [
+      [
+       "EINGESCHALTETE STUFEN",
+       "0"
+      ],
+      [
+       "ZEITINTERVALL",
+       "-42"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,7": [
+    [
+     "REGLER",
+     [
+      [
+       "SOFTWARE",
+       "449"
+      ],
+      [
+       "Softwarestand",
+       "11"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEPUMPE",
+     [
+      [
+       "SOFTWARE",
+       "445"
+      ],
+      [
+       "Softwarestand",
+       "3"
+      ],
+      [
+       "WP-TYP",
+       "1"
+      ],
+      [
+       "PARAMETERSATZ",
+       "1"
+      ],
+      [
+       "HP-ID",
+       "152"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "Hauptversionsnummer",
+       "12"
+      ],
+      [
+       "Nebenversionsnummer",
+       "2"
+      ],
+      [
+       "Revisionsnummer",
+       "3"
+      ],
+      [
+       "Buildnummer",
+       "260"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm3i_isgweb": {
+  "_device": "WPF 16 (brine/water), WPM 3i, ISG web, v12.2.3 - different menu ids",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,2"
+   ],
+   [
+    "LIZENZBESTIMMUNGEN",
+    "?s=1,4"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,5"
+   ],
+   [
+    "BEDIENUNG UND INSTALLATION",
+    "?s=1,6"
+   ],
+   [
+    "ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,1"
+   ],
+   [
+    "EREIGNISLISTE",
+    "?s=2,3"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "HEIZEN",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,4"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "HEIZUNG",
+     [
+      [
+       "AUSSENTEMPERATUR",
+       "6,4°C"
+      ],
+      [
+       "ISTTEMPERATUR HK 1",
+       "38,2°C"
+      ],
+      [
+       "SOLLTEMPERATUR HK 1",
+       "44,6°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR WP",
+       "44,9°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR NHZ",
+       "46,1°C"
+      ],
+      [
+       "RÜCKLAUFISTTEMPERATUR",
+       "41,6°C"
+      ],
+      [
+       "PUFFERISTTEMPERATUR",
+       "38,2°C"
+      ],
+      [
+       "PUFFERSOLLTEMPERATUR",
+       "44,6°C"
+      ],
+      [
+       "HEIZUNGSDRUCK",
+       "1,39bar"
+      ],
+      [
+       "VOLUMENSTROM",
+       "0,00l/min"
+      ],
+      [
+       "ANLAGENFROST",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARMWASSER",
+     [
+      [
+       "ISTTEMPERATUR",
+       "44,1°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "46,4°C"
+      ],
+      [
+       "VOLUMENSTROM",
+       "0,00l/min"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "Deaktiviert",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "QUELLE",
+     [
+      [
+       "QUELLENTEMPERATUR",
+       "13,7°C"
+      ],
+      [
+       "QUELLENDRUCK",
+       "1,16bar"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,2": [
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "174,003kWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "196,632MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "0,533kWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "65,165MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARMWASSER SUMME",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "53,773kWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "51,802MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "0,516kWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "18,809MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "9485h"
+      ],
+      [
+       "VD WARMWASSER",
+       "3126h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "69h"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "46874"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "BETRIEBSSTATUS",
+     []
+    ],
+    [
+     "STATUS",
+     [
+      [
+       "HEIZKREISPUMPE",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "RESTSTILLSTAND",
+     [
+      [
+       "RESTSTILLSTAND",
+       "11min"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpl25_isgconnect": {
+  "_device": "WPL 25 A, WPM4, ISG connect - compressor running",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "UPDATE",
+    "?s=5,2"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,4"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "HEIZUNG",
+     [
+      [
+       "AUSSENTEMPERATUR",
+       "5,6°C"
+      ],
+      [
+       "ISTTEMPERATUR HK 1",
+       "45,0°C"
+      ],
+      [
+       "SOLLTEMPERATUR HK 1",
+       "40,7°C"
+      ],
+      [
+       "FESTWERTBETRIEB",
+       "Aus"
+      ],
+      [
+       "PUFFERISTTEMPERATUR",
+       "45,0°C"
+      ],
+      [
+       "PUFFERSOLLTEMPERATUR",
+       "40,7°C"
+      ],
+      [
+       "FROSTSCHUTZ",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARMWASSER",
+     [
+      [
+       "ISTTEMPERATUR",
+       "42,7°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "44,1°C"
+      ]
+     ]
+    ],
+    [
+     "ELEKTRISCHE NACHERWÄRMUNG",
+     [
+      [
+       "BIVALENZTEMPERATUR HZG",
+       "-7,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE HZG",
+       "-20,0°C"
+      ],
+      [
+       "BIVALENZTEMPERATUR WW",
+       "-15,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE WW",
+       "-20,0°C"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Deaktiviert",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROZESSDATEN",
+     [
+      [
+       "RÜCKLAUFTEMPERATUR",
+       "47,4°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR",
+       "42,5°C"
+      ],
+      [
+       "FROSTSCHUTZTEMPERATUR",
+       "46,4°C"
+      ],
+      [
+       "AUSSENTEMPERATUR",
+       "15,4°C"
+      ],
+      [
+       "VERDAMPFER FORTLUFTTEMPERATUR",
+       "4,7°C"
+      ],
+      [
+       "VERDAMPFERTEMPERATUR",
+       "59,8°C"
+      ],
+      [
+       "VERDICHTEREINTRITTSTEMPERATUR",
+       "42,6°C"
+      ],
+      [
+       "ZWISCHENEINSPRITZUNGSTEMP",
+       "45,9°C"
+      ],
+      [
+       "HEISSGASTEMPERATUR",
+       "64,6°C"
+      ],
+      [
+       "VERFLÜSSIGERTEMPERATUR",
+       "9,1°C"
+      ],
+      [
+       "ÖLSUMPFTEMPERATUR",
+       "41,2°C"
+      ],
+      [
+       "DRUCK NIEDERDRUCK",
+       "12,22bar"
+      ],
+      [
+       "DRUCK MITTELDRUCK",
+       "16,85bar"
+      ],
+      [
+       "DRUCK HOCHDRUCK",
+       "17,39bar"
+      ],
+      [
+       "WP WASSERVOLUMENSTROM",
+       "27,9l/min"
+      ],
+      [
+       "SPANNUNG INVERTER",
+       "409,0V"
+      ],
+      [
+       "ISTDREHZAHL VERDICHTER",
+       "50Hz"
+      ],
+      [
+       "SOLLDREHZAHL VERDICHTER",
+       "50Hz"
+      ],
+      [
+       "LÜFTERLEISTUNG RELATIV",
+       "40%"
+      ],
+      [
+       "INVERTER AUFNAHMELEISTUNG",
+       "1,5kW"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "96,177KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "86,024MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "4,756KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "13,652MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARMWASSER SUMME",
+       "0,011MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "23,942KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "22,205MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "1,332KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "3,438MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "8339h"
+      ],
+      [
+       "VD WARMWASSER",
+       "1236h"
+      ],
+      [
+       "VD ABTAUEN",
+       "106h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "0h"
+      ],
+      [
+       "ZEIT ABTAUEN",
+       "6min"
+      ],
+      [
+       "STARTS ABTAUEN",
+       "1809"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "13728"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "STATUS WÄRMEPUMPE",
+     [
+      [
+       "RESTSTILLSTANDSZEIT",
+       "0min"
+      ],
+      [
+       "VERDICHTER",
+       "IMG:on"
+      ],
+      [
+       "AUSGANG VERDICHTER ON",
+       "IMG:on"
+      ],
+      [
+       "NETZVERSORGUNG INVERTER",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpla07_isgweb": {
+  "_device": "WPL-A 07 HK 230 Premium, WPM4, ISG web, v12.2.3 - running, no DHW",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,1": [
+    [
+     "PROZESSDATEN",
+     [
+      [
+       "RÜCKLAUFTEMPERATUR",
+       "25,2°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR",
+       "30,8°C"
+      ],
+      [
+       "FROSTSCHUTZTEMPERATUR",
+       "33,2°C"
+      ],
+      [
+       "AUSSENTEMPERATUR",
+       "4,1°C"
+      ],
+      [
+       "VERDAMPFERTEMPERATUR",
+       "0,4°C"
+      ],
+      [
+       "VERDICHTEREINTRITTSTEMPERATUR",
+       "7,4°C"
+      ],
+      [
+       "HEISSGASTEMPERATUR",
+       "56,2°C"
+      ],
+      [
+       "VERFLÜSSIGERTEMPERATUR",
+       "25,4°C"
+      ],
+      [
+       "ÖLSUMPFTEMPERATUR",
+       "52,1°C"
+      ],
+      [
+       "DRUCK NIEDERDRUCK",
+       "4,54bar"
+      ],
+      [
+       "DRUCK HOCHDRUCK",
+       "12,49bar"
+      ],
+      [
+       "WP WASSERVOLUMENSTROM",
+       "13,0l/min"
+      ],
+      [
+       "STROM INVERTER",
+       "5,0A"
+      ],
+      [
+       "SPANNUNG INVERTER",
+       "212,3V"
+      ],
+      [
+       "ISTDREHZAHL VERDICHTER",
+       "48Hz"
+      ],
+      [
+       "SOLLDREHZAHL VERDICHTER",
+       "48Hz"
+      ],
+      [
+       "LÜFTERLEISTUNG REL",
+       "61%"
+      ],
+      [
+       "VERDAMPFEREINTRITTSTEMPERATUR",
+       "-3,0°C"
+      ],
+      [
+       "EXPANSIONSVENTILEINTRITTSTEMPERATUR",
+       "1,0°C"
+      ],
+      [
+       "INVERTER AUFNAHMELEISTUNG",
+       "1,0kW"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "19,751KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "46,756MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "3,458KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "8,929MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "798h"
+      ],
+      [
+       "VD ABTAUEN",
+       "233h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "345h"
+      ],
+      [
+       "ZEIT ABTAUEN",
+       "4min"
+      ],
+      [
+       "STARTS ABTAUEN",
+       "3570"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "5988"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpla05_isgconnect": {
+  "_device": "WPL-A 05 HK 230 Premium, WPM4, ISG connect - running, no DHW",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,1": [
+    [
+     "PROZESSDATEN",
+     [
+      [
+       "RÜCKLAUFTEMPERATUR",
+       "29,6°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR",
+       "31,9°C"
+      ],
+      [
+       "FROSTSCHUTZTEMPERATUR",
+       "32,7°C"
+      ],
+      [
+       "AUSSENTEMPERATUR",
+       "4,4°C"
+      ],
+      [
+       "VERDAMPFERTEMPERATUR",
+       "1,0°C"
+      ],
+      [
+       "VERDICHTEREINTRITTSTEMPERATUR",
+       "12,3°C"
+      ],
+      [
+       "HEISSGASTEMPERATUR",
+       "64,9°C"
+      ],
+      [
+       "VERFLÜSSIGERTEMPERATUR",
+       "29,6°C"
+      ],
+      [
+       "ÖLSUMPFTEMPERATUR",
+       "60,2°C"
+      ],
+      [
+       "DRUCK NIEDERDRUCK",
+       "4,48bar"
+      ],
+      [
+       "DRUCK HOCHDRUCK",
+       "14,30bar"
+      ],
+      [
+       "WP WASSERVOLUMENSTROM",
+       "25,8l/min"
+      ],
+      [
+       "STROM INVERTER",
+       "4,4A"
+      ],
+      [
+       "SPANNUNG INVERTER",
+       "211,6V"
+      ],
+      [
+       "ISTDREHZAHL VERDICHTER",
+       "39Hz"
+      ],
+      [
+       "SOLLDREHZAHL VERDICHTER",
+       "39Hz"
+      ],
+      [
+       "LÜFTERLEISTUNG RELATIV",
+       "53%"
+      ],
+      [
+       "VERDAMPFEREINTRITTSTEMPERATUR",
+       "-4,0°C"
+      ],
+      [
+       "EXPANSIONSVENTILEINTRITTSTEMPERATUR",
+       "1,0°C"
+      ],
+      [
+       "INVERTER AUFNAHMELEISTUNG",
+       "0,9kW"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "19,648KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "11,132MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,004MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "3,890KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "2,115MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "2697h"
+      ],
+      [
+       "VD ABTAUEN",
+       "39h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "0h"
+      ],
+      [
+       "ZEIT ABTAUEN",
+       "4min"
+      ],
+      [
+       "STARTS ABTAUEN",
+       "688"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "1177"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpla07_isgweb_en": {
+  "_device": "WPL-A 07, WPM4, ISG web v12.2.3, UI ENGLISH - running",
+  "_language": "ENGLISH",
+  "nav": [
+   [
+    "ENGLISH",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "SYSTEM",
+    "?s=1,0"
+   ],
+   [
+    "HEAT PUMP",
+    "?s=1,1"
+   ],
+   [
+    "licence terms",
+    "?s=1,9"
+   ],
+   [
+    "USAGE AND DATA PROTECTION POLICY",
+    "?s=1,10"
+   ],
+   [
+    "MANUAL",
+    "?s=1,11"
+   ],
+   [
+    "SYSTEM STATUS",
+    "?s=2,0"
+   ],
+   [
+    "HEAT PUMP STATUS",
+    "?s=2,2"
+   ],
+   [
+    "HEAT PUMP ANALYSIS",
+    "?s=2,4"
+   ],
+   [
+    "INTERNAL CALCULATION",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "NOTIFICATIONLIST",
+    "?s=2,9"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "HEATING",
+     [
+      [
+       "OUTSIDE TEMPERATURE",
+       "6,1°C"
+      ],
+      [
+       "ACTUAL TEMPERATURE HK 1",
+       "25,4°C"
+      ],
+      [
+       "SET TEMPERATURE HK 1",
+       "25,9°C"
+      ],
+      [
+       "FIXED VALUE OPERATION",
+       "Off"
+      ],
+      [
+       "ACTUAL BUFFER TEMPERATURE",
+       "25,4°C"
+      ],
+      [
+       "SET BUFFER TEMPERATURE",
+       "25,9°C"
+      ],
+      [
+       "FROST PROTECTION",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "ELECTRIC BOOSTER HEATER",
+     [
+      [
+       "DUAL MODE TEMP HZG",
+       "-7,0°C"
+      ],
+      [
+       "LOWER APP LIMIT HZG",
+       "-20,0°C"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Disabled",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROCESS DATA",
+     [
+      [
+       "RETURN TEMPERATURE",
+       "26,5°C"
+      ],
+      [
+       "FLOW TEMPERATURE",
+       "31,9°C"
+      ],
+      [
+       "FROST PROTECTION TEMP",
+       "34,2°C"
+      ],
+      [
+       "OUTSIDE TEMPERATURE",
+       "4,9°C"
+      ],
+      [
+       "EVAPORATOR TEMPERATURE",
+       "0,5°C"
+      ],
+      [
+       "COMPRESSOR INLET TEMPERATURE",
+       "13,6°C"
+      ],
+      [
+       "HOT GAS TEMPERATURE",
+       "57,3°C"
+      ],
+      [
+       "CONDENSER TEMPERATURE",
+       "26,7°C"
+      ],
+      [
+       "OIL SUMP TEMPERATURE",
+       "52,1°C"
+      ],
+      [
+       "LOW PRESSURE",
+       "4,56bar"
+      ],
+      [
+       "HIGH PRESSURE",
+       "12,90bar"
+      ],
+      [
+       "WP WATER FLOW RATE",
+       "13,0l/min"
+      ],
+      [
+       "INVERTER CURRENT",
+       "5,3A"
+      ],
+      [
+       "INVERTER VOLTAGE",
+       "210,3V"
+      ],
+      [
+       "ACTUAL COMPRESSOR SPEED",
+       "50Hz"
+      ],
+      [
+       "SET COMPRESSOR SPEED",
+       "50Hz"
+      ],
+      [
+       "REL FAN RATE",
+       "62%"
+      ],
+      [
+       "EVAPORATOR INLET TEMPERATURE",
+       "-1,9°C"
+      ],
+      [
+       "EXPANSION VALVE INLET TEMPERATURE",
+       "2,0°C"
+      ],
+      [
+       "INVERTER POWER",
+       "1,1kW"
+      ]
+     ]
+    ],
+    [
+     "AMOUNT OF HEAT",
+     [
+      [
+       "VD HEATING DAY",
+       "34,660KWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "46,756MWh"
+      ],
+      [
+       "NHZ HEATING TOTAL",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "POWER CONSUMPTION",
+     [
+      [
+       "VD HEATING DAY",
+       "6,508KWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "8,929MWh"
+      ]
+     ]
+    ],
+    [
+     "RUNTIME",
+     [
+      [
+       "VD HEATING",
+       "800h"
+      ],
+      [
+       "VD DEFROST",
+       "233h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "345h"
+      ],
+      [
+       "DEFROST TIME",
+       "4min"
+      ],
+      [
+       "DEFROST STARTS",
+       "3570"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "COMPRESSOR",
+       "5988"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "HEAT PUMP ANALYSIS",
+     [
+      [
+       "SET SUPERHEATING",
+       "-0,6°C"
+      ],
+      [
+       "ACTUAL SUPERHEATING V",
+       "-0,6°C"
+      ],
+      [
+       "CONTROL DEVIATION",
+       "0,3K"
+      ],
+      [
+       "P FACTOR",
+       "1,00"
+      ],
+      [
+       "I FACTOR",
+       "1,04"
+      ],
+      [
+       "D FACTOR",
+       "1,00"
+      ],
+      [
+       "PRE-CTRL OPENING EXV",
+       "36,6%"
+      ],
+      [
+       "OPENING EXV",
+       "38,1%"
+      ],
+      [
+       "SUPERCOOLING COND",
+       "1,4°C"
+      ],
+      [
+       "AMBIENT TEMP. INVERTER",
+       "24,0°C"
+      ],
+      [
+       "TEMP. INV. COMPRESSOR",
+       "35,3°C"
+      ],
+      [
+       "MOTOR CURRENT",
+       "5,4A"
+      ],
+      [
+       "BYPASS VALVE OPENING LVL",
+       "15,3%"
+      ],
+      [
+       "SUPERHEATING ADAPTATION",
+       "-1,2K"
+      ],
+      [
+       "SUPERCOOLING EXPANSION VALVE INLET",
+       "26,1K"
+      ],
+      [
+       "OPERATING MODE REFRIGERANT CIRCUIT CONTR.",
+       "0,3"
+      ],
+      [
+       "SET SUPERHEATING, SUCTION GAS, COMPRESSO.",
+       "10,7K"
+      ],
+      [
+       "ACTUAL SUPERHEATING, SUCTION GAS, COMPRE.",
+       "13,6K"
+      ],
+      [
+       "COMPRESSOR SPEED LIMIT",
+       "102,8"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpla05_isgconnect_fr": {
+  "_device": "WPL-A 05, WPM4, ISG connect 1.6.06, UI FRANÇAIS - running",
+  "_language": "FRANÇAIS",
+  "nav": [
+   [
+    "FRANÇAIS",
+    "?s=5,4"
+   ],
+   [
+    "DEMARRAGE",
+    "?s=0"
+   ],
+   [
+    "INSTALLATION",
+    "?s=1,0"
+   ],
+   [
+    "POMPE A CHALEUR",
+    "?s=1,1"
+   ],
+   [
+    "BILAN ÉNERGÉTIQUE",
+    "?s=1,8"
+   ],
+   [
+    "Conditions de licence",
+    "?s=1,9"
+   ],
+   [
+    "UTILISATION ET PROTECTION DES DONNÉES",
+    "?s=1,10"
+   ],
+   [
+    "MANUEL",
+    "?s=1,11"
+   ],
+   [
+    "ETAT INSTALLATION",
+    "?s=2,0"
+   ],
+   [
+    "ETAT POMPE A CHALEUR",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE PAC",
+    "?s=2,4"
+   ],
+   [
+    "CALCUL INTERNE",
+    "?s=2,6"
+   ],
+   [
+    "SYSTÈME",
+    "?s=2,7"
+   ],
+   [
+    "LISTE DE MESSAGES",
+    "?s=2,9"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "CHAUFFAGE",
+     [
+      [
+       "TEMPERATURE EXTERIEURE",
+       "4,3°C"
+      ],
+      [
+       "TEMPERATURE REELLE CC 1",
+       "26,5°C"
+      ],
+      [
+       "CONSIGNE TEMP. CC1",
+       "26,9°C"
+      ],
+      [
+       "MODE CONSIGNE FIXE",
+       "Arrêt"
+      ],
+      [
+       "TEMP. REELLE TAMPON",
+       "26,9°C"
+      ],
+      [
+       "CONSIGNE TEMP. TAMPON",
+       "26,9°C"
+      ],
+      [
+       "HORS GEL",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "RESISTANCE ELEC D’APPOINT",
+     [
+      [
+       "TEMP. BIVALENCE CHAUFFAGE",
+       "-7,0°C"
+      ],
+      [
+       "LIMITE INF. CHAUFFAGE",
+       "Arrêt"
+      ]
+     ]
+    ],
+    [
+     "GESTION DE L'ENERGIE",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Désactivé",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "DONNEES PROCESS",
+     [
+      [
+       "TEMPERATURE RETOUR",
+       "28,8°C"
+      ],
+      [
+       "TEMPERATURE DEPART",
+       "30,6°C"
+      ],
+      [
+       "TEMP. PROTECT. HORS GEL",
+       "30,8°C"
+      ],
+      [
+       "TEMPERATURE EXTERIEURE",
+       "4,9°C"
+      ],
+      [
+       "TEMP. EVAPORATEUR",
+       "2,7°C"
+      ],
+      [
+       "TEMP. ASPIRATION COMP.",
+       "10,0°C"
+      ],
+      [
+       "TEMP. GAZ CHAUDS",
+       "50,7°C"
+      ],
+      [
+       "TEMPERATURE CONDENSEUR",
+       "28,8°C"
+      ],
+      [
+       "TEMPERATURE CARTER HUILE",
+       "46,4°C"
+      ],
+      [
+       "PRESSION BASSE PRESSION",
+       "4,82bar"
+      ],
+      [
+       "PRESSION HAUTE PRESSION",
+       "14,00bar"
+      ],
+      [
+       "DEBIT EAU PAC",
+       "25,4l/min"
+      ],
+      [
+       "INTENSITE INVERTER",
+       "3,1A"
+      ],
+      [
+       "TENSION INVERTER",
+       "211,0V"
+      ],
+      [
+       "VIT ROT REEL COMPRESSEUR",
+       "27Hz"
+      ],
+      [
+       "CONSIGNE VITESSE COMP.",
+       "27Hz"
+      ],
+      [
+       "PUISS. DE VENT. RELATIVE",
+       "46%"
+      ],
+      [
+       "TEMP. ENTRÉE ÉVAPORATEUR",
+       "-3,2°C"
+      ],
+      [
+       "TEMP. ENTRÉE DÉTENDEUR",
+       "3,3°C"
+      ],
+      [
+       "PUISS INVERTER",
+       "0,6kW"
+      ]
+     ]
+    ],
+    [
+     "QUANTITE DE CHALEUR",
+     [
+      [
+       "COMP. CHAUFF. JOUR",
+       "30,100KWh"
+      ],
+      [
+       "COMP. CHAUFF. TOTAL",
+       "11,132MWh"
+      ],
+      [
+       "ELEM. CH. NUIT TOTAL",
+       "0,004MWh"
+      ]
+     ]
+    ],
+    [
+     "PUISSANCE ABSORBEE",
+     [
+      [
+       "COMP. CHAUFF. JOUR",
+       "6,166KWh"
+      ],
+      [
+       "COMP. CHAUFF. TOTAL",
+       "2,115MWh"
+      ]
+     ]
+    ],
+    [
+     "DURÉE FONCTIONNEMENT",
+     [
+      [
+       "COMP. CHAUFFAGE",
+       "2700h"
+      ],
+      [
+       "COMP. DEGIVRAGE",
+       "39h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "0h"
+      ],
+      [
+       "DUREE DEGIVRAGE",
+       "4min"
+      ],
+      [
+       "DEMARRAGE DEGIVRAGE",
+       "688"
+      ]
+     ]
+    ],
+    [
+     "DÉMARRAGES",
+     [
+      [
+       "COMPRESSEUR",
+       "1177"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE PAC",
+     [
+      [
+       "CONSIGNE SURCHAUFFE",
+       "0,8K"
+      ],
+      [
+       "SURCHAUFFE REEL. COMP.",
+       "1,5K"
+      ],
+      [
+       "ECART DE REGULATION",
+       "0,2K"
+      ],
+      [
+       "FACTEUR P",
+       "1,00"
+      ],
+      [
+       "FACTEUR I",
+       "0,91"
+      ],
+      [
+       "FACTEUR D",
+       "1,00"
+      ],
+      [
+       "DEGRE OUVERT PILOT DET.",
+       "22,9%"
+      ],
+      [
+       "DEGRE OUVERTURE DETENDEUR",
+       "21,3%"
+      ],
+      [
+       "SOUS-REFR. RÉEL DU COND.",
+       "2,9K"
+      ],
+      [
+       "TEMP. AMBIANTE INVERTER",
+       "24,2°C"
+      ],
+      [
+       "TEMP. COMPRESSEUR-INV.",
+       "35,3°C"
+      ],
+      [
+       "COURANT MOTEUR",
+       "5,2A"
+      ],
+      [
+       "DEGRÉ OUV. VANNE BY-PASS",
+       "25,4%"
+      ],
+      [
+       "ADAPTATION SURCHAUFFE",
+       "1,5K"
+      ],
+      [
+       "ENTREE SOUS-REFROID. DET.",
+       "27,7K"
+      ],
+      [
+       "MODE RÉGUL. CIRCUIT FRIGO",
+       "3"
+      ],
+      [
+       "CONS. SURCHAUF. ASP. COMP",
+       "10,9K"
+      ],
+      [
+       "SURCHAUF. RÉEL. ASP. COMP",
+       "8,8K"
+      ],
+      [
+       "LIMITE VITESSE COMP.",
+       "1028"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "ETAT POMPE A CHALEUR",
+     [
+      [
+       "TEMPS D’ARRÊT RESTANT",
+       "0min"
+      ],
+      [
+       "COMPRESSEUR",
+       "IMG:on"
+      ],
+      [
+       "ALIM. SECTEUR INVERTER",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpl25_isgconnect_nl": {
+  "_device": "WPL 25 A, WPM4, ISG connect 1.6.06, UI NEDERLANDS - compressor in standstill",
+  "_language": "NEDERLANDS",
+  "nav": [
+   [
+    "NEDERLANDS",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "WARMTEPOMP SYSTEEM",
+    "?s=1,0"
+   ],
+   [
+    "WARMTEPOMP",
+    "?s=1,1"
+   ],
+   [
+    "licence terms",
+    "?s=1,9"
+   ],
+   [
+    "GEBRUIKS- EN GEGEVENSBESCHERMINGSRICHTLIJN",
+    "?s=1,10"
+   ],
+   [
+    "MANUAL",
+    "?s=1,11"
+   ],
+   [
+    "STATUS INSTALLATIE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WARMTEPOMP",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WARMTEPOMP",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BEREKENING",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDINGENLIJST",
+    "?s=2,9"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "VERWARMING",
+     [
+      [
+       "BUITENTEMPERATUUR",
+       "5,2°C"
+      ],
+      [
+       "ACTUELE TEMPERATUUR HK 1",
+       "46,3°C"
+      ],
+      [
+       "GEVRAAGDE TEMP. HK 1",
+       "41,0°C"
+      ],
+      [
+       "VASTE-WAARDEWERKING",
+       "Uit"
+      ],
+      [
+       "ACTUELE BUFFERTEMPERATUUR",
+       "46,3°C"
+      ],
+      [
+       "GEVRAAGDE BUFFERTEMP",
+       "41,0°C"
+      ],
+      [
+       "VORSTBESCHERMING",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARM WATER",
+     [
+      [
+       "ACTUELE TEMPERATUUR",
+       "39,5°C"
+      ],
+      [
+       "NOMINALE TEMPERATUUR",
+       "44,1°C"
+      ]
+     ]
+    ],
+    [
+     "ELEKTRISCHE NAVERWARMING",
+     [
+      [
+       "BIVALENTIETEMPERATUUR HZG",
+       "-7,0°C"
+      ],
+      [
+       "OND WERKINGSGEBIED HZG",
+       "-20,0°C"
+      ],
+      [
+       "BIVALENTIETEMPERATUUR WW",
+       "-15,0°C"
+      ],
+      [
+       "OND WERKINGSGEBIED WW",
+       "-20,0°C"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Gedeactiveerd",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROCESGEGEVENS",
+     [
+      [
+       "RETOURTEMPERATUUR",
+       "47,5°C"
+      ],
+      [
+       "AANVOERTEMPERATUUR",
+       "49,1°C"
+      ],
+      [
+       "VORSTBESCHERMINGSTEMP",
+       "54,8°C"
+      ],
+      [
+       "BUITENTEMPERATUUR",
+       "4,8°C"
+      ],
+      [
+       "VERDAMPER UITLAATLUCHTTEMPERATUUR",
+       "0,2°C"
+      ],
+      [
+       "VERDAMPERTEMPERATUUR",
+       "19,8°C"
+      ],
+      [
+       "INGANGSTEMPERATUUR COMPRESSOR",
+       "23,2°C"
+      ],
+      [
+       "TUSSENINJECTIETEMPERATUUR",
+       "42,5°C"
+      ],
+      [
+       "PERSGASTEMPERATUUR",
+       "75,8°C"
+      ],
+      [
+       "CONDENSORTEMPERATUUR",
+       "46,3°C"
+      ],
+      [
+       "OLIECARTERTEMPERATUUR",
+       "42,8°C"
+      ],
+      [
+       "DRUK LAGEDRUK",
+       "8,08bar"
+      ],
+      [
+       "DRUK GEMIDDELDE DRUK",
+       "8,19bar"
+      ],
+      [
+       "DRUK HOGEDRUK",
+       "29,30bar"
+      ],
+      [
+       "WP WATERDEBIET",
+       "0,0l/min"
+      ],
+      [
+       "SPANNING INVERTER",
+       "431,0V"
+      ],
+      [
+       "ACTUEEL TOERENTAL COMP",
+       "0Hz"
+      ],
+      [
+       "GEVRAAGD TOERENTAL COMP.",
+       "0Hz"
+      ],
+      [
+       "VENTILATORVERM REL",
+       "30%"
+      ],
+      [
+       "INVERTER POWER",
+       "0,0kW"
+      ]
+     ]
+    ],
+    [
+     "WARMTEHOEVEELHEID",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "44,052KWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "86,129MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "0,000KWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "13,657MWh"
+      ],
+      [
+       "NHZ VERWARMEN TOTAAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARM WATER TOTAAL",
+       "0,011MWh"
+      ]
+     ]
+    ],
+    [
+     "VERBRUIK",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "10,654KWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "22,231MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "0,000KWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "3,439MWh"
+      ]
+     ]
+    ],
+    [
+     "LOOPTIJD",
+     [
+      [
+       "VD VERWARMEN",
+       "8343h"
+      ],
+      [
+       "VD WARM WATER",
+       "1236h"
+      ],
+      [
+       "VD ONTDOOIEN",
+       "106h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "0h"
+      ],
+      [
+       "TIJD ONTDOOIEN",
+       "7min"
+      ],
+      [
+       "BEGIN ONTDOOIEN",
+       "1811"
+      ]
+     ]
+    ],
+    [
+     "AANT. KEREN STARTEN",
+     [
+      [
+       "COMPRESSOR",
+       "13731"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "STATUS WARMTEPOMP",
+     [
+      [
+       "RESTSTILSTANDTIJD",
+       "5min"
+      ],
+      [
+       "NETVOEDING INVERTER",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE WARMTEPOMP",
+     [
+      [
+       "GEVRAAGDE OVERVERHITTING",
+       "6,4K"
+      ],
+      [
+       "ACT OVERVERHITTING V",
+       "21,3K"
+      ],
+      [
+       "REGELAFWIJKING",
+       "14,9K"
+      ],
+      [
+       "P-FACTOR",
+       "1,00"
+      ],
+      [
+       "I-FACTOR",
+       "1,00"
+      ],
+      [
+       "D-FACTOR",
+       "1,00"
+      ],
+      [
+       "CORR OPENINGSGRAAD EXV",
+       "0,0%"
+      ],
+      [
+       "OPENINGSGRAAD EXV",
+       "0,0%"
+      ],
+      [
+       "GEVR. OVERVERHIT SG V-ZE",
+       "8,0K"
+      ],
+      [
+       "ACT OVERVERHIT SG V-ZE",
+       "42,6K"
+      ],
+      [
+       "P-FAKT ZE",
+       "1,61"
+      ],
+      [
+       "I-FAKT ZE",
+       "1,00"
+      ],
+      [
+       "D-FAKT ZE",
+       "1,00"
+      ],
+      [
+       "V OPENINGSGRAAD EXV ZE",
+       "7,0%"
+      ],
+      [
+       "OPENINGSGRAAD EXV ZE",
+       "0,0%"
+      ],
+      [
+       "ACT ONDERKOELING CONDENS",
+       "2,3K"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,7": [
+    [
+     "REGELAAR",
+     [
+      [
+       "SOFTWARE",
+       "449"
+      ],
+      [
+       "Softwarestand",
+       "11"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "Major version",
+       "1"
+      ],
+      [
+       "Minor version",
+       "6"
+      ],
+      [
+       "Revision",
+       "6"
+      ],
+      [
+       "Build",
+       "0"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpe_i_isgweb_en": {
+  "_comment": "WPE-I 06 brine heat pump, WPM4, ISG web 12.2.3, UI language ENGLISH (values only)",
+  "_language": "ENGLISH",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "ROOM TEMPERATURE",
+     [
+      [
+       "ACTUAL TEMPERATURE 1",
+       "20,8°C"
+      ],
+      [
+       "SET TEMPERATURE 1",
+       "20,0°C"
+      ],
+      [
+       "RELATIVE HUMIDITY 1",
+       "50,7%"
+      ],
+      [
+       "DEW POINT TEMPERATURE 1",
+       "10,2°C"
+      ]
+     ]
+    ],
+    [
+     "HEATING",
+     [
+      [
+       "OUTSIDE TEMPERATURE",
+       "4,4°C"
+      ],
+      [
+       "ACTUAL TEMPERATURE HK 1",
+       "24,1°C"
+      ],
+      [
+       "SET TEMPERATURE HK 1",
+       "23,0°C"
+      ],
+      [
+       "ACTUAL FLOW TEMPERATURE WP",
+       "25,4°C"
+      ],
+      [
+       "ACTUAL FLOW TEMPERATURE NHZ",
+       "25,4°C"
+      ],
+      [
+       "ACTUAL RETURN TEMPERATURE WP",
+       "22,8°C"
+      ],
+      [
+       "FIXED VALUE OPERATION",
+       "Off"
+      ],
+      [
+       "HEATING PRESSURE",
+       "1,48bar"
+      ],
+      [
+       "FLOW RATE",
+       "13,15l/min"
+      ],
+      [
+       "FROST PROTECTION",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "DHW",
+     [
+      [
+       "ACTUAL TEMPERATURE",
+       "44,9°C"
+      ],
+      [
+       "SET TEMPERATURE",
+       "46,0°C"
+      ],
+      [
+       "FLOW RATE",
+       "13,15l/min"
+      ]
+     ]
+    ],
+    [
+     "COOLING",
+     [
+      [
+       "ACTUAL TEMPERATURE",
+       "25,4°C"
+      ],
+      [
+       "SET TEMPERATURE",
+       "33,4°C"
+      ],
+      [
+       "ACTUAL TEMPERATURE CC 1",
+       "25,4°C"
+      ],
+      [
+       "SET TEMPERATURE CC 1",
+       "33,4°C"
+      ]
+     ]
+    ],
+    [
+     "ELECTRIC BOOSTER HEATER",
+     [
+      [
+       "DUAL MODE TEMP HZG",
+       "-20,0°C"
+      ],
+      [
+       "LOWER APP LIMIT HZG",
+       "Off"
+      ],
+      [
+       "DUAL MODE TEMP WW",
+       "-20,0°C"
+      ],
+      [
+       "LOWER APP LIMIT WW",
+       "Off"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Disabled",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROCESS DATA",
+     [
+      [
+       "RETURN TEMPERATURE",
+       "22,9°C"
+      ],
+      [
+       "FLOW TEMPERATURE",
+       "25,0°C"
+      ],
+      [
+       "EVAPORATOR TEMPERATURE",
+       "6,7°C"
+      ],
+      [
+       "COMPRESSOR INLET TEMPERATURE",
+       "15,6°C"
+      ],
+      [
+       "HOT GAS TEMPERATURE",
+       "46,3°C"
+      ],
+      [
+       "CONDENSER TEMPERATURE",
+       "23,1°C"
+      ],
+      [
+       "OIL SUMP TEMPERATURE",
+       "42,5°C"
+      ],
+      [
+       "LOW PRESSURE",
+       "5,48bar"
+      ],
+      [
+       "HIGH PRESSURE",
+       "11,40bar"
+      ],
+      [
+       "WP WATER FLOW RATE",
+       "13,3l/min"
+      ],
+      [
+       "INVERTER CURRENT",
+       "1,6A"
+      ],
+      [
+       "INVERTER VOLTAGE",
+       "212,5V"
+      ],
+      [
+       "ACTUAL COMPRESSOR SPEED",
+       "33Hz"
+      ],
+      [
+       "SET COMPRESSOR SPEED",
+       "33Hz"
+      ],
+      [
+       "HEAT SOURCE RETURN TEMPERATURE",
+       "4,6°C"
+      ],
+      [
+       "HEAT SOURCE FLOW TEMPERATURE",
+       "7,7°C"
+      ],
+      [
+       "HEAT SOURCE PRESSURE",
+       "2,0bar"
+      ],
+      [
+       "HEAT SOURCE PUMP RATE",
+       "31,0%"
+      ],
+      [
+       "INVERTER POWER",
+       "0,2kW"
+      ]
+     ]
+    ],
+    [
+     "AMOUNT OF HEAT",
+     [
+      [
+       "VD HEATING DAY",
+       "25,429KWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "12,445MWh"
+      ],
+      [
+       "VD DHW DAY",
+       "6,140KWh"
+      ],
+      [
+       "VD DHW TOTAL",
+       "6,203MWh"
+      ],
+      [
+       "NHZ HEATING TOTAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ DHW TOTAL",
+       "0,007MWh"
+      ]
+     ]
+    ],
+    [
+     "POWER CONSUMPTION",
+     [
+      [
+       "VD HEATING DAY",
+       "2,025KWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "1,299MWh"
+      ],
+      [
+       "VD DHW DAY",
+       "1,346KWh"
+      ],
+      [
+       "VD DHW TOTAL",
+       "1,329MWh"
+      ]
+     ]
+    ],
+    [
+     "RUNTIME",
+     [
+      [
+       "VD HEATING",
+       "7588h"
+      ],
+      [
+       "VD DHW",
+       "1353h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "26h"
+      ],
+      [
+       "PASSIVE COOLING",
+       "5489h"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "COMPRESSOR",
+       "3391"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "OPERATING MODE",
+     [
+      [
+       "HEATING CIRCUIT 1 PUMP",
+       "IMG:on"
+      ],
+      [
+       "HEATING",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "SYSTEM STATUS",
+     [
+      [
+       "BUFFER CHARGING PUMP 1",
+       "IMG:on"
+      ],
+      [
+       "SOURCE PUMP",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "HEAT PUMP STATUS",
+     [
+      [
+       "REST IDLE TIME",
+       "0min"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ],
+      [
+       "INVERTER POWER SUPPLY",
+       "IMG:on"
+      ],
+      [
+       "HEAT SOURCE PUMP",
+       "IMG:on"
+      ],
+      [
+       "PASSIVE COOLING VALVE, HEATING",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "HEAT PUMP ANALYSIS",
+     [
+      [
+       "SET SUPERHEATING",
+       "1,1°C"
+      ],
+      [
+       "ACTUAL SUPERHEATING V",
+       "1,0°C"
+      ],
+      [
+       "CONTROL DEVIATION",
+       "0,0K"
+      ],
+      [
+       "P FACTOR",
+       "0,99"
+      ],
+      [
+       "I FACTOR",
+       "0,90"
+      ],
+      [
+       "D FACTOR",
+       "1,00"
+      ],
+      [
+       "PRE-CTRL OPENING EXV",
+       "36,5%"
+      ],
+      [
+       "OPENING EXV",
+       "33,3%"
+      ],
+      [
+       "SUPERCOOLING COND",
+       "0,2°C"
+      ],
+      [
+       "AMBIENT TEMP. INVERTER",
+       "27,7°C"
+      ],
+      [
+       "TEMP. INV. COMPRESSOR",
+       "25,5°C"
+      ],
+      [
+       "MOTOR CURRENT",
+       "2,0A"
+      ],
+      [
+       "SUPERHEATING ADAPTATION",
+       "1,2K"
+      ],
+      [
+       "OPERATING MODE REFRIGERANT CIRCUIT CONTR.",
+       "0,3"
+      ],
+      [
+       "OPERATING MODE PASSIVE COOLING",
+       "0,0"
+      ],
+      [
+       "SET SUPERHEATING, SUCTION GAS, COMPRESSO.",
+       "9,7K"
+      ],
+      [
+       "ACTUAL SUPERHEATING, SUCTION GAS, COMPRE.",
+       "10,0K"
+      ],
+      [
+       "COMPRESSOR SPEED LIMIT",
+       "102,8"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpe_i_isgweb_fr": {
+  "_comment": "WPE-I 06 brine heat pump, WPM4, ISG web 12.2.3, UI language FRANÇAIS (values only); ISG web words energy rows differently than ISG connect",
+  "_language": "FRANÇAIS",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "TEMPERATURE AMBIANTE",
+     [
+      [
+       "TEMPERATURE REELLE 1",
+       "20,8°C"
+      ],
+      [
+       "CONSIGNE TEMP. 1",
+       "20,0°C"
+      ],
+      [
+       "HYGROMÉTRIE AMBIANTE 1",
+       "50,8%"
+      ],
+      [
+       "TEMP. POINT DE ROSEE 1",
+       "10,2°C"
+      ]
+     ]
+    ],
+    [
+     "CHAUFFAGE",
+     [
+      [
+       "TEMPERATURE EXTERIEURE",
+       "4,4°C"
+      ],
+      [
+       "TEMPERATURE REELLE CC 1",
+       "24,1°C"
+      ],
+      [
+       "CONSIGNE TEMP. CC1",
+       "23,0°C"
+      ],
+      [
+       "TEMP. DEPART REELLE PAC",
+       "25,3°C"
+      ],
+      [
+       "TEMP. DEPART REELLE NHZ",
+       "25,3°C"
+      ],
+      [
+       "TEMP. REELLE RETOUR PAC",
+       "22,9°C"
+      ],
+      [
+       "MODE CONSIGNE FIXE",
+       "Arrêt"
+      ],
+      [
+       "PRESSION CHAUFFAGE",
+       "1,48bar"
+      ],
+      [
+       "DÉBIT VOLUMIQUE",
+       "13,67l/min"
+      ],
+      [
+       "HORS GEL",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "EAU CHAUDE SANITAIRE",
+     [
+      [
+       "TEMPERATURE REELLE",
+       "44,6°C"
+      ],
+      [
+       "TEMPÉRATURE DE CONSIGNE",
+       "46,0°C"
+      ],
+      [
+       "DÉBIT VOLUMIQUE",
+       "13,67l/min"
+      ]
+     ]
+    ],
+    [
+     "RAFRAICHIR",
+     [
+      [
+       "TEMPERATURE REELLE",
+       "25,3°C"
+      ],
+      [
+       "TEMPÉRATURE DE CONSIGNE",
+       "33,4°C"
+      ],
+      [
+       "TEMPERATURE REELLE CR 1",
+       "25,3°C"
+      ],
+      [
+       "CONSIGNE TEMP. CR1",
+       "33,4°C"
+      ]
+     ]
+    ],
+    [
+     "RESISTANCE ELEC D’APPOINT",
+     [
+      [
+       "TEMP. BIVALENCE CHAUFFAGE",
+       "-20,0°C"
+      ],
+      [
+       "LIMITE INF. CHAUFFAGE",
+       "Arrêt"
+      ],
+      [
+       "TEMP. BIVALENCE ECS",
+       "-20,0°C"
+      ],
+      [
+       "LIMITE INF. ECS",
+       "Arrêt"
+      ]
+     ]
+    ],
+    [
+     "GESTION DE L'ENERGIE",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Désactivé",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "DONNEES PROCESS",
+     [
+      [
+       "TEMPERATURE RETOUR",
+       "22,9°C"
+      ],
+      [
+       "TEMPERATURE DEPART",
+       "24,9°C"
+      ],
+      [
+       "TEMP. EVAPORATEUR",
+       "6,7°C"
+      ],
+      [
+       "TEMP. ASPIRATION COMP.",
+       "15,9°C"
+      ],
+      [
+       "TEMP. GAZ CHAUDS",
+       "46,5°C"
+      ],
+      [
+       "TEMPERATURE CONDENSEUR",
+       "23,1°C"
+      ],
+      [
+       "TEMPERATURE CARTER HUILE",
+       "41,2°C"
+      ],
+      [
+       "PRESSION BASSE PRESSION",
+       "5,51bar"
+      ],
+      [
+       "PRESSION HAUTE PRESSION",
+       "11,42bar"
+      ],
+      [
+       "DEBIT EAU PAC",
+       "13,3l/min"
+      ],
+      [
+       "INTENSITE INVERTER",
+       "1,5A"
+      ],
+      [
+       "TENSION INVERTER",
+       "209,1V"
+      ],
+      [
+       "VIT ROT REEL COMPRESSEUR",
+       "30Hz"
+      ],
+      [
+       "CONSIGNE VITESSE COMP.",
+       "30Hz"
+      ],
+      [
+       "TEMP. RETOUR SOURCE",
+       "4,6°C"
+      ],
+      [
+       "TEMP. DÉPART SOURCE",
+       "7,7°C"
+      ],
+      [
+       "PRESSION SOURCE",
+       "2,0bar"
+      ],
+      [
+       "PUISS. CIRCULATEUR SOURCE",
+       "28,9%"
+      ],
+      [
+       "PUISS INVERTER",
+       "0,2kW"
+      ]
+     ]
+    ],
+    [
+     "QUANTITE DE CHALEUR",
+     [
+      [
+       "COMP. CHAUFFAGE JOUR",
+       "25,734KWh"
+      ],
+      [
+       "COMP. CHAUFFAGE TOTAL",
+       "12,445MWh"
+      ],
+      [
+       "COMP. ECS JOUR",
+       "6,140KWh"
+      ],
+      [
+       "COMP. ECS TOTAL",
+       "6,203MWh"
+      ],
+      [
+       "NHZ CHAUFFAGE TOTAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ ECS TOTAL",
+       "0,007MWh"
+      ]
+     ]
+    ],
+    [
+     "PUISSANCE ABSORBEE",
+     [
+      [
+       "COMP. CHAUFFAGE JOUR",
+       "2,057KWh"
+      ],
+      [
+       "COMP. CHAUFFAGE TOTAL",
+       "1,299MWh"
+      ],
+      [
+       "COMP. ECS JOUR",
+       "1,346KWh"
+      ],
+      [
+       "COMP. ECS TOTAL",
+       "1,329MWh"
+      ]
+     ]
+    ],
+    [
+     "DURÉE FONCTIONNEMENT",
+     [
+      [
+       "COMP. CHAUFFAGE",
+       "7588h"
+      ],
+      [
+       "COMP. ECS",
+       "1353h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "26h"
+      ],
+      [
+       "RAFRAICHISSEMENT PASSIF",
+       "5489h"
+      ]
+     ]
+    ],
+    [
+     "DÉMARRAGES",
+     [
+      [
+       "COMPRESSEUR",
+       "3391"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "OPERATING MODE",
+     [
+      [
+       "HEATING CIRCUIT 1 PUMP",
+       "IMG:on"
+      ],
+      [
+       "HEATING",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "ETAT INSTALLATION",
+     [
+      [
+       "CIRCULAT. PAC-TAMPON 1",
+       "IMG:on"
+      ],
+      [
+       "CIRCULATEUR SOURCE",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "ETAT POMPE A CHALEUR",
+     [
+      [
+       "TEMPS D’ARRÊT RESTANT",
+       "0min"
+      ],
+      [
+       "COMPRESSEUR",
+       "IMG:on"
+      ],
+      [
+       "ALIM. SECTEUR INVERTER",
+       "IMG:on"
+      ],
+      [
+       "CIRCULATEUR SOURCE",
+       "IMG:on"
+      ],
+      [
+       "BY-PASS FOID PASSIF CHFGE",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE PAC",
+     [
+      [
+       "CONSIGNE SURCHAUFFE",
+       "1,1°C"
+      ],
+      [
+       "SURCHAUFFE REEL. COMP.",
+       "0,7°C"
+      ],
+      [
+       "ECART DE REGULATION",
+       "-0,2K"
+      ],
+      [
+       "FACTEUR P",
+       "0,99"
+      ],
+      [
+       "FACTEUR I",
+       "0,90"
+      ],
+      [
+       "FACTEUR D",
+       "1,00"
+      ],
+      [
+       "DEGRE OUVERT PILOT DET.",
+       "34,3%"
+      ],
+      [
+       "DEGRE OUVERTURE DETENDEUR",
+       "31,4%"
+      ],
+      [
+       "SOUS REFROID. COND.",
+       "0,2°C"
+      ],
+      [
+       "TEMP. AMBIANTE INVERTER",
+       "27,7°C"
+      ],
+      [
+       "TEMP. COMPRESSEUR-INV.",
+       "25,5°C"
+      ],
+      [
+       "COURANT MOTEUR",
+       "2,0A"
+      ],
+      [
+       "ADAPTATION SURCHAUFFE",
+       "1,1K"
+      ],
+      [
+       "MODE RÉGUL. CIRCUIT FRIGO",
+       "0,3"
+      ],
+      [
+       "MODE REFROID. PASSIF",
+       "0,0"
+      ],
+      [
+       "CONS. SURCHAUF. ASP. COMP",
+       "9,7K"
+      ],
+      [
+       "SURCHAUF. RÉEL. ASP. COMP",
+       "10,3K"
+      ],
+      [
+       "LIMITE VITESSE COMP.",
+       "102,8"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpe_i_isgweb_nl": {
+  "_comment": "WPE-I 06 brine heat pump, WPM4, ISG web 12.2.3, UI language NEDERLANDS (values only)",
+  "_language": "NEDERLANDS",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "KAMERTEMP",
+     [
+      [
+       "ACTUELE TEMPERATUUR 1",
+       "20,8°C"
+      ],
+      [
+       "GEVRAAGDE TEMP. 1",
+       "20,0°C"
+      ],
+      [
+       "REL LUCHTVOCHTIGHEID 1",
+       "50,7%"
+      ],
+      [
+       "DAUWPUNTTEMPERATUUR 1",
+       "10,2°C"
+      ]
+     ]
+    ],
+    [
+     "VERWARMING",
+     [
+      [
+       "BUITENTEMPERATUUR",
+       "4,4°C"
+      ],
+      [
+       "ACTUELE TEMPERATUUR HK 1",
+       "24,0°C"
+      ],
+      [
+       "GEVRAAGDE TEMP. HK 1",
+       "23,0°C"
+      ],
+      [
+       "ACTUELE AANVOERTEMP. WP",
+       "25,1°C"
+      ],
+      [
+       "ACTUELE AANVOERTEMP. NHZ",
+       "25,1°C"
+      ],
+      [
+       "ACTUELE RETOURTEMPERATUUR WP",
+       "22,9°C"
+      ],
+      [
+       "VASTE-WAARDEWERKING",
+       "Uit"
+      ],
+      [
+       "VERWARMINGSDRUK",
+       "1,48bar"
+      ],
+      [
+       "DEBIET",
+       "13,15l/min"
+      ],
+      [
+       "VORSTBESCHERMING",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARM WATER",
+     [
+      [
+       "ACTUELE TEMPERATUUR",
+       "44,6°C"
+      ],
+      [
+       "NOMINALE TEMPERATUUR",
+       "46,0°C"
+      ],
+      [
+       "DEBIET",
+       "13,15l/min"
+      ]
+     ]
+    ],
+    [
+     "KOELEN",
+     [
+      [
+       "ACTUELE TEMPERATUUR",
+       "25,1°C"
+      ],
+      [
+       "NOMINALE TEMPERATUUR",
+       "33,4°C"
+      ],
+      [
+       "ACTUELE TEMPERATUUR CC 1",
+       "25,1°C"
+      ],
+      [
+       "GEVRAAGDE TEMP. CC 1",
+       "33,4°C"
+      ]
+     ]
+    ],
+    [
+     "ELEKTRISCHE NAVERWARMING",
+     [
+      [
+       "BIVALENTIETEMPERATUUR HZG",
+       "-20,0°C"
+      ],
+      [
+       "OND WERKINGSGEBIED HZG",
+       "Uit"
+      ],
+      [
+       "BIVALENTIETEMPERATUUR WW",
+       "-20,0°C"
+      ],
+      [
+       "OND WERKINGSGEBIED WW",
+       "Uit"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Gedeactiveerd",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROCESGEGEVENS",
+     [
+      [
+       "RETOURTEMPERATUUR",
+       "22,8°C"
+      ],
+      [
+       "AANVOERTEMPERATUUR",
+       "24,7°C"
+      ],
+      [
+       "VERDAMPERTEMPERATUUR",
+       "6,8°C"
+      ],
+      [
+       "INGANGSTEMPERATUUR COMPRESSOR",
+       "18,5°C"
+      ],
+      [
+       "PERSGASTEMPERATUUR",
+       "46,4°C"
+      ],
+      [
+       "CONDENSORTEMPERATUUR",
+       "23,1°C"
+      ],
+      [
+       "OLIECARTERTEMPERATUUR",
+       "41,2°C"
+      ],
+      [
+       "DRUK LAGEDRUK",
+       "5,47bar"
+      ],
+      [
+       "DRUK HOGEDRUK",
+       "11,39bar"
+      ],
+      [
+       "WP WATERDEBIET",
+       "13,3l/min"
+      ],
+      [
+       "STROOM INVERTER",
+       "1,4A"
+      ],
+      [
+       "SPANNING INVERTER",
+       "212,1V"
+      ],
+      [
+       "ACTUEEL TOERENTAL COMP",
+       "29Hz"
+      ],
+      [
+       "GEVRAAGD TOERENTAL COMP.",
+       "29Hz"
+      ],
+      [
+       "RETOURTEMPERATUUR BRON",
+       "4,9°C"
+      ],
+      [
+       "AANVOERTEMPERATUUR BRON",
+       "7,7°C"
+      ],
+      [
+       "DRUK BRON",
+       "2,0bar"
+      ],
+      [
+       "VERMOGEN BRONPOMP",
+       "27,0%"
+      ],
+      [
+       "INVERTER POWER",
+       "0,2kW"
+      ]
+     ]
+    ],
+    [
+     "WARMTEHOEVEELHEID",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "26,036KWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "12,445MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "6,140KWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "6,203MWh"
+      ],
+      [
+       "NHZ VERWARMEN TOTAAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARM WATER TOTAAL",
+       "0,007MWh"
+      ]
+     ]
+    ],
+    [
+     "VERBRUIK",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "2,089KWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "1,299MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "1,346KWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "1,329MWh"
+      ]
+     ]
+    ],
+    [
+     "LOOPTIJD",
+     [
+      [
+       "VD VERWARMEN",
+       "7589h"
+      ],
+      [
+       "VD WARM WATER",
+       "1353h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "26h"
+      ],
+      [
+       "PASSIEVE KOELING",
+       "5489h"
+      ]
+     ]
+    ],
+    [
+     "AANT. KEREN STARTEN",
+     [
+      [
+       "COMPRESSOR",
+       "3391"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "OPERATING MODE",
+     [
+      [
+       "HEATING CIRCUIT 1 PUMP",
+       "IMG:on"
+      ],
+      [
+       "HEATING",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "STATUS INSTALLATIE",
+     [
+      [
+       "BUFFERPOMP 1",
+       "IMG:on"
+      ],
+      [
+       "BRONPOMP",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "STATUS WARMTEPOMP",
+     [
+      [
+       "RESTSTILSTANDTIJD",
+       "0min"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ],
+      [
+       "NETVOEDING INVERTER",
+       "IMG:on"
+      ],
+      [
+       "BRONPOMP",
+       "IMG:on"
+      ],
+      [
+       "PASSIEF KOELVENTIEL VERWARMEN",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE WARMTEPOMP",
+     [
+      [
+       "GEVRAAGDE OVERVERHITTING",
+       "0,9°C"
+      ],
+      [
+       "ACT OVERVERHITTING V",
+       "1,3°C"
+      ],
+      [
+       "REGELAFWIJKING",
+       "1,0K"
+      ],
+      [
+       "P-FACTOR",
+       "1,01"
+      ],
+      [
+       "I-FACTOR",
+       "0,92"
+      ],
+      [
+       "D-FACTOR",
+       "1,00"
+      ],
+      [
+       "CORR OPENINGSGRAAD EXV",
+       "31,7%"
+      ],
+      [
+       "OPENINGSGRAAD EXV",
+       "29,9%"
+      ],
+      [
+       "ONDERKOELING CONDENSOR",
+       "0,2°C"
+      ],
+      [
+       "OMGEVINGSTEMP. INVERTER",
+       "27,7°C"
+      ],
+      [
+       "TEMP. INV-COMPRESSOR",
+       "25,4°C"
+      ],
+      [
+       "STROOM MOTOR",
+       "2,0A"
+      ],
+      [
+       "AANPASSING OVERVERHITTING",
+       "1,0K"
+      ],
+      [
+       "BEDRIJFSMODUS KOELCIRCUITREGELAAR",
+       "0,3"
+      ],
+      [
+       "BEDRIJFSMODUS PASSIEVE KOELING",
+       "0,0"
+      ],
+      [
+       "NOMINALE OVERVERHITTING ZUIGGAS COMPRESS.",
+       "9,7K"
+      ],
+      [
+       "ACTUELE OVERVERHITTING ZUIGGAS COMPRESSO.",
+       "12,7K"
+      ],
+      [
+       "TOERENTALGRENS COMPRESSOR",
+       "102,8"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "wpm4_wpe_i_isgweb_running": {
+  "_comment": "WPE-I 06 brine heat pump heating, WPM4, ISG web 12.2.3, DEUTSCH: status items, energy balance, components (HP-ID left out), message list (values only)",
+  "nav": [
+   [
+    "DEUTSCH",
+    "?s=5,3"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,1"
+   ],
+   [
+    "ENERGIEBILANZ",
+    "?s=1,8"
+   ],
+   [
+    "Lizenzbestimmungen",
+    "?s=1,9"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,10"
+   ],
+   [
+    "HANDBUCH",
+    "?s=1,11"
+   ],
+   [
+    "STATUS ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "STATUS WÄRMEPUMPE",
+    "?s=2,2"
+   ],
+   [
+    "ANALYSE WÄRMEPUMPE",
+    "?s=2,4"
+   ],
+   [
+    "INTERNE BERECHNUNG",
+    "?s=2,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,7"
+   ],
+   [
+    "MELDUNGSLISTE",
+    "?s=2,9"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "ZEIT / DATUM",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,3"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "RAUMTEMPERATUR",
+     [
+      [
+       "ISTTEMPERATUR 1",
+       "20,7°C"
+      ],
+      [
+       "SOLLTEMPERATUR 1",
+       "20,0°C"
+      ],
+      [
+       "RAUMFEUCHTE 1",
+       "50,3%"
+      ],
+      [
+       "TAUPUNKTTEMPERATUR 1",
+       "10,0°C"
+      ]
+     ]
+    ],
+    [
+     "HEIZUNG",
+     [
+      [
+       "AUSSENTEMPERATUR",
+       "5,3°C"
+      ],
+      [
+       "ISTTEMPERATUR HK 1",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR HK 1",
+       "23,0°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR WP",
+       "21,9°C"
+      ],
+      [
+       "VORLAUFISTTEMPERATUR NHZ",
+       "21,9°C"
+      ],
+      [
+       "RÜCKLAUFISTTEMPERATUR WP",
+       "22,0°C"
+      ],
+      [
+       "FESTWERTBETRIEB",
+       "Aus"
+      ],
+      [
+       "HEIZUNGSDRUCK",
+       "1,46bar"
+      ],
+      [
+       "VOLUMENSTROM",
+       "7,94l/min"
+      ],
+      [
+       "FROSTSCHUTZ",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARMWASSER",
+     [
+      [
+       "ISTTEMPERATUR",
+       "47,4°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "46,0°C"
+      ],
+      [
+       "VOLUMENSTROM",
+       "7,94l/min"
+      ]
+     ]
+    ],
+    [
+     "KÜHLEN",
+     [
+      [
+       "ISTTEMPERATUR",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR",
+       "32,7°C"
+      ],
+      [
+       "ISTTEMPERATUR KK 1",
+       "21,9°C"
+      ],
+      [
+       "SOLLTEMPERATUR KK 1",
+       "32,7°C"
+      ]
+     ]
+    ],
+    [
+     "ELEKTRISCHE NACHERWÄRMUNG",
+     [
+      [
+       "BIVALENZTEMPERATUR HZG",
+       "-20,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE HZG",
+       "Aus"
+      ],
+      [
+       "BIVALENZTEMPERATUR WW",
+       "-20,0°C"
+      ],
+      [
+       "UNTERE EINSATZGRENZE WW",
+       "Aus"
+      ]
+     ]
+    ],
+    [
+     "ENERGIEMANAGEMENT",
+     [
+      [
+       "SG READY 1",
+       "0"
+      ],
+      [
+       "SG READY 2",
+       "0"
+      ],
+      [
+       "Deaktiviert",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,1": [
+    [
+     "PROZESSDATEN",
+     [
+      [
+       "RÜCKLAUFTEMPERATUR",
+       "22,1°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR",
+       "21,6°C"
+      ],
+      [
+       "VERDAMPFERTEMPERATUR",
+       "22,0°C"
+      ],
+      [
+       "VERDICHTEREINTRITTSTEMPERATUR",
+       "32,4°C"
+      ],
+      [
+       "HEISSGASTEMPERATUR",
+       "33,6°C"
+      ],
+      [
+       "VERFLÜSSIGERTEMPERATUR",
+       "25,2°C"
+      ],
+      [
+       "ÖLSUMPFTEMPERATUR",
+       "49,7°C"
+      ],
+      [
+       "DRUCK NIEDERDRUCK",
+       "8,60bar"
+      ],
+      [
+       "DRUCK HOCHDRUCK",
+       "8,56bar"
+      ],
+      [
+       "WP WASSERVOLUMENSTROM",
+       "8,0l/min"
+      ],
+      [
+       "STROM INVERTER",
+       "0,0A"
+      ],
+      [
+       "SPANNUNG INVERTER",
+       "214,7V"
+      ],
+      [
+       "ISTDREHZAHL VERDICHTER",
+       "0Hz"
+      ],
+      [
+       "SOLLDREHZAHL VERDICHTER",
+       "0Hz"
+      ],
+      [
+       "RÜCKLAUFTEMPERATUR WÄRMEQUELLE",
+       "16,4°C"
+      ],
+      [
+       "VORLAUFTEMPERATUR WÄRMEQUELLE",
+       "15,1°C"
+      ],
+      [
+       "WÄRMEQUELLENDRUCK",
+       "2,2bar"
+      ],
+      [
+       "LEISTUNG WÄRMEQUELLENPUMPE",
+       "0,0%"
+      ],
+      [
+       "INVERTER AUFNAHMELEISTUNG",
+       "0,0kW"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "VD HEIZEN TAG",
+       "25,992KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "12,417MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "13,217KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "6,190MWh"
+      ],
+      [
+       "NHZ HEIZEN SUMME",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARMWASSER SUMME",
+       "0,007MWh"
+      ]
+     ]
+    ],
+    [
+     "LEISTUNGSAUFNAHME",
+     [
+      [
+       "VD HEIZEN TAG",
+       "2,090KWh"
+      ],
+      [
+       "VD HEIZEN SUMME",
+       "1,297MWh"
+      ],
+      [
+       "VD WARMWASSER TAG",
+       "3,444KWh"
+      ],
+      [
+       "VD WARMWASSER SUMME",
+       "1,326MWh"
+      ]
+     ]
+    ],
+    [
+     "LAUFZEIT",
+     [
+      [
+       "VD HEIZEN",
+       "7573h"
+      ],
+      [
+       "VD WARMWASSER",
+       "1352h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "26h"
+      ],
+      [
+       "PASSIVKÜHLUNG",
+       "5489h"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "VERDICHTER",
+       "3386"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,4": [
+    [
+     "ANALYSE WÄRMEPUMPE",
+     [
+      [
+       "SOLL-ÜBERHITZUNG",
+       "0,0°C"
+      ],
+      [
+       "IST-ÜBERHITZUNG-V",
+       "1,2°C"
+      ],
+      [
+       "REGELABWEICHUNG",
+       "0,0K"
+      ],
+      [
+       "P-FAKTOR",
+       "1,00"
+      ],
+      [
+       "I-FAKTOR",
+       "1,00"
+      ],
+      [
+       "D-FAKTOR",
+       "1,00"
+      ],
+      [
+       "VORSTEUER-ÖFFUNGSGRAD EXV",
+       "0,0%"
+      ],
+      [
+       "ÖFFUNGSGRAD EXV",
+       "0,0%"
+      ],
+      [
+       "UNTERK COND",
+       "-12,3°C"
+      ],
+      [
+       "UMGEBUNGSTEMPERATUR INVERTER",
+       "28,7°C"
+      ],
+      [
+       "TEMPERATUR INV-VERDICHTER",
+       "23,4°C"
+      ],
+      [
+       "STROM MOTOR",
+       "0,1A"
+      ],
+      [
+       "ADAPTION ÜBERHITZUNG",
+       "1,1K"
+      ],
+      [
+       "BETRIEBSART KÄLTEKREISREGLER",
+       "0,0"
+      ],
+      [
+       "BETRIEBSART PASSIVKÜHLUNG",
+       "0,0"
+      ],
+      [
+       "SOLL-ÜBERHITZUNG SAUGGAS VERDICHTER",
+       "8,0K"
+      ],
+      [
+       "IST-ÜBERHITZUNG SAUGGAS VERDICHTER",
+       "9,4K"
+      ],
+      [
+       "VERDICHTERDREHZAHLGRENZE",
+       "102,4"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "BETRIEBSSTATUS",
+     [
+      [
+       "HEIZKREIS 1 PUMPE",
+       "IMG:on"
+      ],
+      [
+       "HEIZEN",
+       "IMG:on"
+      ],
+      [
+       "VERDICHTER",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "STATUS ANLAGE",
+     [
+      [
+       "PUFFERLADEPUMPE 1",
+       "IMG:on"
+      ],
+      [
+       "QUELLENPUMPE",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,2": [
+    [
+     "STATUS WÄRMEPUMPE",
+     [
+      [
+       "RESTSTILLSTANDSZEIT",
+       "0min"
+      ],
+      [
+       "VERDICHTER",
+       "IMG:on"
+      ],
+      [
+       "NETZVERSORGUNG INVERTER",
+       "IMG:on"
+      ],
+      [
+       "WÄRMEQUELLENPUMPE",
+       "IMG:on"
+      ],
+      [
+       "PASSIVKÜHLVENTIL HEIZEN",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,8": [
+    [
+     "WÄRMEMENGE",
+     [
+      [
+       "HEIZEN 1-24 h",
+       "3,653kWh"
+      ],
+      [
+       "HEIZEN 1-12 M",
+       "4,669MWh"
+      ],
+      [
+       "HEIZEN 13-24 M",
+       "4,950MWh"
+      ],
+      [
+       "WARMWASSER 1-24 h",
+       "0,000kWh"
+      ],
+      [
+       "WARMWASSER 1-12 M",
+       "2,402MWh"
+      ],
+      [
+       "WARMWASSER 13-24 M",
+       "2,049MWh"
+      ]
+     ]
+    ],
+    [
+     "STROMVERBRAUCH",
+     [
+      [
+       "HEIZEN 1-24 h",
+       "0,422kWh"
+      ],
+      [
+       "HEIZEN 1-12 M",
+       "0,463MWh"
+      ],
+      [
+       "HEIZEN 13-24 M",
+       "0,532MWh"
+      ],
+      [
+       "WARMWASSER 1-24 h",
+       "0,000kWh"
+      ],
+      [
+       "WARMWASSER 1-12 M",
+       "0,524MWh"
+      ],
+      [
+       "WARMWASSER 13-24 M",
+       "0,440MWh"
+      ]
+     ]
+    ],
+    [
+     "EFFIZIENZ",
+     [
+      [
+       "HEIZEN 1-24 h",
+       "8,64"
+      ],
+      [
+       "HEIZEN 1-12 M",
+       "10,00"
+      ],
+      [
+       "HEIZEN 13-24 M",
+       "9,30"
+      ],
+      [
+       "WARMWASSER 1-24 h",
+       "0,00"
+      ],
+      [
+       "WARMWASSER 1-12 M",
+       "4,58"
+      ],
+      [
+       "WARMWASSER 13-24 M",
+       "4,66"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,7": [
+    [
+     "REGLER",
+     [
+      [
+       "SOFTWARE",
+       "449"
+      ],
+      [
+       "Softwarestand",
+       "11"
+      ]
+     ]
+    ],
+    [
+     "WÄRMEPUMPE",
+     [
+      [
+       "SOFTWARE",
+       "445"
+      ],
+      [
+       "Softwarestand",
+       "3"
+      ],
+      [
+       "WP-TYP",
+       "1"
+      ],
+      [
+       "PARAMETERSATZ",
+       "1"
+      ]
+     ]
+    ],
+    [
+     "FES",
+     [
+      [
+       "SOFTWARE",
+       "502"
+      ],
+      [
+       "Softwarestand",
+       "6"
+      ]
+     ]
+    ],
+    [
+     "FET 1",
+     [
+      [
+       "SOFTWARE",
+       "501"
+      ],
+      [
+       "Softwarestand",
+       "3"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "Hauptversionsnummer",
+       "12"
+      ],
+      [
+       "Nebenversionsnummer",
+       "2"
+      ],
+      [
+       "Revisionsnummer",
+       "3"
+      ],
+      [
+       "Buildnummer",
+       "260"
+      ]
+     ]
+    ],
+    [
+     "CAN Status",
+     [
+      [
+       "OK",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,9": "<table class=\"liste\"><tr><th>Speicher Nr.</th><th>Fehlernummer</th><th>WÄRMEPUMPE</th><th>Datum</th><th>Uhrzeit</th></tr><tr><td>1</td><td>50003</td><td>1</td><td>16.04.2024</td><td>16:46</td></tr><tr><td>2</td><td>50003</td><td>1</td><td>09.04.2024</td><td>21:00</td></tr></table>"
+  }
+ },
+ "wpm3i_isgweb_nl": {
+  "_device": "WPF 16 (brine/water), WPM 3i, ISG web, v12.2.3 - Dutch",
+  "nav": [
+   [
+    "NEDERLANDS",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "ANLAGE",
+    "?s=1,0"
+   ],
+   [
+    "WÄRMEPUMPE",
+    "?s=1,2"
+   ],
+   [
+    "LIZENZBESTIMMUNGEN",
+    "?s=1,4"
+   ],
+   [
+    "NUTZUNGS- UND DATENSCHUTZRICHTLINIE",
+    "?s=1,5"
+   ],
+   [
+    "BEDIENUNG UND INSTALLATION",
+    "?s=1,6"
+   ],
+   [
+    "ANLAGE",
+    "?s=2,0"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,1"
+   ],
+   [
+    "EREIGNISLISTE",
+    "?s=2,3"
+   ],
+   [
+    "HEIZPROGRAMM",
+    "?s=3,0"
+   ],
+   [
+    "HEIZEN",
+    "?s=4,0"
+   ],
+   [
+    "Netzwerk",
+    "?s=5,0"
+   ],
+   [
+    "SPRACHE",
+    "?s=5,4"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "VERWARMING",
+     [
+      [
+       "BUITENTEMPERATUUR",
+       "5,9°C"
+      ],
+      [
+       "ACTUELE TEMPERATUUR HK1",
+       "39,6°C"
+      ],
+      [
+       "GEVRAAGDE TEMP. HK 1",
+       "45,2°C"
+      ],
+      [
+       "ACTUELE AANVOERTEMP. WP",
+       "50,2°C"
+      ],
+      [
+       "ACTUELE AANVOERTEMP. NHZ",
+       "50,4°C"
+      ],
+      [
+       "ACTUELE RETOURTEMPERATUUR",
+       "44,7°C"
+      ],
+      [
+       "ACTUELE BUFFERTEMPERATUUR",
+       "39,6°C"
+      ],
+      [
+       "GEVRAAGDE BUFFERTEMP",
+       "45,2°C"
+      ],
+      [
+       "VERWARMINGSDRUK",
+       "1,74bar"
+      ],
+      [
+       "DEBIET",
+       "50,52l/min"
+      ],
+      [
+       "VORSTBEVEILIGING",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "WARM WATER",
+     [
+      [
+       "ACTUELE TEMPERATUUR",
+       "44,1°C"
+      ],
+      [
+       "GEVRAAGDE TEMP.",
+       "46,4°C"
+      ],
+      [
+       "DEBIET",
+       "50,52l/min"
+      ]
+     ]
+    ],
+    [
+     "ENERGY MANAGEMENT",
+     [
+      [
+       "Gedeactiveerd",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "BRON",
+     [
+      [
+       "BRONTEMPERATUUR",
+       "7,5°C"
+      ],
+      [
+       "BRONDRUK",
+       "1,17bar"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,2": [
+    [
+     "WARMTEHOEVEELHEID",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "167,782kWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "196,819MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "0,533kWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "65,165MWh"
+      ],
+      [
+       "NHZ VERWARMEN TOTAAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ WARM WATER TOTAAL",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "VERBRUIK",
+     [
+      [
+       "VD VERWARMEN DAG",
+       "52,339kWh"
+      ],
+      [
+       "VD VERWARMEN TOTAAL",
+       "51,859MWh"
+      ],
+      [
+       "VD WARM WATER DAG",
+       "0,516kWh"
+      ],
+      [
+       "VD WARM WATER TOTAAL",
+       "18,809MWh"
+      ]
+     ]
+    ],
+    [
+     "LOOPTIJD",
+     [
+      [
+       "VD VERWARMEN",
+       "9494h"
+      ],
+      [
+       "VD WARM WATER",
+       "3126h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "69h"
+      ]
+     ]
+    ],
+    [
+     "AANT. KEREN STARTEN",
+     [
+      [
+       "COMPRESSOR",
+       "46899"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "BEDRIJFSSTATUS",
+     [
+      [
+       "VERWARMINGSCIRCUIT 1 POMP",
+       "IMG:on"
+      ],
+      [
+       "WARMWATERBEDRIJF",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "STATUS",
+     [
+      [
+       "BRONPOMP",
+       "IMG:on"
+      ],
+      [
+       "BUFFERPOMP",
+       "IMG:on"
+      ],
+      [
+       "WARMWATERVENTIEL",
+       "IMG:on"
+      ],
+      [
+       "VERDICHTERSCHUETZ",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "RESTSTILSTAND",
+     [
+      [
+       "RESTSTILSTAND",
+       "0min"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,1": [
+    [
+     "REGELAAR",
+     [
+      [
+       "WPM 3i",
+       "IMG:on"
+      ],
+      [
+       "SOFTWARE",
+       "6"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "MAJOR",
+       "12"
+      ],
+      [
+       "MINOR",
+       "2"
+      ],
+      [
+       "REVISION",
+       "3"
+      ],
+      [
+       "BUILDNUMMER",
+       "260"
+      ]
+     ]
+    ],
+    [
+     "CAN-STATUS",
+     [
+      [
+       "OK",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ]
+  },
+  "_language": "NEDERLANDS"
+ },
+ "wpm3i_isgweb_en": {
+  "_device": "WPF 16 (brine/water), WPM 3i, ISG web, v12.2.3 - English",
+  "nav": [
+   [
+    "ENGLISH",
+    "?s=5,4"
+   ],
+   [
+    "START",
+    "?s=0"
+   ],
+   [
+    "SYSTEM",
+    "?s=1,0"
+   ],
+   [
+    "HEAT PUMP",
+    "?s=1,2"
+   ],
+   [
+    "LICENCE TERMS",
+    "?s=1,4"
+   ],
+   [
+    "USAGE AND DATA PROTECTION POLICY",
+    "?s=1,5"
+   ],
+   [
+    "OPERATION AND INSTALLATION",
+    "?s=1,6"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,0"
+   ],
+   [
+    "SYSTEM",
+    "?s=2,1"
+   ],
+   [
+    "FAULT LIST",
+    "?s=2,3"
+   ],
+   [
+    "HEATING PROGRAM",
+    "?s=3,0"
+   ],
+   [
+    "HEATING",
+    "?s=4,0"
+   ],
+   [
+    "Network",
+    "?s=5,0"
+   ],
+   [
+    "LANGUAGE",
+    "?s=5,4"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "HEATING",
+     [
+      [
+       "OUTSIDE TEMPERATURE",
+       "5,9°C"
+      ],
+      [
+       "ACTUAL TEMPERATURE HK 1",
+       "39,4°C"
+      ],
+      [
+       "SET TEMPERATURE HK 1",
+       "45,2°C"
+      ],
+      [
+       "ACTUAL FLOW TEMPERATURE WP",
+       "48,6°C"
+      ],
+      [
+       "ACTUAL FLOW TEMPERATURE NHZ",
+       "48,8°C"
+      ],
+      [
+       "ACTUAL RETURN TEMPERATURE",
+       "43,2°C"
+      ],
+      [
+       "ACTUAL BUFFER TEMPERATURE",
+       "39,4°C"
+      ],
+      [
+       "SET BUFFER TEMPERATURE",
+       "45,2°C"
+      ],
+      [
+       "HEATING PRESSURE",
+       "1,74bar"
+      ],
+      [
+       "FLOW RATE",
+       "50,52l/min"
+      ],
+      [
+       "SYSTEM FROST PROTECTION",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "DHW",
+     [
+      [
+       "ACTUAL TEMPERATURE",
+       "44,7°C"
+      ],
+      [
+       "SET TEMPERATURE",
+       "46,4°C"
+      ],
+      [
+       "FLOW RATE",
+       "50,52l/min"
+      ]
+     ]
+    ],
+    [
+     "ENERGY MANAGEMENT",
+     [
+      [
+       "Disabled",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "SOURCE",
+     [
+      [
+       "SOURCE TEMPERATURE",
+       "7,5°C"
+      ],
+      [
+       "SOURCE PRESSURE",
+       "1,17bar"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,2": [
+    [
+     "AMOUNT OF HEAT",
+     [
+      [
+       "VD HEATING DAY",
+       "169,832kWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "196,819MWh"
+      ],
+      [
+       "VD DHW DAY",
+       "19,200kWh"
+      ],
+      [
+       "VD DHW TOTAL",
+       "65,165MWh"
+      ],
+      [
+       "NHZ HEATING TOTAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ DHW TOTAL",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "POWER CONSUMPTION",
+     [
+      [
+       "VD HEATING DAY",
+       "52,849kWh"
+      ],
+      [
+       "VD HEATING TOTAL",
+       "51,859MWh"
+      ],
+      [
+       "VD DHW DAY",
+       "6,517kWh"
+      ],
+      [
+       "VD DHW TOTAL",
+       "18,809MWh"
+      ]
+     ]
+    ],
+    [
+     "RUNTIME",
+     [
+      [
+       "VD HEATING",
+       "9494h"
+      ],
+      [
+       "VD DHW",
+       "3127h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "69h"
+      ]
+     ]
+    ],
+    [
+     "STARTS",
+     [
+      [
+       "COMPRESSOR",
+       "46899"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "OPERATING STATUS",
+     [
+      [
+       "HEATING CIRCUIT 1 PUMP",
+       "IMG:on"
+      ],
+      [
+       "DHW MODE",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSOR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "STATUS",
+     [
+      [
+       "SOURCE PUMP",
+       "IMG:on"
+      ],
+      [
+       "BUFFER CHARGING PUMP",
+       "IMG:on"
+      ],
+      [
+       "DHW VALVE",
+       "IMG:on"
+      ],
+      [
+       "VERDICHTERSCHUETZ",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "REMAINING IDLE TIME",
+     [
+      [
+       "REMAINING IDLE TIME",
+       "0min"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,1": [
+    [
+     "CONTROLLER",
+     [
+      [
+       "WPM 3i",
+       "IMG:on"
+      ],
+      [
+       "SOFTWARE",
+       "6"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "MAJOR",
+       "12"
+      ],
+      [
+       "MINOR",
+       "2"
+      ],
+      [
+       "REVISION",
+       "3"
+      ],
+      [
+       "BUILDNUMMER",
+       "260"
+      ]
+     ]
+    ],
+    [
+     "CAN-STATUS",
+     [
+      [
+       "OK",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ]
+  },
+  "_language": "ENGLISH"
+ },
+ "wpm3i_isgweb_fr": {
+  "_device": "WPF 16 (brine/water), WPM 3i, ISG web, v12.2.3 - French",
+  "nav": [
+   [
+    "FRANÇAIS",
+    "?s=5,4"
+   ],
+   [
+    "DÉMARRAGE",
+    "?s=0"
+   ],
+   [
+    "INSTALLATION",
+    "?s=1,0"
+   ],
+   [
+    "POMPE A CHALEUR",
+    "?s=1,2"
+   ],
+   [
+    "LICENCE TERMS",
+    "?s=1,4"
+   ],
+   [
+    "RÈGLES D’UTILISATION ET DE PROTECTION DES DONNÉES PERSONNELLES",
+    "?s=1,5"
+   ],
+   [
+    "UTILISATION ET INSTALLATION",
+    "?s=1,6"
+   ],
+   [
+    "INSTALLATION",
+    "?s=2,0"
+   ],
+   [
+    "SYSTÈME",
+    "?s=2,1"
+   ],
+   [
+    "LISTE ERREURS",
+    "?s=2,3"
+   ],
+   [
+    "PROGRAMME DE CHAUFFAGE",
+    "?s=3,0"
+   ],
+   [
+    "CHAUFFER",
+    "?s=4,0"
+   ],
+   [
+    "Réseau",
+    "?s=5,0"
+   ],
+   [
+    "LANGUE",
+    "?s=5,4"
+   ]
+  ],
+  "pages": {
+   "?s=1,0": [
+    [
+     "CHAUFFAGE",
+     [
+      [
+       "TEMPERATURE EXTERIEURE",
+       "5,9°C"
+      ],
+      [
+       "TEMPERATURE REELLE HK 1",
+       "40,0°C"
+      ],
+      [
+       "TEMPERATURE CONS. HK 1",
+       "45,2°C"
+      ],
+      [
+       "TEMP. DEPART REELLE WP",
+       "50,9°C"
+      ],
+      [
+       "TEMP. DEPART REELLE NHZ",
+       "51,1°C"
+      ],
+      [
+       "TEMP. REELLE RETOUR",
+       "45,4°C"
+      ],
+      [
+       "TEMP. REELLE TAMPON",
+       "40,0°C"
+      ],
+      [
+       "TEMP. CONSIGNE TAMPON",
+       "45,2°C"
+      ],
+      [
+       "PRESSION CHAUFFAGE",
+       "1,76bar"
+      ],
+      [
+       "DEBIT VOLUMIQUE",
+       "50,52l/min"
+      ],
+      [
+       "PROTECT. HORS GEL INSTALL",
+       "4,0°C"
+      ]
+     ]
+    ],
+    [
+     "EAU CHAUDE SANITAIRE",
+     [
+      [
+       "TEMPERATURE REELLE",
+       "44,2°C"
+      ],
+      [
+       "TEMPERATURE  CONSIGNE",
+       "46,4°C"
+      ],
+      [
+       "DEBIT VOLUMIQUE",
+       "50,52l/min"
+      ]
+     ]
+    ],
+    [
+     "ENERGY MANAGEMENT",
+     [
+      [
+       "Désactivé",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "SOURCE",
+     [
+      [
+       "TEMPERATURE SOURCE",
+       "7,5°C"
+      ],
+      [
+       "PRESSION SOURCE",
+       "1,17bar"
+      ]
+     ]
+    ]
+   ],
+   "?s=1,2": [
+    [
+     "QUANTITE DE CHALEUR",
+     [
+      [
+       "COMP. CHAUFFAGE JOUR",
+       "169,832kWh"
+      ],
+      [
+       "COMP. CHAUFFAGE TOTAL",
+       "196,819MWh"
+      ],
+      [
+       "COMP. ECS JOUR",
+       "19,200kWh"
+      ],
+      [
+       "COMP. ECS TOTAL",
+       "65,165MWh"
+      ],
+      [
+       "NHZ CHAUFFAGE TOTAL",
+       "0,000MWh"
+      ],
+      [
+       "NHZ ECS TOTAL",
+       "0,000MWh"
+      ]
+     ]
+    ],
+    [
+     "PUISSANCE ABSORBEE",
+     [
+      [
+       "COMP. CHAUFFAGE JOUR",
+       "52,849kWh"
+      ],
+      [
+       "COMP. CHAUFFAGE TOTAL",
+       "51,859MWh"
+      ],
+      [
+       "COMP. ECS JOUR",
+       "6,517kWh"
+      ],
+      [
+       "COMP. ECS TOTAL",
+       "18,809MWh"
+      ]
+     ]
+    ],
+    [
+     "DURÉE FONCTIONNEMENT",
+     [
+      [
+       "COMP. CHAUFFAGE",
+       "9494h"
+      ],
+      [
+       "COMP. ECS",
+       "3127h"
+      ],
+      [
+       "NHZ 1",
+       "0h"
+      ],
+      [
+       "NHZ 2",
+       "0h"
+      ],
+      [
+       "NHZ 1/2",
+       "69h"
+      ]
+     ]
+    ],
+    [
+     "DÉMARRAGES",
+     [
+      [
+       "COMPRESSEUR",
+       "46899"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,0": [
+    [
+     "ÉTAT DE FONCTIONNEMENT",
+     [
+      [
+       "CIRCULATEUR CIRC. CHAUFFAGE 1",
+       "IMG:on"
+      ],
+      [
+       "MODE ECS",
+       "IMG:on"
+      ],
+      [
+       "COMPRESSEUR",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "ÉTAT",
+     [
+      [
+       "CIRCULATEUR SOURCE",
+       "IMG:on"
+      ],
+      [
+       "CIRCULAT. PAC-TAMPON",
+       "IMG:on"
+      ],
+      [
+       "VANNE ECS",
+       "IMG:on"
+      ],
+      [
+       "VERDICHTERSCHUETZ",
+       "IMG:on"
+      ]
+     ]
+    ],
+    [
+     "TEMPO. RESTANTE",
+     [
+      [
+       "TEMPO. RESTANTE",
+       "0min"
+      ]
+     ]
+    ]
+   ],
+   "?s=2,1": [
+    [
+     "RÉGULATEUR",
+     [
+      [
+       "WPM 3i",
+       "IMG:on"
+      ],
+      [
+       "LOGICIEL",
+       "6"
+      ]
+     ]
+    ],
+    [
+     "ISG",
+     [
+      [
+       "MAJOR",
+       "12"
+      ],
+      [
+       "MINOR",
+       "2"
+      ],
+      [
+       "REVISION",
+       "3"
+      ],
+      [
+       "BUILDNUMMER",
+       "260"
+      ]
+     ]
+    ],
+    [
+     "CAN-STATUS",
+     [
+      [
+       "OK",
+       "IMG:on"
+      ]
+     ]
+    ]
+   ]
+  },
+  "_language": "FRANÇAIS"
+ }
+}

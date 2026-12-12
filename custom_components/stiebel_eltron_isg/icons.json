@@ -410,6 +410,16 @@
             "ventilation_air_target_flow_rate": {
                 "default": "mdi:fan"
             }
+        },
+        "button": {
+            "scan_registers": {
+                "default": "mdi:magnify-scan"
+            }
+        }
+    },
+    "services": {
+        "scan_registers": {
+            "service": "mdi:magnify-scan"
         }
     }
 }

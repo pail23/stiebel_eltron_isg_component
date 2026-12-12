@@ -26,6 +26,7 @@ from custom_components.stiebel_eltron_isg.sensor import (
     StiebelEltronISGSensor,
     StiebelEltronSensorEntityDescription,
 )
+from tests.runtime_helpers import runtime_of
 
 
 def test_library_modbus_error_is_the_transport_error() -> None:
@@ -75,6 +76,7 @@ async def test_coordinator_and_entity_recover_after_repeated_offline_updates(
     coordinator = StiebelEltronDataCoordinator(
         hass, mock_config_entry, api, ControllerModel.WPM_3, "isg.local"
     )
+    mock_config_entry.runtime_data = runtime_of(coordinator)
     entity = StiebelEltronISGSensor(
         coordinator,
         mock_config_entry,

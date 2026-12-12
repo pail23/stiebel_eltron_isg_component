@@ -216,6 +216,7 @@ reset_heatpump
 return_temperature
 return_temperature_wp1
 return_temperature_wp2
+scan_registers
 second_generator_dhw
 second_generator_heating
 service

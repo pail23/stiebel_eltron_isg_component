@@ -77,7 +77,7 @@ async def test_fan_service_uses_active_stage_only(
         ("holding", address, [3])
     ]
     assert all(unit.holding[a] == v for a, v in original.items() if a != address)
-    await mock_config_entry.runtime_data.async_refresh()
+    await mock_config_entry.runtime_data.modbus.async_refresh()
     assert hass.states.get(entity_id).attributes["fan_mode"] == "high"
     await set_fan("high")
     assert len(writes) == 1
@@ -95,7 +95,7 @@ async def test_manual_stage_unavailable_and_mode_change(
         blocking=True,
     )
     assert [(w.address, w.values) for w in writes] == [(1020, [2])]
-    coordinator = mock_config_entry.runtime_data
+    coordinator = mock_config_entry.runtime_data.modbus
     await coordinator.async_refresh()
     assert hass.states.get(entity_id).attributes["fan_mode"] == "medium"
     unit.holding[1000] = 3

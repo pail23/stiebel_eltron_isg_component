@@ -3,9 +3,22 @@
 # Base component constants
 ATTR_MANUFACTURER = "Stiebel Eltron"
 DOMAIN = "stiebel_eltron_isg"
+# Name of a new entry when none was given; it also names the device and so the
+# entity ids (sensor.isg_...).
+DEFAULT_TITLE = "ISG"
+# Title earlier releases gave an unnamed entry; its device keeps the model name.
+LEGACY_DEFAULT_TITLE = "Stiebel Eltron"
 DEFAULT_SCAN_INTERVAL = 30
 DEFAULT_PORT = 502
 UNIT_ID = 1
+
+# Config entry data. Entries created before the web interface was added have
+# neither key: they read Modbus only.
+CONF_USE_MODBUS = "use_modbus"
+CONF_USE_HTTP = "use_http"
+# While Modbus is unreachable at setup, the entry runs on the web interface
+# and is reloaded after this long to try Modbus again.
+MODBUS_RETRY_DELAY = 300  # seconds
 
 ACTUAL_TEMPERATURE = "actual_temperature"
 TARGET_TEMPERATURE = "target_temperature"
@@ -303,5 +316,17 @@ VENTILATION_STAGE_ECO = "ventilation_stage_eco"
 VENTILATION_STAGE_STANDBY = "ventilation_stage_standby"
 
 RESET_HEATPUMP = "reset_heatpump"
+SCAN_REGISTERS = "scan_registers"
 ACTIVE_ERROR = "active_error"
 ERROR_STATUS = "error_status"
+
+
+# Values of heat pump 1 that repeat a system value when the installation has a
+# single heat pump. Without a cascade they are created disabled, as long as the
+# system value holds one; on a cascade they tell the heat pumps apart.
+SINGLE_HEAT_PUMP_DUPLICATES = {
+    HEAT_PUMP_1_ON: COMPRESSOR_ON,
+    FLOW_TEMPERATURE_WP1: FLOW_TEMPERATURE_WP,
+    RETURN_TEMPERATURE_WP1: RETURN_TEMPERATURE,
+    VOLUME_STREAM_WP1: VOLUME_STREAM,
+}

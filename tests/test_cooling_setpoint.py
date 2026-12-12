@@ -21,6 +21,7 @@ from custom_components.stiebel_eltron_isg.const import (
 )
 from custom_components.stiebel_eltron_isg.coordinator import CONTROLLER_FAMILIES
 from custom_components.stiebel_eltron_isg.entity import build_unique_id
+from tests.runtime_helpers import modbus_runtime
 
 
 @pytest.mark.parametrize(
@@ -86,11 +87,12 @@ async def test_wpmsystem_cooling_setpoint_reads_register_1603(
 async def test_cooling_setpoint_sensor_is_limited_to_wpmsystem(model) -> None:
     """No other controller family receives the WPMsystem-only register."""
     entry = SimpleNamespace(
-        runtime_data=SimpleNamespace(
+        data={},
+        runtime_data=modbus_runtime(
             model=model,
             family=CONTROLLER_FAMILIES[model],
             offers_component=lambda _: False,
-        )
+        ),
     )
     add_entities = MagicMock()
     with patch.object(

@@ -147,7 +147,7 @@ async def test_optional_block_refused_after_a_successful_read_until_answered_aga
         return hass.states.get(entity_id).state
 
     async def poll() -> None:
-        await mock_config_entry.runtime_data.async_refresh()
+        await mock_config_entry.runtime_data.modbus.async_refresh()
         await hass.async_block_till_done()
 
     assert state_of(key) == served

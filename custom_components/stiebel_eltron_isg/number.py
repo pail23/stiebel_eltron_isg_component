@@ -65,7 +65,12 @@ from .coordinator import (
     StiebelEltronConfigEntry,
     StiebelEltronDataCoordinator,
 )
-from .entity import StiebelEltronISGEntity, ValueAccessor, async_add_when_served
+from .entity import (
+    StiebelEltronISGEntity,
+    ValueAccessor,
+    async_add_when_served,
+    async_add_when_valued,
+)
 
 PARALLEL_UPDATES = 1
 
@@ -381,22 +386,34 @@ _NUMBER_TYPES = {
 
 
 async def async_setup_entry(
-    _hass: HomeAssistant,
+    hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
     async_add_devices: AddEntitiesCallback,
 ) -> None:
     """Set up the number platform."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.modbus
+    if coordinator is None:
+        # Controls need Modbus; the web interface only reads.
+        return
     if coordinator.model is ControllerModel.WPMsystem:
         descriptions = NUMBER_TYPES_WPMSYSTEM
     elif coordinator.model is ControllerModel.LWZ_R290:
         descriptions = NUMBER_TYPES_THZ
     else:
         descriptions = _NUMBER_TYPES[coordinator.family]
-    async_add_devices([
-        StiebelEltronISGNumberEntity(coordinator, entry, description)
-        for description in descriptions
-    ])
+    # A setpoint the controller leaves empty (a heating circuit, cooling or
+    # hot water the installation does not have) gets no entity.
+    async_add_when_valued(
+        hass,
+        entry,
+        descriptions,
+        lambda description: StiebelEltronISGNumberEntity(
+            coordinator, entry, description
+        ),
+        async_add_devices,
+        domain="number",
+        keep=[description.key for description in THZ_VENTILATION_NUMBER_TYPES],
+    )
     if coordinator.model is ControllerModel.LWZ_R290:
         # Only the THZ 7.1 (LWZ_R290) is confirmed on hardware.
         async_add_when_served(
