@@ -11,7 +11,7 @@ dependencies = [
     # Match Home Assistant Core's required shared Modbus backend for tests.
     "modbus-connection[tmodbus]==4.12.8",
     # Home Assistant's own test package; it pins the matching homeassistant.
-    "pytest-homeassistant==2026.12.0",
+    "pytest-homeassistant==2026.12.1",
     # The version Home Assistant 2026.12 pins for its built-in integration.
     "pystiebeleltron[tmodbus]==0.11.0",
     # Keep the test stack aligned with Home Assistant's Modbus manifest.
