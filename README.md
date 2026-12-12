@@ -11,52 +11,174 @@
 
 [![Community Forum][forum-shield]][forum]
 
-## What this integration does
+This custom integration connects Home Assistant to a Stiebel Eltron / Tecalor
+ISG over **both** local interfaces of the ISG, with one config entry per ISG:
 
-This custom integration connects Home Assistant directly to an ISG over the
-local Modbus TCP interface. It does not require the Stiebel Eltron cloud or a
-Web-Monitoring subscription.
+- **Modbus TCP** – fast, and the only interface that can *control* the heat
+  pump (setpoints, operating modes, SG Ready, climate entities).
+- **ISG web interface (Servicewelt)** – read-only, but it shows values Modbus
+  does not provide (pressures, compressor speed, source pump, last message,
+  efficiency, software versions, …) and it is the only interface on older ISGs
+  without Modbus.
 
-Supported controller families include WPM 3, WPM 3i, WPMsystem, LWZ, LWZ x04
-SOL and LWZ R290. The exact entities depend on the controller and the registers
-it exposes. They can include temperatures, operating states, energy values,
-climate controls, setpoints, operating modes and SG Ready inputs.
+Modbus is read first; the web interface only fills the gaps. Nothing goes
+through the Stiebel Eltron cloud, and no Web-Monitoring subscription is needed.
 
-Although the integration was created for Stiebel Eltron devices, it can also be
-used with compatible Tecalor devices.
+The web interface part is based on
+[pmq/stiebel-eltron-http](https://github.com/pmq/stiebel-eltron-http).
 
-For read-only values available on the local Servicewelt pages but not through
-Modbus, the separate [Stiebel Eltron HTTP integration](https://github.com/pmq/stiebel-eltron-http)
-may provide additional sensors. It reads the local web pages and does not
-control the heat pump; available values depend on the ISG page layout.
+**Contents:** [Quick start](#quick-start) ·
+[Names and entity IDs](#names-and-entity-ids) ·
+[How values are chosen](#how-values-are-chosen) ·
+[Supported devices](#supported-devices) · [Installation](#installation) ·
+[Configuration](#configuration) · [Migrating](#migrating) ·
+[Diagnostics](#diagnostics-and-register-scan) ·
+[Energy and long-term statistics](#energy-and-long-term-statistics) ·
+[Troubleshooting](#troubleshooting) · [Release notes](#upgrading-to-202612)
+
+## Quick start
+
+1. Install the integration (see [Installation](#installation)) and restart
+   Home Assistant.
+2. **Settings → Devices & services → Add integration → Stiebel Eltron ISG**.
+3. Enter the IP address of the ISG. Keep the name `ISG`, or give each ISG a
+   short name of its own (`HS13`, `Garage`). Add the web login only if the
+   Servicewelt asks for one.
+4. The setup checks Modbus and the web interface and uses whatever answers.
+
+## Names and entity IDs
+
+### The name field: short names, short entity IDs
+
+Home Assistant builds an entity ID from the **device name** and the **entity
+name**. The name you enter during setup becomes the device name, so it is the
+first part of every entity ID of that ISG:
+
+| Name entered | Example entity ID |
+|---|---|
+| `ISG` (default) | `sensor.isg_aussentemperatur` |
+| `HS13` | `sensor.hs13_aussentemperatur` |
+| a long name such as `Stiebel Eltron WPMsystem` | `sensor.stiebel_eltron_wpmsystem_aussentemperatur` |
+
+The default is therefore the short `ISG`. With several ISGs, give each one a
+short name of its own; an empty name also falls back to `ISG`.
+
+- Renaming the entry later renames the device on the next reload. Existing
+  entity IDs stay as they are; only entities added afterwards use the new name.
+- Entries created by earlier releases under the title "Stiebel Eltron" keep the
+  controller model as their device name, so nothing changes for them.
+
+### Entity names follow the ISG web interface
+
+Where a Modbus value is also shown on the Servicewelt pages, the entity is
+named with the **wording of the ISG web interface** in that language: for
+example *Heizungsdruck* rather than *Heizdruck*, *Puffer-Isttemperatur* rather
+than *Ist-Temperatur Puffer*. What you see in Home Assistant then matches what
+you see on the ISG and in the Stiebel Eltron manuals. German, English, Dutch,
+French, Italian and Czech follow the ISG's own labels. The ISG has no
+Portuguese or Slovak interface, so in those languages the web values without
+a Modbus counterpart show their English names.
+
+- On a single heat pump the heat pump 1 values carry the suffix **WP1**
+  (*Hochdruck WP1*) so they cannot be mistaken for system values.
+- A few LWZ values keep their earlier names where the web wording would give
+  two entities the same name.
+- This changes displayed names only. Entity IDs of existing entities do not
+  change; new entities get IDs from the new names.
+
+## How values are chosen
+
+For every value the integration decides which interface reads it:
+
+1. **Modbus first.** If Modbus serves a value, the Modbus entity is used and
+   the web interface does not create a second entity for it.
+2. **Web for the rest.** Values that exist only on the web pages become web
+   entities of the same device.
+3. **Web stands in.** If a value is paired with a Modbus register that stays
+   empty on this controller (no entity, or the entity is unavailable/unknown),
+   the web entity is created instead. A web entity that later becomes
+   redundant because Modbus starts serving the value is removed again.
+4. **Daily energy counters come from the web.** The web pages show the
+   counters of the current day with decimals; the Modbus day registers only
+   carry the residue the controller keeps after moving whole kWh to its total
+   register. The Modbus "today" entities therefore show the web value whenever
+   the web interface delivers one and fall back to Modbus otherwise.
+5. **Web only.** On an ISG without Modbus (or with Modbus switched off), every
+   value is read from the web interface. If Modbus is configured but not
+   reachable at startup, the entry starts web-only, raises a repair issue and
+   retries Modbus every 5 minutes.
+
+Empty registers are not turned into entities: a Modbus entity is created once
+its register has held a value. Disabled entities whose register is empty, or
+that the controller does not offer at all (left over from earlier releases),
+are removed from the entity registry at startup and come back by themselves
+once a value arrives. Enabled entities are never removed.
+
+**The web interface decides which sensors start enabled.** With both
+interfaces configured, a new Modbus sensor or binary sensor whose value the
+web pages of this ISG show is created enabled and read via Modbus. Modbus
+sensors the web pages do not show (registers the controller family declares
+but this installation hardly uses) are created disabled and can be enabled in
+Home Assistant when needed. The error state is always enabled, and values the
+web pages show in another form count as shown: the energy counters (web total)
+and, with a single heat pump, the system values that replace heat pump 1.
+"NHZ stages running" and "summer mode" always start enabled. Cooling states
+(cooling mode, cooling circuit setpoint) start enabled only on a plant that has a
+cooling setpoint (area, fan coil or cooling circuit), and the hot water energy
+counters only on a plant with a hot water setpoint; elsewhere they would only
+ever show off or zero. High pressure, low pressure and hot
+gas temperature start enabled when their register holds a plausible value
+(0.5–60 bar, −30–150 °C), even where the web pages do not show them. On the first
+start the integration waits for the first answer of the web interface to make
+this choice; without the web interface every valued sensor starts enabled.
+Existing entities keep their enabled/disabled state.
+
+Refrigerant-circuit values (high and low pressure WP1/WP2, evaporator and
+condenser temperature) are in the **Diagnostic** category.
+
+On an installation with a single heat pump, the heat pump 1 values that repeat
+a system value (heat pump 1 on, flow and return temperature WP1, volume stream
+WP1) are created disabled, as long as the system value holds one. On a cascade
+they stay enabled, since they tell the heat pumps apart. Stiebel Eltron's
+"not available" markers (`32764`–`32768`, also scaled as `-3276.4` or
+`-327.64`) are treated as missing values, not as measurements.
+
+The pairing table lives in
+[`value_sources.py`](custom_components/stiebel_eltron_isg/value_sources.py).
+
+## Supported devices
+
+Modbus: WPM 3, WPM 3i, WPMsystem, LWZ, LWZ x04 SOL and LWZ R290 (via
+[pystiebeleltron](https://github.com/pail23/pystiebeleltron)). The exact
+entities depend on the controller and the registers it exposes.
+
+Web interface: any ISG whose Servicewelt pages are shown in one of the ISG's
+languages: German, English, French, Dutch, Italian, Swedish, Polish, Czech,
+Hungarian, Spanish, Finnish or Danish. Labels the integration does not know
+yet are listed as `unknown_labels` in the diagnostics; please open an issue
+with that list.
+
+Compatible Tecalor devices work as well.
 
 For a register this integration does not read, you can add your own sensor with
 the [Modbus integration](https://www.home-assistant.io/integrations/modbus/)
-of Home Assistant. It opens its own connection to the ISG. In a read-only test
-on a WPM 3i, two additional Modbus clients read without errors while this
-integration kept working; other controllers and older ISG firmware are
-untested. Use unit ID 1 and the address one lower than the one in the Stiebel
-Eltron Modbus manual, for example `address: 1500` for the WPM operating mode
-listed at 1501. Prefer read-only sensors there, because writes through it bypass
-the range checks of this integration.
-
-Registers that only exist after editing the ISG's SD card are not supported by
-this integration.
+of Home Assistant. Use unit ID 1 and the address one lower than the one in the
+Stiebel Eltron Modbus manual, for example `address: 1500` for the WPM operating
+mode listed at 1501. Prefer read-only sensors there, because writes through it
+bypass the range checks of this integration.
 
 ## Prerequisites
 
-You need:
-
 1. An ISG connected to the heat pump and the same local network as Home
-   Assistant.
-2. Modbus TCP enabled on the ISG.
-3. The IP address or hostname of the ISG. A DHCP reservation is recommended.
+   Assistant. A DHCP reservation for the ISG is recommended.
+2. For Modbus: Modbus TCP enabled on the ISG (port `502`).
+3. For the web interface: the Servicewelt reachable over HTTP. If it asks for a
+   login, have the user name and password at hand.
 
-For connecting the ISG device to your heat pump refer to the corresponding Stiebel Eltron documentation or ask your installer.
-There is no need to buy the "STIEBEL ELTRON Web-Monitoring" subscription.
-
-If you are using the ISG with the [STIEBEL ELTRON EMI extension](https://www.stiebel-eltron.de/de/home/service/smart-home/energy-management-interface-emi.html) make sure that your ISG Firmware is current because this Integration is using Modbus, older versions of ISG Software are not able to do Modbus and EMI at the same time. (ISG Software Version `v12.1.2` was tested by [@northalpha](https://github.com/northalpha) using this integration to be working).
-An update may be triggered via Stiebel Eltron Support (Kundendienst).
+If you are using the ISG with the [STIEBEL ELTRON EMI extension](https://www.stiebel-eltron.de/de/home/service/smart-home/energy-management-interface-emi.html),
+make sure the ISG firmware is current: older ISG software cannot serve Modbus
+and EMI at the same time (`v12.1.2` is known to work). Firmware updates are
+handled by Stiebel Eltron support.
 
 ## Installation
 
@@ -83,13 +205,94 @@ This is the preferred installation option:
 
 ## Configuration
 
-Configuration is entirely UI based. Enter the ISG host and Modbus TCP port
-(normally `502`). When the ISG advertises itself through DHCP, Home Assistant
-may discover it automatically.
+Go to **Settings → Devices & services → Add integration** and search for
+_Stiebel Eltron ISG_. When the ISG advertises itself through DHCP it is
+discovered automatically.
 
-To change the address later, open **Settings → Devices & services**, select the
-three-dot menu on the integration entry, and choose **Reconfigure**. Existing
-entity IDs and history are retained.
+| Field | Meaning |
+|---|---|
+| Host | IP address or host name of the ISG |
+| Name | Optional, pre-filled with `ISG`. Names the device and so the entity IDs, see [Names and entity IDs](#names-and-entity-ids). |
+| Port | Modbus TCP port, normally `502`. Leave it as it is on ISGs without Modbus. |
+| Username / Password | Only if the ISG web interface asks for a login |
+
+The setup checks both interfaces. Modbus and the web interface are enabled for
+whatever answers; the entry is created as soon as at least one of them works.
+A wrong web password is only reported when a user name was entered.
+
+To change the address or the web login later, open the entry's ⋮ menu and
+choose **Reconfigure**. Entity IDs and history are kept. If the web password
+changes on the ISG, Home Assistant asks for it again (re-authentication).
+
+Polling: Modbus every 30 seconds, the web interface once per minute.
+
+## Migrating
+
+### Adding the web interface to an existing entry
+
+Open the entry's ⋮ menu → **Reconfigure** and submit it (with the web login, if
+the ISG requires one). The web interface is detected and its entities are added
+to the same device. Entity IDs and history of the Modbus entities are kept.
+
+### From stiebel_eltron_http (web interface)
+
+1. Install this integration and add the ISG (or reconfigure the existing
+   Modbus entry as above).
+2. Check the new entities and the diagnostics. Values that the old integration
+   read from the web page are now either a Modbus entity or a web entity of the
+   new device.
+3. Point dashboards, automations and scripts at the new entity IDs.
+4. Disable the old `stiebel_eltron_http` entry and, once you are happy, remove
+   it.
+
+The new entities have new IDs, so the history and long-term statistics of the
+old web entities do not move over. Keep the old entry disabled rather than
+deleted for as long as you want to look at that history.
+
+## Diagnostics and register scan
+
+### Seeing where each value comes from
+
+Download the diagnostics of the entry (**Settings → Devices & services →
+Stiebel Eltron ISG → ⋮ → Download diagnostics**). It contains:
+
+- `value_sources` – every entity with its source (`modbus` or `http`), key,
+  current state and whether it is disabled,
+- `value_pairs` – for every value both interfaces know, the web value next to
+  the Modbus state, so deviations are easy to spot,
+- `modbus` / `http` – the raw data of both interfaces.
+
+MAC addresses, serial numbers, the heat pump id and the configured credentials are
+redacted.
+
+### Scanning all Modbus registers (debugging)
+
+To find out which Modbus register holds a value the web interface shows, or
+to check a pairing on a real device, the integration can read every register
+block of the controller once:
+
+- **Action** `stiebel_eltron_isg.scan_registers` (Developer tools → Actions)
+  with the entry and the mode `known` (the ranges the library reads) or `full`
+  (also the gaps between them, to find undocumented registers). The result is
+  returned as the action response.
+- **Button** _Scan Modbus registers_ (diagnostic, disabled by default) runs a
+  full scan.
+
+The last result is part of the diagnostics download under `register_scan`:
+
+- `registers` – every address read, with the address as in the Stiebel Eltron
+  Modbus documentation (`address`) and on the wire (`wire`), the raw and signed
+  value, the value at scale 0.1 and 0.01, whether it is the "not available"
+  marker, and the library field that reads it,
+- `not_read_by_library` – registers that hold a value no entity reads,
+- `web_matches` – for every numeric web value, the registers holding the same
+  number at scale 1, 0.1 or 0.01 (`exact` matches first), and the library
+  fields whose decoded value equals it (this also finds totals spread over
+  several registers),
+- `failed_reads` – addresses the controller refused.
+
+A scan only reads; it never writes. A full scan takes a few seconds and shares
+the connection with the regular poll.
 
 ## Energy and long-term statistics
 
@@ -216,7 +419,7 @@ averaging these instantaneous estimates is not an energy-period COP.
 1. Open **Settings → Devices & services**.
 2. Select the three-dot menu on the Stiebel Eltron ISG entry and choose
    **Delete**.
-3. To remove the code as well, uninstall the repository in HACS and restart
+3. To remove the code as well, uninstall the repository in HACS / the Marketplace and restart
    Home Assistant.
 
 Removing the entry stops polling and removes its devices and entities. Recorder
@@ -225,6 +428,11 @@ history is retained by Home Assistant until it is deleted separately.
 ## Troubleshooting
 
 - Verify that Home Assistant can reach the ISG on the configured host and port.
+- A repair issue _Modbus of … is not reachable_ means the entry runs on the web
+  interface alone. Check that Modbus TCP is enabled on the ISG; the integration
+  retries every 5 minutes and switches back on its own.
+- If a web value is missing, look at `http.unknown_labels` in the diagnostics.
+  Labels listed there are not known yet in the language of your ISG.
 - Confirm that Modbus TCP is enabled and that no firewall or VLAN rule blocks
   the connection.
 - Reserve the ISG address in DHCP, or use **Reconfigure** after an address
@@ -395,6 +603,12 @@ The compatibility shims are gone, along with `probe.py` and `client_bridge.py`:
 Note that the library uses wire addresses, which are one below the addresses in the
 Stiebel Eltron Modbus documentation. Documented register 1514 is `1513` in the
 library.
+
+## Credits
+
+The web interface part is based on
+[stiebel-eltron-http](https://github.com/pmq/stiebel-eltron-http) by
+[@pmq](https://github.com/pmq) (MIT license).
 
 ## Contributions are welcome!
 
