@@ -226,6 +226,50 @@ _BINARY_SENSOR_TYPES = {
 }
 
 
+WPM2_BINARY_SENSOR_TYPES = [
+    StiebelEltronBinarySensorEntityDescription(
+        key=ERROR_STATUS,
+        translation_key=ERROR_STATUS,
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        modbus_register=lambda api: api.system_state.fault_status,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_compressor",
+        translation_key="wpm2_compressor",
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=0,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_buffer_pump",
+        translation_key="wpm2_buffer_pump",
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=6,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_nhz1",
+        translation_key="wpm2_nhz1",
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=12,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_nhz2",
+        translation_key="wpm2_nhz2",
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=13,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_sg_input_1",
+        translation_key="wpm2_sg_input_1",
+        modbus_register=lambda api: api.wpm2_inputs.sg_input_1,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_sg_input_2",
+        translation_key="wpm2_sg_input_2",
+        modbus_register=lambda api: api.wpm2_inputs.sg_input_2,
+    ),
+]
+
+
 async def async_setup_entry(
     _hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
@@ -233,7 +277,11 @@ async def async_setup_entry(
 ) -> None:
     """Set up the binary_sensor platform."""
     coordinator = entry.runtime_data
-    descriptions = list(_BINARY_SENSOR_TYPES[coordinator.family])
+    descriptions = list(
+        WPM2_BINARY_SENSOR_TYPES
+        if coordinator.model is ControllerModel.WPM_2
+        else _BINARY_SENSOR_TYPES[coordinator.family]
+    )
     if coordinator.model in (ControllerModel.LWZ_R290, ControllerModel.WPMsystem):
         descriptions.extend(CIRCULATION_PUMP_BINARY_SENSOR_TYPES)
 

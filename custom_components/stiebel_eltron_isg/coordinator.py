@@ -24,6 +24,7 @@ from modbus_connection.model import Component
 from pystiebeleltron import ControllerModel
 from pystiebeleltron.lwz import LwzStiebelEltronAPI
 from pystiebeleltron.wpm import WpmStiebelEltronAPI
+from pystiebeleltron.wpm2 import Wpm2StiebelEltronAPI
 from pystiebeleltron.wpm3i import Wpm3iStiebelEltronAPI
 
 from custom_components.stiebel_eltron_isg.const import (
@@ -88,6 +89,7 @@ class ControllerFamily(Enum):
 
 CONTROLLER_FAMILIES: dict[ControllerModel, ControllerFamily] = {
     ControllerModel.WPM_3i: ControllerFamily.WPM_3I,
+    ControllerModel.WPM_2: ControllerFamily.WPM,
     ControllerModel.WPM_3: ControllerFamily.WPM,
     ControllerModel.WPMsystem: ControllerFamily.WPM,
     ControllerModel.LWZ_R290: ControllerFamily.WPM,
@@ -111,8 +113,12 @@ class StiebelEltronApi(Protocol):
         ...
 
 
-def create_api(family: ControllerFamily, unit: ModbusUnit) -> StiebelEltronApi:
+def create_api(
+    family: ControllerFamily, unit: ModbusUnit, model: ControllerModel | None = None
+) -> StiebelEltronApi:
     """Return the library client that reads a family's register layout."""
+    if model is ControllerModel.WPM_2:
+        return Wpm2StiebelEltronAPI(unit)
     if family is ControllerFamily.WPM_3I:
         return Wpm3iStiebelEltronAPI(unit)
     if family is ControllerFamily.WPM:
@@ -378,6 +384,8 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
 
     async def async_reset_heatpump(self) -> None:
         """Reset the heat pump."""
+        if self.model is ControllerModel.WPM_2:
+            raise HomeAssistantError("Reset register is not supported on WPM-2")
         _LOGGER.debug("Reset the heat pump")
         await self.write_component_value(
             "system_parameters", "reset", RESET_VALUES[self.family]
