@@ -67,6 +67,9 @@
         "write_failed": {
             "message": "The setting {field} could not be written because communication with the heat pump failed."
         },
+        "sg_ready_maximum_operation": {
+            "message": "Požadovanou teplotu nelze změnit, dokud je aktivní maximální provoz SG Ready (stav 4): tepelné čerpadlo pak používá maximální teplotu místnosti, omezenou pouze maximální teplotou topného okruhu."
+        },
         "operating_mode_unknown": {
             "message": "Toto nastavení nelze změnit, dokud není znám provozní režim tepelného čerpadla."
         }
