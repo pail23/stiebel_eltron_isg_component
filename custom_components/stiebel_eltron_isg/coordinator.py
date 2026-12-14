@@ -6,12 +6,11 @@ https://github.com/pail23/stiebel_eltron_isg
 
 import asyncio
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import timedelta
 from enum import Enum
 import logging
-from math import isfinite
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -26,15 +25,51 @@ from pystiebeleltron.lwz import LwzStiebelEltronAPI
 from pystiebeleltron.wpm import WpmStiebelEltronAPI
 from pystiebeleltron.wpm3i import Wpm3iStiebelEltronAPI
 
-from custom_components.stiebel_eltron_isg.const import (
+from .const import (
     ATTR_MANUFACTURER,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_TITLE,
     DOMAIN,
+    LEGACY_DEFAULT_TITLE,
 )
+from .values import is_measurement, valid_value
+
+if TYPE_CHECKING:
+    from .http.coordinator import HttpRuntime
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
 
-type StiebelEltronConfigEntry = ConfigEntry[StiebelEltronDataCoordinator]
+
+# Setpoints only an installation that can cool has a value for.
+_COOLING_SETPOINT_FIELDS = (
+    "set_room_temperature_area",
+    "set_flow_temperature_area",
+    "set_room_temperature_fan",
+    "set_flow_temperature_fan",
+    "set_temperature_cc_1_hk_1",
+)
+# Setpoints only an installation with domestic hot water has a value for.
+_DHW_SETPOINT_FIELDS = ("comfort_temperature_dhw", "eco_temperature_dhw")
+
+
+@dataclass
+class StiebelEltronRuntimeData:
+    """The interfaces a config entry reads, at least one of them is set.
+
+    ``modbus`` is None on ISGs without Modbus, and while Modbus could not be
+    reached at setup (the entry is reloaded to try again). ``http`` is None
+    unless reading the web interface is enabled.
+    """
+
+    modbus: StiebelEltronDataCoordinator | None
+    http: HttpRuntime | None = None
+    # result of the last register scan (debugging aid, see scan.py)
+    register_scan: dict[str, Any] | None = None
+    # one register scan at a time: a second request waits for the first
+    scan_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+
+
+type StiebelEltronConfigEntry = ConfigEntry[StiebelEltronRuntimeData]
 
 
 def _is_read_only_write_error(err: AttributeError, field: str) -> bool:
@@ -63,6 +98,19 @@ def _component_rows(component: Component) -> dict[str, Any]:
         if any(group):
             rows[name] = group
     return rows
+
+
+def device_name(entry: StiebelEltronConfigEntry, model: ControllerModel | None) -> str:
+    """Return the device name: the entry's name.
+
+    Renaming the entry renames the device (and new entity ids) on the next
+    reload, as the web integration did. An entry an earlier release left
+    unnamed keeps the model's name its device has had so far.
+    """
+    title = entry.title.strip()
+    if title == LEGACY_DEFAULT_TITLE and model is not None:
+        return coordinator_display_name(model)
+    return title or DEFAULT_TITLE
 
 
 def coordinator_display_name(model: ControllerModel) -> str:
@@ -153,6 +201,10 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
         self._refresh_generation = 0
         self._last_successful_refresh_generation = 0
         self._pending_writes: dict[tuple[str, str], PendingWrite] = {}
+        # Entity key -> register accessor, filled as the platforms set up, so
+        # the web interface can tell whether a register holds a value even
+        # when its entity is disabled.
+        self.registers: dict[str, Callable[[Any], float | int | None]] = {}
         self._write_lock = asyncio.Lock()
 
         super().__init__(
@@ -169,7 +221,7 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
         self.device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             configuration_url=f"http://{self._host}",
-            name=self.name,
+            name=device_name(entry, self._model),
             model=self._model.name,
             model_id=str(self._model.value),
             manufacturer=ATTR_MANUFACTURER,
@@ -184,6 +236,11 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
     def model(self) -> ControllerModel:
         """Return the controller model of the Stiebel Eltron ISG."""
         return self._model
+
+    @property
+    def api(self) -> StiebelEltronApi:
+        """Return the library client, for the register scan."""
+        return self._api
 
     @property
     def family(self) -> ControllerFamily:
@@ -273,19 +330,13 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
         self,
         value_reference: Callable[[Any], float | int | None],
     ) -> float | int | None:
-        """Return a value from a callable accessor.
+        """Return a value from a callable accessor, see :func:`valid_value`.
 
-        Accessors read the library's cache and raise nothing on their own; a
-        non-numeric result, such as the unavailable marker decoded to None, is
-        reported as no value, and so is ``nan`` or ``inf``. A ``bool`` stays a
-        value: the library decodes flags such as the fault status and the SG
-        Ready inputs to ``bool``. The client is passed untyped because accessors
-        reach model-specific attributes the shared protocol cannot express.
+        Accessors read the library's cache and raise nothing on their own. The
+        client is passed untyped because accessors reach model-specific
+        attributes the shared protocol cannot express.
         """
-        value = value_reference(self._api)
-        if not isinstance(value, (int, float)):
-            return None
-        return value if isinstance(value, bool) or isfinite(value) else None
+        return valid_value(value_reference(self._api))
 
     def has_value(
         self,
@@ -293,6 +344,65 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
     ) -> bool:
         """Check if a callable accessor has a value."""
         return self.get_value(value_reference) is not None
+
+    @property
+    def is_cascade(self) -> bool:
+        """Return True if a second heat pump reports values.
+
+        Only the WPM family addresses several heat pumps; an LWZ is one unit.
+        """
+        heat_pumps = getattr(
+            getattr(self._api, "system_values", None), "heat_pumps", None
+        )
+        if not isinstance(heat_pumps, list) or len(heat_pumps) < 2:
+            return False
+        fields = (
+            "flow_temperature",
+            "return_temperature",
+            "hot_gas_temperature",
+            "low_pressure",
+            "high_pressure",
+            "wp_water_flow_rate",
+        )
+        return any(
+            is_measurement(getattr(heat_pump, field, None))
+            for heat_pump in heat_pumps[1:]
+            for field in fields
+        )
+
+    @property
+    def can_cool(self) -> bool:
+        """Return True if the installation is set up for cooling."""
+        return self._has_setpoint(_COOLING_SETPOINT_FIELDS)
+
+    @property
+    def has_dhw(self) -> bool:
+        """Return True if the installation heats domestic hot water."""
+        return self._has_setpoint(_DHW_SETPOINT_FIELDS)
+
+    def _has_setpoint(self, fields: tuple[str, ...]) -> bool:
+        """Return True if one of the system parameter ``fields`` holds a value.
+
+        Setpoints of a function the installation lacks stay empty. A register
+        layout without these fields (LWZ) gives no answer, which counts as
+        True so nothing is hidden there.
+        """
+        parameters = getattr(self._api, "system_parameters", None)
+        if not any(hasattr(parameters, field) for field in fields):
+            return True
+        return any(
+            valid_value(getattr(parameters, field, None)) is not None
+            for field in fields
+        )
+
+    def key_has_value(self, key: str) -> bool | None:
+        """Return whether the register of an entity key holds a value.
+
+        None when no platform has declared the key.
+        """
+        if (register := self.registers.get(key)) is None:
+            return None
+        return self.has_value(register)
 
     def offers_component(self, component: str) -> bool:
         """Return True if the installed library has the optional ``component``.

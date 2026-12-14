@@ -24,6 +24,7 @@ from custom_components.stiebel_eltron_isg.diagnostics import (
     async_get_config_entry_diagnostics,
     async_get_device_diagnostics,
 )
+from tests.runtime_helpers import modbus_runtime, runtime_of
 
 
 def test_raw_data_privacy_audit_matches_dependency_version() -> None:
@@ -45,8 +46,9 @@ async def test_diagnostics_redact_host_and_preserve_useful_data(
         },
         options={"scan_interval": 60},
     )
-    mock_config_entry.runtime_data = SimpleNamespace(
+    mock_config_entry.runtime_data = modbus_runtime(
         model=ControllerModel.WPM_3,
+        last_update_success=True,
         get_raw_data=lambda: {
             "system_values": {"outside_temperature": "12.5 °C"},
             "energy_data": {"produced_heating_total": "12345 kWh"},
@@ -69,13 +71,19 @@ async def test_diagnostics_redact_host_and_preserve_useful_data(
         "name": "Ground floor heat pump",
     }
     assert config_diagnostics["options"] == {"scan_interval": 60}
-    assert config_diagnostics["data"] == [
-        {
+    assert config_diagnostics["modbus"] == {
+        "model": "WPM_3",
+        "model_id": 390,
+        "family": "wpm",
+        "last_update_success": True,
+        "data": {
             "system_values": {"outside_temperature": "12.5 °C"},
             "energy_data": {"produced_heating_total": "12345 kWh"},
         },
-        {"model": "WPM_3", "model_id": 390},
-    ]
+    }
+    # No web interface is read, so no value is shared between interfaces.
+    assert config_diagnostics["http"] is None
+    assert config_diagnostics["value_pairs"] == {}
 
     for diagnostics in (config_diagnostics, device_diagnostics):
         downloaded_json = json.dumps(diagnostics, cls=ExtendedJSONEncoder)
@@ -83,10 +91,8 @@ async def test_diagnostics_redact_host_and_preserve_useful_data(
         downloaded_diagnostics = json.loads(downloaded_json)
         assert downloaded_diagnostics["config_entry"][CONF_HOST] == REDACTED
         assert downloaded_diagnostics["config_entry"][CONF_PORT] == 1502
-        assert downloaded_diagnostics["data"][1] == {
-            "model": "WPM_3",
-            "model_id": 390,
-        }
+        assert downloaded_diagnostics["modbus"]["model"] == "WPM_3"
+        assert downloaded_diagnostics["modbus"]["model_id"] == 390
 
 
 @pytest.mark.parametrize(
@@ -113,20 +119,22 @@ async def test_diagnostics_with_real_library_components(
     coordinator = StiebelEltronDataCoordinator.__new__(StiebelEltronDataCoordinator)
     coordinator._api = api
     coordinator._model = model
+    coordinator.last_update_success = True
     entry = MockConfigEntry(
         domain=DOMAIN, data={CONF_HOST: "private.example", CONF_PORT: 502}
     )
-    entry.runtime_data = coordinator
+    entry.runtime_data = runtime_of(coordinator)
 
     result = await async_get_config_entry_diagnostics(hass, entry)
     device_result = await async_get_device_diagnostics(hass, entry, SimpleNamespace())
     assert result == device_result
-    components = result["data"][0]
+    components = result["modbus"]["data"]
     assert components["system_values"]["outside_temperature"] == "12.5 °C"
     assert "sg_ready_operating_state" in components["energy_system_information"]
     assert "operating_mode" in components["system_parameters"]
     # Components that were not read hold no value and are left out.
     assert "energy_data" not in components
-    assert result["data"][1] == {"model": model.name, "model_id": model.value}
+    assert result["modbus"]["model"] == model.name
+    assert result["modbus"]["model_id"] == model.value
     assert result["config_entry"][CONF_HOST] == REDACTED
     assert "private.example" not in json.dumps(result, cls=ExtendedJSONEncoder)

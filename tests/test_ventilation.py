@@ -17,6 +17,7 @@ from custom_components.stiebel_eltron_isg.coordinator import (
 from custom_components.stiebel_eltron_isg.entity import async_add_when_served
 from custom_components.stiebel_eltron_isg.number import THZ_VENTILATION_NUMBER_TYPES
 from custom_components.stiebel_eltron_isg.sensor import THZ_VENTILATION_SENSOR_TYPES
+from tests.runtime_helpers import runtime_of
 
 
 def _coordinator(api) -> StiebelEltronDataCoordinator:
@@ -116,7 +117,10 @@ class _Coordinator:
 def _entry(coordinator):
     unload: list = []
     return SimpleNamespace(
-        runtime_data=coordinator, async_on_unload=unload.append, unload=unload
+        data={},
+        runtime_data=runtime_of(coordinator),
+        async_on_unload=unload.append,
+        unload=unload,
     )
 
 

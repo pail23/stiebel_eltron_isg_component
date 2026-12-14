@@ -45,7 +45,7 @@ async def test_reset_button_becomes_unavailable_after_failed_refresh(
     assert hass.states.get(entity_id).state != STATE_UNAVAILABLE
 
     mock_wpm_api.async_update.side_effect = ModbusError("update failed")
-    await mock_config_entry.runtime_data.async_refresh()
+    await mock_config_entry.runtime_data.modbus.async_refresh()
     await hass.async_block_till_done()
 
     assert hass.states.get(entity_id).state == STATE_UNAVAILABLE

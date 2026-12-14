@@ -28,7 +28,7 @@ from .coordinator import (
     StiebelEltronConfigEntry,
     StiebelEltronDataCoordinator,
 )
-from .entity import StiebelEltronISGEntity, ValueAccessor
+from .entity import StiebelEltronISGEntity, ValueAccessor, async_add_when_valued
 
 PARALLEL_UPDATES = 1
 
@@ -129,6 +129,11 @@ class StiebelEltronClimateEntityDescription(ClimateEntityDescription):
     write_component: str = "system_parameters"
     eco_target_temp_write_field: str | None = None
     comfort_target_temp_write_field: str | None = None
+
+    @property
+    def modbus_register(self) -> ValueAccessor:
+        """Return the register that tells whether the circuit exists."""
+        return self.comfort_target_temp_register
 
 
 def _circuit(
@@ -254,12 +259,15 @@ LWZ_CLIMATE_TYPES = [
 
 
 async def async_setup_entry(
-    _hass: HomeAssistant,
+    hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
     async_add_devices: AddEntitiesCallback,
 ) -> None:
     """Set up the climate platform."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.modbus
+    if coordinator is None:
+        # Controls need Modbus; the web interface only reads.
+        return
     entities: list[StiebelEltronISGClimateEntity]
     if coordinator.family is ControllerFamily.LWZ:
         entities = [
@@ -273,10 +281,19 @@ async def async_setup_entry(
             descriptions = WPMSYSTEM_CLIMATE_TYPES
         else:
             descriptions = WPM_CLIMATE_TYPES
-        entities = [
-            StiebelEltronWPMClimateEntity(coordinator, entry, description)
-            for description in descriptions
-        ]
+        # A heating circuit the installation does not have keeps its
+        # setpoints empty and gets no entity.
+        async_add_when_valued(
+            hass,
+            entry,
+            descriptions,
+            lambda description: StiebelEltronWPMClimateEntity(
+                coordinator, entry, description
+            ),
+            async_add_devices,
+            domain="climate",
+        )
+        return
 
     async_add_devices(entities)
 

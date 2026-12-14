@@ -23,7 +23,8 @@
     "tmodbus"
   ],
   "requirements": [
-    "pystiebeleltron>=0.11.0,<0.12.0"
+    "pystiebeleltron>=0.11.0,<0.12.0",
+    "beautifulsoup4>=4.13.0"
   ],
   "version": "2025.10.0"
 }

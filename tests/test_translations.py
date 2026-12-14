@@ -43,6 +43,7 @@ from custom_components.stiebel_eltron_isg import (
     sensor,
     switch,
 )
+from custom_components.stiebel_eltron_isg.http import isg_values as http_values
 
 _PLATFORM_MODULES = (binary_sensor, button, climate, number, select, sensor, switch)
 
@@ -101,6 +102,12 @@ def _repair_translation_files() -> list[pathlib.Path]:
 def _platform(module: ModuleType) -> str:
     """Return the platform domain a module provides entities for."""
     return module.__name__.rsplit(".", 1)[-1]
+
+
+_HTTP_DESCRIPTIONS = {
+    "sensor": http_values.SENSOR_DESCRIPTIONS,
+    "binary_sensor": http_values.BINARY_SENSOR_DESCRIPTIONS,
+}
 
 
 def _descriptions(module: ModuleType) -> list[EntityDescription]:
@@ -235,6 +242,12 @@ def test_no_translation_is_orphaned(module: ModuleType) -> None:
     used = {
         description.translation_key
         for description in _descriptions(module)
+        if description.translation_key is not None
+    }
+    # The web interface values are added by the same platforms.
+    used |= {
+        description.translation_key
+        for description in _HTTP_DESCRIPTIONS.get(_platform(module), ())
         if description.translation_key is not None
     }
 
