@@ -157,9 +157,9 @@ heat and zero electricity, so its sensor stays unavailable while the ISG
 shows 0.00. The three water heating efficiency sensors follow the same rule
 with the water heating windows.
 
-WPMsystem also offers runtime counters: **Compressor Heating Heat Pump 1**,
-**Compressor Heating Water Heat Pump 1**, **Cooling Runtime Heat Pump 1**, and
-**NHZ 1 Runtime**, **NHZ 2 Runtime** and **NHZ 1/2 Runtime** for the electric
+WPMsystem also offers runtime counters: **Compressor heating heat pump 1**,
+**Compressor heating water heat pump 1**, **Cooling runtime heat pump 1**, and
+**NHZ 1 runtime**, **NHZ 2 runtime** and **NHZ 1/2 runtime** for the electric
 reheating stages. On a cascade, the first three count heat pump 1 only. An
 installation that heats its hot water with a separate DHW heat pump does not
 serve the hot water counter, so that sensor stays unavailable there.
@@ -167,10 +167,10 @@ serve the hot water counter, so that sensor stays unavailable there.
 ## Automation example
 
 Use the [heat pump fault notification blueprint](blueprints/automation/heat_pump_fault.yaml)
-to receive a notification when the ISG **Error Status** binary sensor changes
+to receive a notification when the ISG **Error status** binary sensor changes
 to **On**. In Home Assistant, go to **Settings → Automations & scenes → Blueprints**,
 choose **Import blueprint**, and paste the GitHub URL of the linked YAML file.
-Create an automation from it and select your heat pump's Error Status entity.
+Create an automation from it and select your heat pump's Error status entity.
 
 The default action creates a persistent notification in Home Assistant. You can
 replace it with your preferred notification action, such as a phone notification.
@@ -281,7 +281,7 @@ A lost network link is re-established by the shared backend on the next poll, so
 If another integration already uses the same Modbus endpoint with incompatible link settings, setup stops and reports that conflict instead of opening a second managed connection.
 Align the connection settings or remove the conflicting configuration before trying again.
 
-On WPMsystem, the sensors **Compressor Heating**, **Compressor Heating Water** and **Cooling Runtime** are removed.
+On WPMsystem, the sensors **Compressor heating**, **Compressor heating water** and **Cooling runtime** are removed.
 Their registers did not return values on the installations reported in #612, so the entities stayed unavailable.
 Existing registry entries are cleaned up automatically; recorder history and long-term statistics are kept.
 Remove these entities from dashboards and automations that still refer to them.
@@ -330,9 +330,9 @@ Treating that value as `TOTAL_INCREASING` makes Home Assistant interpret the res
 Existing registry entries stay enabled after the update, but no longer expose a state class.
 
 If a `Today` entity is configured in the Energy dashboard, replace it with the corresponding enabled cumulative entity.
-For example, replace **Produced Heating Today** with **Produced Heating**.
+For example, replace **Produced heating today** with **Produced heating**.
 This preferred `day_and_total` counter includes the current day's fractional energy while remaining cumulative.
-**Produced Heating Total** is also cumulative but is the whole-kWh lifetime counter that is updated when the day value is transferred.
+**Produced heating total** is also cumulative but is the whole-kWh lifetime counter that is updated when the day value is transferred.
 The same naming pattern applies to consumed and water-heating energy.
 Entity IDs depend on the installation and language, so select by the entity name under **Settings → Devices & services → Entities**.
 Statistics already stored under the old `Today` entity are not transferred to the replacement.

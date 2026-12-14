@@ -94,16 +94,16 @@
     "entity": {
         "sensor": {
             "actual_temperature": {
-                "name": "Actual Temperature"
+                "name": "Actual temperature"
             },
             "target_temperature": {
-                "name": "Target Temperature"
+                "name": "Target temperature"
             },
             "actual_temperature_fek": {
-                "name": "Actual Temperature FEK"
+                "name": "Actual temperature FEK"
             },
             "target_temperature_fek": {
-                "name": "Target Temperature FEK"
+                "name": "Target temperature FEK"
             },
             "actual_humidity": {
                 "name": "Humidity"
@@ -124,298 +124,298 @@
                 "name": "Humidity HK 5"
             },
             "dew_point_temperature": {
-                "name": "Dew Point Temperature"
+                "name": "Dew point temperature"
             },
             "dew_point_temperature_hk1": {
-                "name": "Dew Point Temperature HK 1"
+                "name": "Dew point temperature HK 1"
             },
             "dew_point_temperature_hk2": {
-                "name": "Dew Point Temperature HK 2"
+                "name": "Dew point temperature HK 2"
             },
             "dew_point_temperature_hk3": {
-                "name": "Dew Point Temperature HK 3"
+                "name": "Dew point temperature HK 3"
             },
             "dew_point_temperature_hk4": {
-                "name": "Dew Point Temperature HK 4"
+                "name": "Dew point temperature HK 4"
             },
             "dew_point_temperature_hk5": {
-                "name": "Dew Point Temperature HK 5"
+                "name": "Dew point temperature HK 5"
             },
             "outdoor_temperature": {
-                "name": "Outdoor Temperature"
+                "name": "Outdoor temperature"
             },
             "actual_temperature_hk1": {
-                "name": "Actual Temperature HK 1"
+                "name": "Actual temperature HK 1"
             },
             "target_temperature_hk1": {
-                "name": "Target Temperature HK 1"
+                "name": "Target temperature HK 1"
             },
             "actual_temperature_hk2": {
-                "name": "Actual Temperature HK 2"
+                "name": "Actual temperature HK 2"
             },
             "target_temperature_hk2": {
-                "name": "Target Temperature HK 2"
+                "name": "Target temperature HK 2"
             },
             "actual_temperature_hk3": {
-                "name": "Actual Temperature HK 3"
+                "name": "Actual temperature HK 3"
             },
             "target_temperature_hk3": {
-                "name": "Target Temperature HK 3"
+                "name": "Target temperature HK 3"
             },
             "actual_temperature_hk4": {
-                "name": "Actual Temperature HK 4"
+                "name": "Actual temperature HK 4"
             },
             "target_temperature_hk4": {
-                "name": "Target Temperature HK 4"
+                "name": "Target temperature HK 4"
             },
             "actual_temperature_hk5": {
-                "name": "Actual Temperature HK 5"
+                "name": "Actual temperature HK 5"
             },
             "target_temperature_hk5": {
-                "name": "Target Temperature HK 5"
+                "name": "Target temperature HK 5"
             },
             "actual_temperature_cooling_fancoil": {
-                "name": "Actual Temperature Cooling Fancoil"
+                "name": "Actual temperature cooling fancoil"
             },
             "target_temperature_cooling_fancoil": {
-                "name": "Target Temperature Cooling Fancoil"
+                "name": "Target temperature cooling fancoil"
             },
             "actual_temperature_cooling_surface": {
-                "name": "Actual Temperature Cooling Surface"
+                "name": "Actual temperature cooling surface"
             },
             "target_temperature_cooling_surface": {
-                "name": "Target Temperature Cooling Surface"
+                "name": "Target temperature cooling surface"
             },
             "target_temperature_cooling_circuit_1_hk1": {
-                "name": "Cooling Circuit 1 / HK1 Target Temperature"
+                "name": "Cooling circuit 1 / HK1 target temperature"
             },
             "solar_cylinder_temperature": {
-                "name": "Solar Cylinder Temperature"
+                "name": "Solar cylinder temperature"
             },
             "solar_runtime": {
-                "name": "Solar Runtime"
+                "name": "Solar runtime"
             },
             "actual_room_temperature_hk1": {
-                "name": "Actual Room Temperature HK 1"
+                "name": "Actual room temperature HK 1"
             },
             "target_room_temperature_hk1": {
-                "name": "Target Room Temperature HK 1"
+                "name": "Target room temperature HK 1"
             },
             "actual_room_temperature_hk2": {
-                "name": "Actual Room Temperature HK 2"
+                "name": "Actual room temperature HK 2"
             },
             "target_room_temperature_hk2": {
-                "name": "Target Room Temperature HK 2"
+                "name": "Target room temperature HK 2"
             },
             "actual_room_temperature_hk3": {
-                "name": "Actual Room Temperature HK 3"
+                "name": "Actual room temperature HK 3"
             },
             "actual_room_temperature_hk4": {
-                "name": "Actual Room Temperature HK 4"
+                "name": "Actual room temperature HK 4"
             },
             "actual_room_temperature_hk5": {
-                "name": "Actual Room Temperature HK 5"
+                "name": "Actual room temperature HK 5"
             },
             "target_room_temperature_hk3": {
-                "name": "Target Room Temperature HK 3"
+                "name": "Target room temperature HK 3"
             },
             "target_room_temperature_hk4": {
-                "name": "Target Room Temperature HK 4"
+                "name": "Target room temperature HK 4"
             },
             "target_room_temperature_hk5": {
-                "name": "Target Room Temperature HK 5"
+                "name": "Target room temperature HK 5"
             },
             "flow_temperature_wp": {
-                "name": "Flow Temperature WP"
+                "name": "Flow temperature WP"
             },
             "flow_temperature_nhz": {
-                "name": "Flow Temperature NHZ"
+                "name": "Flow temperature NHZ"
             },
             "flow_temperature": {
-                "name": "Flow Temperature"
+                "name": "Flow temperature"
             },
             "return_temperature": {
-                "name": "Return Temperature"
+                "name": "Return temperature"
             },
             "actual_temperature_buffer": {
-                "name": "Actual Temperature Buffer"
+                "name": "Actual temperature buffer"
             },
             "target_temperature_buffer": {
-                "name": "Target Temperature Buffer"
+                "name": "Target temperature buffer"
             },
             "heater_pressure": {
-                "name": "Heater Pressure"
+                "name": "Heater pressure"
             },
             "volume_stream": {
-                "name": "Volume Stream"
+                "name": "Volume stream"
             },
             "actual_temperature_water": {
-                "name": "Actual Temperature Water"
+                "name": "Actual temperature water"
             },
             "target_temperature_water": {
-                "name": "Target Temperature Water"
+                "name": "Target temperature water"
             },
             "solar_collector_temperature": {
-                "name": "Solar Collector Temperature"
+                "name": "Solar collector temperature"
             },
             "source_temperature": {
-                "name": "Source Temperature"
+                "name": "Source temperature"
             },
             "min_source_temperature": {
-                "name": "Min Source Temperature"
+                "name": "Min source temperature"
             },
             "source_pressure": {
-                "name": "Source Pressure"
+                "name": "Source pressure"
             },
             "hot_gas_temperature": {
-                "name": "Hot Gas Temperature"
+                "name": "Hot gas temperature"
             },
             "high_pressure": {
-                "name": "High Pressure"
+                "name": "High pressure"
             },
             "low_pressure": {
-                "name": "Low Pressure"
+                "name": "Low pressure"
             },
             "return_temperature_wp1": {
-                "name": "Return Temperature WP1"
+                "name": "Return temperature WP1"
             },
             "flow_temperature_wp1": {
-                "name": "Flow Temperature WP1"
+                "name": "Flow temperature WP1"
             },
             "hot_gas_temperature_wp1": {
-                "name": "Hot Gas Temperature WP1"
+                "name": "Hot gas temperature WP1"
             },
             "low_pressure_wp1": {
-                "name": "Low Pressure WP1"
+                "name": "Low pressure WP1"
             },
             "high_pressure_wp1": {
-                "name": "High Pressure WP1"
+                "name": "High pressure WP1"
             },
             "volume_stream_wp1": {
-                "name": "Volume Stream WP1"
+                "name": "Volume stream WP1"
             },
             "return_temperature_wp2": {
-                "name": "Return Temperature WP2"
+                "name": "Return temperature WP2"
             },
             "flow_temperature_wp2": {
-                "name": "Flow Temperature WP2"
+                "name": "Flow temperature WP2"
             },
             "hot_gas_temperature_wp2": {
-                "name": "Hot Gas Temperature WP2"
+                "name": "Hot gas temperature WP2"
             },
             "low_pressure_wp2": {
-                "name": "Low Pressure WP2"
+                "name": "Low pressure WP2"
             },
             "high_pressure_wp2": {
-                "name": "High Pressure WP2"
+                "name": "High pressure WP2"
             },
             "volume_stream_wp2": {
-                "name": "Volume Stream WP2"
+                "name": "Volume stream WP2"
             },
             "active_error": {
-                "name": "Active Error"
+                "name": "Active error"
             },
             "sg_ready_state": {
-                "name": "SG Ready State"
+                "name": "SG Ready state"
             },
             "produced_heating_total": {
-                "name": "Produced Heating Total"
+                "name": "Produced heating total"
             },
             "produced_heating": {
-                "name": "Produced Heating"
+                "name": "Produced heating"
             },
             "produced_water_heating_total": {
-                "name": "Produced Water Heating Total"
+                "name": "Produced water heating total"
             },
             "produced_water_heating": {
-                "name": "Produced Water Heating"
+                "name": "Produced water heating"
             },
             "consumed_heating_total": {
-                "name": "Consumed Heating Total"
+                "name": "Consumed heating total"
             },
             "consumed_heating": {
-                "name": "Consumed Heating"
+                "name": "Consumed heating"
             },
             "consumed_water_heating_total": {
-                "name": "Consumed Water Heating Total"
+                "name": "Consumed water heating total"
             },
             "consumed_water_heating": {
-                "name": "Consumed Water Heating"
+                "name": "Consumed water heating"
             },
             "consumed_heating_last_24h": {
-                "name": "Consumed Heating Last 24h"
+                "name": "Consumed heating last 24h"
             },
             "consumed_heating_12m": {
-                "name": "Consumed Heating Last 12 Months"
+                "name": "Consumed heating last 12 months"
             },
             "consumed_heating_prev_12m": {
-                "name": "Consumed Heating Previous 12 Months"
+                "name": "Consumed heating previous 12 months"
             },
             "consumed_cooling_last_24h": {
-                "name": "Consumed Cooling Last 24h"
+                "name": "Consumed cooling last 24h"
             },
             "consumed_cooling_12m": {
-                "name": "Consumed Cooling Last 12 Months"
+                "name": "Consumed cooling last 12 months"
             },
             "consumed_cooling_prev_12m": {
-                "name": "Consumed Cooling Previous 12 Months"
+                "name": "Consumed cooling previous 12 months"
             },
             "produced_cooling_total": {
-                "name": "Thermal Cooling Energy Total"
+                "name": "Thermal cooling energy total"
             },
             "consumed_water_heating_last_24h": {
-                "name": "Consumed Water Heating Last 24h"
+                "name": "Consumed water heating last 24h"
             },
             "consumed_water_heating_12m": {
-                "name": "Consumed Water Heating Last 12 Months"
+                "name": "Consumed water heating last 12 months"
             },
             "consumed_water_heating_prev_12m": {
-                "name": "Consumed Water Heating Previous 12 Months"
+                "name": "Consumed water heating previous 12 months"
             },
             "produced_heating_last_24h": {
-                "name": "Produced Heating Last 24h"
+                "name": "Produced heating last 24h"
             },
             "produced_heating_12m": {
-                "name": "Produced Heating Last 12 Months"
+                "name": "Produced heating last 12 months"
             },
             "produced_heating_prev_12m": {
-                "name": "Produced Heating Previous 12 Months"
+                "name": "Produced heating previous 12 months"
             },
             "cooling_energy_last_24h": {
-                "name": "Cooling Energy Last 24h"
+                "name": "Cooling energy last 24h"
             },
             "cooling_energy_12m": {
-                "name": "Cooling Energy Last 12 Months"
+                "name": "Cooling energy last 12 months"
             },
             "cooling_energy_prev_12m": {
-                "name": "Cooling Energy Previous 12 Months"
+                "name": "Cooling energy previous 12 months"
             },
             "produced_water_heating_last_24h": {
-                "name": "Produced Water Heating Last 24h"
+                "name": "Produced water heating last 24h"
             },
             "produced_water_heating_12m": {
-                "name": "Produced Water Heating Last 12 Months"
+                "name": "Produced water heating last 12 months"
             },
             "produced_water_heating_prev_12m": {
-                "name": "Produced Water Heating Previous 12 Months"
+                "name": "Produced water heating previous 12 months"
             },
             "efficiency_heating_1_24_h": {
-                "name": "Efficiency Heating 1-24 h"
+                "name": "Efficiency heating 1-24 h"
             },
             "efficiency_heating_1_12_m": {
-                "name": "Efficiency Heating 1-12 m"
+                "name": "Efficiency heating 1-12 m"
             },
             "efficiency_heating_13_24_m": {
-                "name": "Efficiency Heating 13-24 m"
+                "name": "Efficiency heating 13-24 m"
             },
             "efficiency_cooling_1_24_h": {
-                "name": "Efficiency Cooling 1-24 h"
+                "name": "Efficiency cooling 1-24 h"
             },
             "efficiency_cooling_1_12_m": {
-                "name": "Efficiency Cooling 1-12 m"
+                "name": "Efficiency cooling 1-12 m"
             },
             "efficiency_cooling_13_24_m": {
-                "name": "Efficiency Cooling 13-24 m"
+                "name": "Efficiency cooling 13-24 m"
             },
             "efficiency_dhw_1_24_h": {
                 "name": "Efficiency DHW 1-24 h"
@@ -427,133 +427,133 @@
                 "name": "Efficiency DHW 13-24 m"
             },
             "produced_electrical_booster_heating_total": {
-                "name": "Produced Electrical Booster Heating Total"
+                "name": "Produced electrical booster heating total"
             },
             "produced_electrical_booster_water_heating_total": {
-                "name": "Produced Electrical Booster Water Heating Total"
+                "name": "Produced electrical booster water heating total"
             },
             "produced_recovery": {
-                "name": "Produced Recovery"
+                "name": "Produced recovery"
             },
             "produced_recovery_total": {
-                "name": "Produced Recovery Total"
+                "name": "Produced recovery total"
             },
             "produced_solar_heating": {
-                "name": "Produced Solar Heating"
+                "name": "Produced solar heating"
             },
             "produced_solar_heating_total": {
-                "name": "Produced Solar Heating Total"
+                "name": "Produced solar heating total"
             },
             "produced_solar_water_heating_total": {
-                "name": "Produced Solar Water Heating Total"
+                "name": "Produced solar water heating total"
             },
             "produced_solar_water_heating": {
-                "name": "Produced Solar Water Heating"
+                "name": "Produced solar water heating"
             },
             "produced_heating_today": {
-                "name": "Produced Heating Today"
+                "name": "Produced heating today"
             },
             "produced_water_heating_today": {
-                "name": "Produced Water Heating Today"
+                "name": "Produced water heating today"
             },
             "consumed_heating_today": {
-                "name": "Consumed Heating Today"
+                "name": "Consumed heating today"
             },
             "consumed_water_heating_today": {
-                "name": "Consumed Water Heating Today"
+                "name": "Consumed water heating today"
             },
             "produced_recovery_today": {
-                "name": "Produced Recovery Today"
+                "name": "Produced recovery today"
             },
             "produced_solar_heating_today": {
-                "name": "Produced Solar Heating Today"
+                "name": "Produced solar heating today"
             },
             "produced_solar_water_heating_today": {
-                "name": "Produced Solar Water Heating Today"
+                "name": "Produced solar water heating today"
             },
             "compressor_starts": {
-                "name": "Compressor Starts"
+                "name": "Compressor starts"
             },
             "compressor_speed": {
-                "name": "Compressor Frequency"
+                "name": "Compressor frequency"
             },
             "compressor_heating": {
-                "name": "Compressor Heating"
+                "name": "Compressor heating"
             },
             "compressor_heating_water": {
-                "name": "Compressor Heating Water"
+                "name": "Compressor heating water"
             },
             "compressor_cooling": {
-                "name": "Compressor Cooling"
+                "name": "Compressor cooling"
             },
             "cooling_runtime": {
-                "name": "Cooling Runtime"
+                "name": "Cooling runtime"
             },
             "compressor_heating_hp_1": {
-                "name": "Compressor Heating Heat Pump 1"
+                "name": "Compressor heating heat pump 1"
             },
             "compressor_heating_water_hp_1": {
-                "name": "Compressor Heating Water Heat Pump 1"
+                "name": "Compressor heating water heat pump 1"
             },
             "cooling_runtime_hp_1": {
-                "name": "Cooling Runtime Heat Pump 1"
+                "name": "Cooling runtime heat pump 1"
             },
             "nhz_1_runtime": {
-                "name": "NHZ 1 Runtime"
+                "name": "NHZ 1 runtime"
             },
             "nhz_2_runtime": {
-                "name": "NHZ 2 Runtime"
+                "name": "NHZ 2 runtime"
             },
             "nhz_1_2_runtime": {
-                "name": "NHZ 1/2 Runtime"
+                "name": "NHZ 1/2 runtime"
             },
             "current_power_consumption": {
-                "name": "Inverter Power Consumption"
+                "name": "Inverter power consumption"
             },
             "electrical_booster_heating": {
-                "name": "Electrical Booster Heating"
+                "name": "Electrical booster heating"
             },
             "electrical_booster_heating_water": {
-                "name": "Electrical Booster Heating Water"
+                "name": "Electrical booster heating water"
             },
             "ventilation_air_actual_fan_speed": {
-                "name": "Ventilation Air Actual Fan Speed"
+                "name": "Ventilation air actual fan speed"
             },
             "ventilation_air_target_flow_rate": {
-                "name": "Ventilation Air Target Flow Rate"
+                "name": "Ventilation air target flow rate"
             },
             "extract_air_actual": {
-                "name": "Extract Air Actual Fan Speed"
+                "name": "Extract air actual fan speed"
             },
             "extract_air_target_flowrate": {
-                "name": "Extract Air Target Flow Rate"
+                "name": "Extract air target flow rate"
             },
             "extract_air_dew_point": {
-                "name": "Extract Air Dew Point"
+                "name": "Extract air dew point"
             },
             "extract_air_humidity": {
-                "name": "Extract Air Humidity"
+                "name": "Extract air humidity"
             },
             "extract_air_temperature": {
-                "name": "Extract Air Temperature"
+                "name": "Extract air temperature"
             },
             "outside_air_temperature": {
-                "name": "Outside Air Temperature"
+                "name": "Outside air temperature"
             },
             "supply_air_temperature": {
-                "name": "Supply Air Temperature"
+                "name": "Supply air temperature"
             },
             "supply_air_flow_rate": {
-                "name": "Supply Air Flow Rate"
+                "name": "Supply air flow rate"
             },
             "exhaust_air_flow_rate": {
-                "name": "Exhaust Air Flow Rate"
+                "name": "Exhaust air flow rate"
             },
             "supply_air_fan_control": {
-                "name": "Supply Air Fan Control"
+                "name": "Supply air fan control"
             },
             "exhaust_air_fan_control": {
-                "name": "Exhaust Air Fan Control"
+                "name": "Exhaust air fan control"
             },
             "estimated_water_inverter_cop_heating_hp_1": {
                 "name": "Estimated water/inverter COP heating HP1"
@@ -564,7 +564,7 @@
         },
         "binary_sensor": {
             "circulation_pump": {
-                "name": "Circulation Pump"
+                "name": "Circulation pump"
             },
             "pump_on_hk1": {
                 "name": "Pump HK1"
@@ -573,151 +573,151 @@
                 "name": "Pump HK2"
             },
             "heat_up_program": {
-                "name": "Heat-up Program"
+                "name": "Heat-up program"
             },
             "nhz_stages_running": {
-                "name": "NHZ Stages Running"
+                "name": "NHZ stages running"
             },
             "is_heating": {
-                "name": "Is Heating"
+                "name": "Is heating"
             },
             "is_heating_water": {
-                "name": "Is Heating Boiler"
+                "name": "Is heating boiler"
             },
             "compressor_on": {
                 "name": "Compressor"
             },
             "is_summer_mode": {
-                "name": "Is in Summer Mode"
+                "name": "Is in summer mode"
             },
             "is_cooling": {
-                "name": "Is Cooling"
+                "name": "Is cooling"
             },
             "evaporator_defrost": {
-                "name": "Evaporator Defrost"
+                "name": "Evaporator defrost"
             },
             "power_off": {
-                "name": "Power Off (EVU)"
+                "name": "Power off (EVU)"
             },
             "error_status": {
-                "name": "Error Status"
+                "name": "Error status"
             },
             "cooling_mode": {
-                "name": "Cooling Active"
+                "name": "Cooling active"
             },
             "heating_circuit_1_pump": {
-                "name": "Heating Circuit 1 Pump"
+                "name": "Heating circuit 1 pump"
             },
             "heating_circuit_2_pump": {
-                "name": "Heating Circuit 2 Pump"
+                "name": "Heating circuit 2 pump"
             },
             "heating_circuit_3_pump": {
-                "name": "Heating Circuit 3 Pump"
+                "name": "Heating circuit 3 pump"
             },
             "heating_circuit_4_pump": {
-                "name": "Heating Circuit 4 Pump"
+                "name": "Heating circuit 4 pump"
             },
             "heating_circuit_5_pump": {
-                "name": "Heating Circuit 5 Pump"
+                "name": "Heating circuit 5 pump"
             },
             "buffer_1_charging_pump": {
-                "name": "Buffer 1 Charging Pump"
+                "name": "Buffer 1 charging pump"
             },
             "buffer_2_charging_pump": {
-                "name": "Buffer 2 Charging Pump"
+                "name": "Buffer 2 charging pump"
             },
             "buffer_3_charging_pump": {
-                "name": "Buffer 3 Charging Pump"
+                "name": "Buffer 3 charging pump"
             },
             "buffer_4_charging_pump": {
-                "name": "Buffer 4 Charging Pump"
+                "name": "Buffer 4 charging pump"
             },
             "buffer_5_charging_pump": {
-                "name": "Buffer 5 Charging Pump"
+                "name": "Buffer 5 charging pump"
             },
             "buffer_6_charging_pump": {
-                "name": "Buffer 6 Charging Pump"
+                "name": "Buffer 6 charging pump"
             },
             "dhw_charging_pump": {
-                "name": "DHW Charging Pump"
+                "name": "DHW charging pump"
             },
             "source_pump": {
-                "name": "Source Pump"
+                "name": "Source pump"
             },
             "diff_controller_1_pump": {
-                "name": "Diff. Controller 1 Pump"
+                "name": "Diff. controller 1 pump"
             },
             "diff_controller_2_pump": {
-                "name": "Diff. Controller 2 Pump"
+                "name": "Diff. controller 2 pump"
             },
             "pool_primary_pump": {
-                "name": "Pool Primary Pump"
+                "name": "Pool primary pump"
             },
             "pool_secondary_pump": {
-                "name": "Pool Secondary Pump"
+                "name": "Pool secondary pump"
             },
             "heat_pump_1_on": {
-                "name": "Heat Pump 1 ON"
+                "name": "Heat pump 1 on"
             },
             "heat_pump_2_on": {
-                "name": "Heat Pump 2 ON"
+                "name": "Heat pump 2 on"
             },
             "heat_pump_3_on": {
-                "name": "Heat Pump 3 ON"
+                "name": "Heat pump 3 on"
             },
             "heat_pump_4_on": {
-                "name": "Heat Pump 4 ON"
+                "name": "Heat pump 4 on"
             },
             "heat_pump_5_on": {
-                "name": "Heat Pump 5 ON"
+                "name": "Heat pump 5 on"
             },
             "heat_pump_6_on": {
-                "name": "Heat Pump 6 ON"
+                "name": "Heat pump 6 on"
             },
             "second_generator_dhw": {
-                "name": "Second Generator for DHW"
+                "name": "Second generator for DHW"
             },
             "second_generator_heating": {
-                "name": "Second Generator for Heating"
+                "name": "Second generator for heating"
             },
             "mixer_open_htg_circuit_2": {
-                "name": "Mixer Opening Heating Circuit 2"
+                "name": "Mixer opening heating circuit 2"
             },
             "mixer_open_htg_circuit_3": {
-                "name": "Mixer Opening Heating Circuit 3"
+                "name": "Mixer opening heating circuit 3"
             },
             "mixer_open_htg_circuit_4": {
-                "name": "Mixer Opening Heating Circuit 4"
+                "name": "Mixer opening heating circuit 4"
             },
             "mixer_open_htg_circuit_5": {
-                "name": "Mixer Opening Heating Circuit 5"
+                "name": "Mixer opening heating circuit 5"
             },
             "mixer_close_htg_circuit_2": {
-                "name": "Mixer Closing Heating Circuit 2"
+                "name": "Mixer closing heating circuit 2"
             },
             "mixer_close_htg_circuit_3": {
-                "name": "Mixer Closing Heating Circuit 3"
+                "name": "Mixer closing heating circuit 3"
             },
             "mixer_close_htg_circuit_4": {
-                "name": "Mixer Closing Heating Circuit 4"
+                "name": "Mixer closing heating circuit 4"
             },
             "mixer_close_htg_circuit_5": {
-                "name": "Mixer Closing Heating Circuit 5"
+                "name": "Mixer closing heating circuit 5"
             },
             "emergency_heating_1": {
-                "name": "Emergency Heating 1"
+                "name": "Emergency heating 1"
             },
             "emergency_heating_2": {
-                "name": "Emergency Heating 2"
+                "name": "Emergency heating 2"
             },
             "emergency_heating_1_2": {
-                "name": "Emergency Heating 1 & 2"
+                "name": "Emergency heating 1 & 2"
             },
             "switching_program_enabled": {
-                "name": "Switching Program Enabled"
+                "name": "Switching program enabled"
             },
             "electric_reheating": {
-                "name": "Electric Heating"
+                "name": "Electric heating"
             },
             "service": {
                 "name": "Service"
@@ -729,180 +729,180 @@
                 "name": "Ventilation"
             },
             "filter_extract_air": {
-                "name": "Filter Extract Air"
+                "name": "Filter extract air"
             },
             "filter_ventilation_air": {
-                "name": "Filter Ventilation Air"
+                "name": "Filter ventilation air"
             }
         },
         "number": {
             "comfort_temperature_target_hk1": {
-                "name": "Comfort Temperature Target HK1"
+                "name": "Comfort temperature target HK1"
             },
             "eco_temperature_target_hk1": {
-                "name": "Eco Temperature Target HK1"
+                "name": "Eco temperature target HK1"
             },
             "comfort_temperature_target_hk2": {
-                "name": "Comfort Temperature Target HK2"
+                "name": "Comfort temperature target HK2"
             },
             "eco_temperature_target_hk2": {
-                "name": "Eco Temperature Target HK2"
+                "name": "Eco temperature target HK2"
             },
             "comfort_temperature_target_hk3": {
-                "name": "Comfort Temperature Target HK3"
+                "name": "Comfort temperature target HK3"
             },
             "comfort_temperature_target_hk4": {
-                "name": "Comfort Temperature Target HK4"
+                "name": "Comfort temperature target HK4"
             },
             "comfort_temperature_target_hk5": {
-                "name": "Comfort Temperature Target HK5"
+                "name": "Comfort temperature target HK5"
             },
             "eco_temperature_target_hk3": {
-                "name": "Eco Temperature Target HK3"
+                "name": "Eco temperature target HK3"
             },
             "eco_temperature_target_hk4": {
-                "name": "Eco Temperature Target HK4"
+                "name": "Eco temperature target HK4"
             },
             "eco_temperature_target_hk5": {
-                "name": "Eco Temperature Target HK5"
+                "name": "Eco temperature target HK5"
             },
             "dualmode_temperature_hzg": {
-                "name": "Dual Mode Temperature HZG"
+                "name": "Dual mode temperature HZG"
             },
             "comfort_water_temperature_target": {
-                "name": "Comfort Water Temperature Target"
+                "name": "Comfort water temperature target"
             },
             "eco_water_temperature_target": {
-                "name": "Eco Water Temperature Target"
+                "name": "Eco water temperature target"
             },
             "manual_water_temperature_target": {
-                "name": "Manual Water Temperature Target"
+                "name": "Manual water temperature target"
             },
             "manual_hc_set_hk1": {
-                "name": "Manual Heating Circuit Setpoint HK1"
+                "name": "Manual heating circuit setpoint HK1"
             },
             "manual_hc_set_hk2": {
-                "name": "Manual Heating Circuit Setpoint HK2"
+                "name": "Manual heating circuit setpoint HK2"
             },
             "dualmode_temperature_ww": {
-                "name": "Dual Mode Temperature WW"
+                "name": "Dual mode temperature WW"
             },
             "area_cooling_target_room_temperature": {
-                "name": "Area Cooling Room Temperature Target"
+                "name": "Area cooling room temperature target"
             },
             "area_cooling_target_flow_temperature": {
-                "name": "Area Cooling Flow Temperature Target"
+                "name": "Area cooling flow temperature target"
             },
             "area_cooling_flow_temperature_hysteresis": {
-                "name": "Area Cooling Flow Temperature Hysteresis"
+                "name": "Area cooling flow temperature hysteresis"
             },
             "fan_cooling_target_room_temperature": {
-                "name": "Fan Cooling Room Temperature Target"
+                "name": "Fan cooling room temperature target"
             },
             "fan_cooling_target_flow_temperature": {
-                "name": "Fan Cooling Flow Temperature Target"
+                "name": "Fan cooling flow temperature target"
             },
             "fan_cooling_flow_temperature_hysteresis": {
-                "name": "Fan Cooling Flow Temperature Hysteresis"
+                "name": "Fan cooling flow temperature hysteresis"
             },
             "heating_curve_rise_hk1": {
-                "name": "Heating Curve Rise HK1"
+                "name": "Heating curve rise HK1"
             },
             "heating_curve_rise_hk2": {
-                "name": "Heating Curve Rise HK2"
+                "name": "Heating curve rise HK2"
             },
             "heating_curve_rise_hk3": {
-                "name": "Heating Curve Rise HK3"
+                "name": "Heating curve rise HK3"
             },
             "heating_curve_rise_hk4": {
-                "name": "Heating Curve Rise HK4"
+                "name": "Heating curve rise HK4"
             },
             "heating_curve_rise_hk5": {
-                "name": "Heating Curve Rise HK5"
+                "name": "Heating curve rise HK5"
             },
             "fan_level_comfort": {
-                "name": "Fan Level Day"
+                "name": "Fan level day"
             },
             "fan_level_eco": {
-                "name": "Fan Level Night"
+                "name": "Fan level night"
             },
             "fan_level_party": {
-                "name": "Fan Level Party"
+                "name": "Fan level party"
             },
             "fan_level_manual": {
-                "name": "Fan Level Manual"
+                "name": "Fan level manual"
             },
             "ventilation_stage_comfort": {
-                "name": "Ventilation Stage in Comfort Mode"
+                "name": "Ventilation stage in comfort mode"
             },
             "ventilation_stage_eco": {
-                "name": "Ventilation Stage in Eco Mode"
+                "name": "Ventilation stage in eco mode"
             },
             "ventilation_stage_standby": {
-                "name": "Ventilation Stage in Standby Mode"
+                "name": "Ventilation stage in standby mode"
             },
             "comfort_cooling_temperature_target_hk1": {
-                "name": "Comfort Cooling Temperature Target HK1"
+                "name": "Comfort cooling temperature target HK1"
             },
             "eco_cooling_temperature_target_hk1": {
-                "name": "Eco Cooling Temperature Target HK1"
+                "name": "Eco cooling temperature target HK1"
             },
             "comfort_cooling_temperature_target_hk2": {
-                "name": "Comfort Cooling Temperature Target HK2"
+                "name": "Comfort cooling temperature target HK2"
             },
             "eco_cooling_temperature_target_hk2": {
-                "name": "Eco Cooling Temperature Target HK2"
+                "name": "Eco cooling temperature target HK2"
             },
             "heating_curve_low_end_hk1": {
-                "name": "Heating Curve Low End HK1"
+                "name": "Heating curve low end HK1"
             },
             "heating_curve_low_end_hk2": {
-                "name": "Heating Curve Low End HK2"
+                "name": "Heating curve low end HK2"
             },
             "comfort_temperature_target_hk1_thz": {
-                "name": "Comfort Temperature Target HK1"
+                "name": "Comfort temperature target HK1"
             },
             "eco_temperature_target_hk1_thz": {
-                "name": "Eco Temperature Target HK1"
+                "name": "Eco temperature target HK1"
             },
             "comfort_temperature_target_hk2_thz": {
-                "name": "Comfort Temperature Target HK2"
+                "name": "Comfort temperature target HK2"
             },
             "eco_temperature_target_hk2_thz": {
-                "name": "Eco Temperature Target HK2"
+                "name": "Eco temperature target HK2"
             },
             "comfort_temperature_target_hk3_thz": {
-                "name": "Comfort Temperature Target HK3"
+                "name": "Comfort temperature target HK3"
             },
             "eco_temperature_target_hk3_thz": {
-                "name": "Eco Temperature Target HK3"
+                "name": "Eco temperature target HK3"
             },
             "comfort_water_temperature_target_thz": {
-                "name": "Comfort Water Temperature Target"
+                "name": "Comfort water temperature target"
             },
             "eco_water_temperature_target_thz": {
-                "name": "Eco Water Temperature Target"
+                "name": "Eco water temperature target"
             }
         },
         "switch": {
             "sg_ready_active": {
-                "name": "SG Ready Active"
+                "name": "SG Ready active"
             },
             "sg_ready_input_1": {
-                "name": "SG Ready Input 1"
+                "name": "SG Ready input 1"
             },
             "sg_ready_input_2": {
-                "name": "SG Ready Input 2"
+                "name": "SG Ready input 2"
             }
         },
         "button": {
             "reset_heatpump": {
-                "name": "Reset Heatpump"
+                "name": "Reset heatpump"
             }
         },
         "select": {
             "operation_mode": {
-                "name": "Operation Mode",
+                "name": "Operation mode",
                 "state": {
                     "water_heating": "Water heating",
                     "emergency": "Emergency",
@@ -915,7 +915,7 @@
                 }
             },
             "operation_mode_thz": {
-                "name": "Operation Mode",
+                "name": "Operation mode",
                 "state": {
                     "water_heating": "Water heating",
                     "emergency": "Emergency",
@@ -930,7 +930,7 @@
         },
         "climate": {
             "climate_hk_1": {
-                "name": "Heat Circuit 1",
+                "name": "Heat circuit 1",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
@@ -945,7 +945,7 @@
                 }
             },
             "climate_hk_2": {
-                "name": "Heat Circuit 2",
+                "name": "Heat circuit 2",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
@@ -960,7 +960,7 @@
                 }
             },
             "climate_hk_3": {
-                "name": "Heat Circuit 3",
+                "name": "Heat circuit 3",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
@@ -975,7 +975,7 @@
                 }
             },
             "climate_hk_4": {
-                "name": "Heat Circuit 4",
+                "name": "Heat circuit 4",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
@@ -990,7 +990,7 @@
                 }
             },
             "climate_hk_5": {
-                "name": "Heat Circuit 5",
+                "name": "Heat circuit 5",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
