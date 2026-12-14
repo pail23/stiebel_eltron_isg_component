@@ -9,7 +9,7 @@ blueprint:
   input:
     fault_sensor:
       name: Heat pump fault status
-      description: Select the Error Status entity of your Stiebel Eltron ISG.
+      description: Select the Error status entity of your Stiebel Eltron ISG.
       selector:
         entity:
           filter:
