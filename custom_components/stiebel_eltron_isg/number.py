@@ -56,6 +56,13 @@ from .const import (
     MANUAL_HC_SET_HK1,
     MANUAL_HC_SET_HK2,
     MANUAL_WATER_TEMPERATURE_TARGET,
+    SG_READY_LOAD_TEMPERATURE_BUFFER,
+    SG_READY_LOAD_TEMPERATURE_HK1,
+    SG_READY_LOAD_TEMPERATURE_HK2,
+    SG_READY_LOAD_TEMPERATURE_HK3,
+    SG_READY_LOAD_TEMPERATURE_HK4,
+    SG_READY_LOAD_TEMPERATURE_HK5,
+    SG_READY_LOAD_TEMPERATURE_WATER,
     VENTILATION_STAGE_COMFORT,
     VENTILATION_STAGE_ECO,
     VENTILATION_STAGE_STANDBY,
@@ -210,11 +217,64 @@ NUMBER_TYPES_WPM_3I = [
     _curve_rise(HEATING_CURVE_RISE_HK2, "heating_curve_rise_hk_2"),
 ]
 
+
+def _load_temperature(
+    key: str, field: str, minimum: float, maximum: float, **kwargs: Any
+) -> StiebelEltronNumberEntityDescription:
+    """Describe an SG Ready load temperature.
+
+    These are the targets SG Ready operating states 3 and 4 heat to. They live
+    in the newer energy management block (holding registers 4271-4277); the
+    ranges are those the ISG page "Power consumption control" offers.
+    """
+    return _temperature(
+        key,
+        field,
+        minimum,
+        maximum,
+        write_component="extended_energy_management_settings",
+        **kwargs,
+    )
+
+
+SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES = [
+    # "HK1 / buffer" is the buffer target when a buffer cylinder is configured.
+    _load_temperature(SG_READY_LOAD_TEMPERATURE_HK1, "load_temperature_hc1_2", 20, 50),
+    _load_temperature(SG_READY_LOAD_TEMPERATURE_HK2, "load_temperature_hc2_2", 20, 30),
+    _load_temperature(SG_READY_LOAD_TEMPERATURE_HK3, "load_temperature_hc3", 20, 30),
+    _load_temperature(
+        SG_READY_LOAD_TEMPERATURE_BUFFER, "load_temperature_buffer", 20, 50
+    ),
+    _load_temperature(
+        SG_READY_LOAD_TEMPERATURE_WATER, "load_temperature_dhw_2", 40, 65
+    ),
+]
+
+# Circuits 4 and 5 need the WPE extension module of WPMsystem, so their load
+# temperatures are registered disabled, like the circuits' other entities.
+SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES_HK4_HK5 = [
+    _load_temperature(
+        SG_READY_LOAD_TEMPERATURE_HK4,
+        "load_temperature_hc4",
+        20,
+        30,
+        entity_registry_enabled_default=False,
+    ),
+    _load_temperature(
+        SG_READY_LOAD_TEMPERATURE_HK5,
+        "load_temperature_hc5",
+        20,
+        30,
+        entity_registry_enabled_default=False,
+    ),
+]
+
 NUMBER_TYPES_WPM = [
     *NUMBER_TYPES_WPM_3I,
     _temperature(COMFORT_TEMPERATURE_TARGET_HK3, "comfort_temperature_hk_3", 5, 30),
     _temperature(ECO_TEMPERATURE_TARGET_HK3, "eco_temperature_hk_3", 5, 30),
     _curve_rise(HEATING_CURVE_RISE_HK3, "heating_curve_rise_hk_3"),
+    *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES,
 ]
 
 
@@ -264,6 +324,7 @@ NUMBER_TYPES_WPMSYSTEM = [
         ECO_TEMPERATURE_TARGET_HK5,
         HEATING_CURVE_RISE_HK5,
     ),
+    *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES_HK4_HK5,
 ]
 
 

@@ -222,6 +222,13 @@ service
 sg_ready_active
 sg_ready_input_1
 sg_ready_input_2
+sg_ready_load_temperature_hk1
+sg_ready_load_temperature_hk2
+sg_ready_load_temperature_hk3
+sg_ready_load_temperature_hk4
+sg_ready_load_temperature_hk5
+sg_ready_load_temperature_buffer
+sg_ready_load_temperature_water
 sg_ready_state
 solar_collector_temperature
 solar_cylinder_temperature
