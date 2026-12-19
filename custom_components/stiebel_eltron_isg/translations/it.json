@@ -560,6 +560,12 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Estimated water/inverter COP hot water HP1"
+            },
+            "wpm2_status": {
+                "name": "Stato di funzionamento"
+            },
+            "wpm2_bus": {
+                "name": "Stato del bus CAN"
             }
         },
         "binary_sensor": {
@@ -733,6 +739,24 @@
             },
             "filter_ventilation_air": {
                 "name": "Filtro aria immessa"
+            },
+            "wpm2_compressor": {
+                "name": "Compressore"
+            },
+            "wpm2_buffer_pump": {
+                "name": "Pompa di carico dell’accumulo inerziale"
+            },
+            "wpm2_nhz1": {
+                "name": "Riscaldamento ausiliario stadio 1"
+            },
+            "wpm2_nhz2": {
+                "name": "Riscaldamento ausiliario stadio 2"
+            },
+            "wpm2_sg_input_1": {
+                "name": "Ingresso SG 1"
+            },
+            "wpm2_sg_input_2": {
+                "name": "Ingresso SG 2"
             }
         },
         "number": {

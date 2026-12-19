@@ -81,6 +81,7 @@ class ControllerFamily(Enum):
     a model that shares a layout is added in one place: ``CONTROLLER_FAMILIES``.
     """
 
+    WPM_2 = "wpm_2"
     WPM_3I = "wpm_3i"
     WPM = "wpm"
     LWZ = "lwz"
@@ -94,6 +95,14 @@ CONTROLLER_FAMILIES: dict[ControllerModel, ControllerFamily] = {
     ControllerModel.LWZ: ControllerFamily.LWZ,
     ControllerModel.LWZ_x04_SOL: ControllerFamily.LWZ,
 }
+
+# Older library releases (including 0.11.0) lack both the enum and the API.
+# Keep existing families usable until Core picks up the WPM-2 release.
+if "WPM_2" in ControllerModel.__members__:
+    from pystiebeleltron.wpm2 import Wpm2StiebelEltronAPI
+
+    CONTROLLER_FAMILIES[ControllerModel["WPM_2"]] = ControllerFamily.WPM_2
+
 
 # The value ``system_parameters.reset`` takes to restart the heat pump.
 RESET_VALUES: dict[ControllerFamily, int] = {
@@ -113,6 +122,8 @@ class StiebelEltronApi(Protocol):
 
 def create_api(family: ControllerFamily, unit: ModbusUnit) -> StiebelEltronApi:
     """Return the library client that reads a family's register layout."""
+    if family is ControllerFamily.WPM_2:
+        return Wpm2StiebelEltronAPI(unit)
     if family is ControllerFamily.WPM_3I:
         return Wpm3iStiebelEltronAPI(unit)
     if family is ControllerFamily.WPM:
@@ -327,7 +338,11 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
     ) -> None:
         """Write a value to a component field."""
         component_obj = getattr(self._api, component, None)
-        if component_obj is None or not hasattr(component_obj, field):
+        if (
+            self.family is ControllerFamily.WPM_2
+            or component_obj is None
+            or not hasattr(component_obj, field)
+        ):
             _LOGGER.debug("Write target %s.%s is unsupported", component, field)
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
@@ -378,6 +393,12 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
 
     async def async_reset_heatpump(self) -> None:
         """Reset the heat pump."""
+        if self.family not in RESET_VALUES:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="write_unsupported",
+                translation_placeholders={"field": "reset"},
+            )
         _LOGGER.debug("Reset the heat pump")
         await self.write_component_value(
             "system_parameters", "reset", RESET_VALUES[self.family]

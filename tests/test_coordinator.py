@@ -384,9 +384,9 @@ async def test_reset_heatpump_writes_the_value_of_the_family(
     )
 
 
-def test_every_family_has_a_reset_value() -> None:
-    """A family added to the layout table cannot be left without one."""
-    assert set(RESET_VALUES) == set(ControllerFamily)
+def test_only_writable_families_have_reset_values() -> None:
+    """All families except read-only WPM-2 support reset."""
+    assert set(RESET_VALUES) == set(ControllerFamily) - {ControllerFamily.WPM_2}
     assert set(CONTROLLER_FAMILIES) == set(ControllerModel)
 
 

@@ -260,6 +260,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the climate platform."""
     coordinator = entry.runtime_data
+    if coordinator.family is ControllerFamily.WPM_2:
+        return
     entities: list[StiebelEltronISGClimateEntity]
     if coordinator.family is ControllerFamily.LWZ:
         entities = [

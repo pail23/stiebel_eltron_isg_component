@@ -22,6 +22,12 @@ SOL and LWZ R290. The exact entities depend on the controller and the registers
 it exposes. They can include temperatures, operating states, energy values,
 climate controls, setpoints, operating modes and SG Ready inputs.
 
+WPM-2 (model 165) has experimental read-only support with a compatible
+version of the Python library. Tested on one WPL 18 cool with Modbus
+enabled locally, it provides temperature, pressure, energy, runtime and
+status sensors. Physical SG inputs appear when the ISG serves them.
+Controls, reset and cooling runtime are unavailable for this profile.
+
 Although the integration was created for Stiebel Eltron devices, it can also be
 used with compatible Tecalor devices.
 

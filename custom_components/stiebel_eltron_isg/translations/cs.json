@@ -560,6 +560,12 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Estimated water/inverter COP hot water HP1"
+            },
+            "wpm2_status": {
+                "name": "Provozní stav"
+            },
+            "wpm2_bus": {
+                "name": "Stav sběrnice CAN"
             }
         },
         "binary_sensor": {
@@ -733,6 +739,24 @@
             },
             "filter_ventilation_air": {
                 "name": "Filtr přiváděného vzduchu"
+            },
+            "wpm2_compressor": {
+                "name": "Kompresor"
+            },
+            "wpm2_buffer_pump": {
+                "name": "Nabíjecí čerpadlo akumulační nádrže"
+            },
+            "wpm2_nhz1": {
+                "name": "Přídavný ohřev 1. stupně"
+            },
+            "wpm2_nhz2": {
+                "name": "Přídavný ohřev 2. stupně"
+            },
+            "wpm2_sg_input_1": {
+                "name": "Vstup SG 1"
+            },
+            "wpm2_sg_input_2": {
+                "name": "Vstup SG 2"
             }
         },
         "number": {

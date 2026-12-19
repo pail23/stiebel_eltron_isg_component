@@ -1491,6 +1491,61 @@ LWZ_SENSOR_TYPES = (
 )
 
 
+# Only select readings supported by the WPM-2 API. The generic WPM list
+# also accesses extended components and a cooling counter absent on this map.
+_WPM2_VALUE_KEYS = {
+    DEWPOINT_TEMPERATURE,
+    OUTDOOR_TEMPERATURE,
+    ACTUAL_TEMPERATURE_HK1,
+    TARGET_TEMPERATURE_HK1,
+    ACTUAL_TEMPERATURE_HK2,
+    TARGET_TEMPERATURE_HK2,
+    TARGET_TEMPERATURE_BUFFER,
+    ACTUAL_TEMPERATURE_WATER,
+    TARGET_TEMPERATURE_WATER,
+    RETURN_TEMPERATURE,
+    FLOW_TEMPERATURE_WP1,
+    HOT_GAS_TEMPERATURE,
+    HIGH_PRESSURE,
+    LOW_PRESSURE,
+}
+
+WPM2_SENSOR_TYPES = [
+    *(
+        description
+        for description in SYSTEM_VALUES_SENSOR_TYPES
+        if description.key in _WPM2_VALUE_KEYS
+    ),
+    *ENERGYMANAGEMENT_SENSOR_TYPES,
+    *ENERGY_SENSOR_TYPES,
+    *ENERGY_DAILY_SENSOR_TYPES,
+    *(
+        description
+        for description in WPM_COMPRESSOR_SENSOR_TYPES
+        if description.key != COOLING_RUNTIME
+    ),
+    create_runtime_entity_description(NHZ_1_RUNTIME, lambda api: api.energy_data.nhz_1),
+    create_runtime_entity_description(NHZ_2_RUNTIME, lambda api: api.energy_data.nhz_2),
+    create_runtime_entity_description(
+        NHZ_1_2_RUNTIME, lambda api: api.energy_data.nhz_1_2
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_status",
+        translation_key="wpm2_status",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+    ),
+    StiebelEltronSensorEntityDescription(
+        key="wpm2_bus",
+        translation_key="wpm2_bus",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        modbus_register=lambda api: api.system_state.bus_status,
+    ),
+]
+
+
 async def async_setup_entry(
     _hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
@@ -1501,7 +1556,9 @@ async def async_setup_entry(
     model = coordinator.model
 
     descriptions: list[StiebelEltronSensorEntityDescription]
-    if coordinator.family is ControllerFamily.WPM_3I:
+    if coordinator.family is ControllerFamily.WPM_2:
+        descriptions = WPM2_SENSOR_TYPES
+    elif coordinator.family is ControllerFamily.WPM_3I:
         descriptions = WPM_3I_SENSOR_TYPES + ENERGY_DAILY_SENSOR_TYPES
     elif coordinator.family is ControllerFamily.WPM:
         descriptions = (

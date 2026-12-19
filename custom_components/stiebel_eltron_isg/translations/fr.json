@@ -560,6 +560,12 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Estimated water/inverter COP hot water HP1"
+            },
+            "wpm2_status": {
+                "name": "État de fonctionnement"
+            },
+            "wpm2_bus": {
+                "name": "État du bus CAN"
             }
         },
         "binary_sensor": {
@@ -733,6 +739,24 @@
             },
             "filter_ventilation_air": {
                 "name": "Filtre air soufflage"
+            },
+            "wpm2_compressor": {
+                "name": "Compresseur"
+            },
+            "wpm2_buffer_pump": {
+                "name": "Pompe de charge du ballon tampon"
+            },
+            "wpm2_nhz1": {
+                "name": "Appoint électrique 1"
+            },
+            "wpm2_nhz2": {
+                "name": "Appoint électrique 2"
+            },
+            "wpm2_sg_input_1": {
+                "name": "Entrée SG 1"
+            },
+            "wpm2_sg_input_2": {
+                "name": "Entrée SG 2"
             }
         },
         "number": {

@@ -86,6 +86,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the select platform."""
     coordinator = entry.runtime_data
+    if coordinator.family is ControllerFamily.WPM_2:
+        return
     if coordinator.family is ControllerFamily.LWZ:
         descriptions = LWZ_SELECT_TYPES
     elif coordinator.model is ControllerModel.LWZ_R290:
