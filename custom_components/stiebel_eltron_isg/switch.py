@@ -9,7 +9,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import SG_READY_ACTIVE, SG_READY_INPUT_1, SG_READY_INPUT_2
-from .coordinator import StiebelEltronConfigEntry, StiebelEltronDataCoordinator
+from .coordinator import (
+    ControllerFamily,
+    StiebelEltronConfigEntry,
+    StiebelEltronDataCoordinator,
+)
 from .entity import StiebelEltronISGEntity, ValueAccessor
 
 PARALLEL_UPDATES = 1
@@ -61,6 +65,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the switch platform."""
     coordinator = entry.runtime_data
+    if coordinator.family is ControllerFamily.WPM_2:
+        return
 
     entities = [
         StiebelEltronISGSwitch(

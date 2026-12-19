@@ -407,6 +407,12 @@
             }
         },
         "sensor": {
+            "wpm2_status": {
+                "default": "mdi:state-machine"
+            },
+            "wpm2_bus": {
+                "default": "mdi:lan-connect"
+            },
             "active_error": {
                 "default": "mdi:alert-circle"
             },

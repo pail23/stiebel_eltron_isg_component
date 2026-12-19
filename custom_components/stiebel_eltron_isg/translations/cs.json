@@ -562,10 +562,10 @@
                 "name": "Estimated water/inverter COP hot water HP1"
             },
             "wpm2_status": {
-                "name": "WPM-2 operating status"
+                "name": "Provozní stav"
             },
             "wpm2_bus": {
-                "name": "WPM-2 CAN bus status"
+                "name": "Stav sběrnice CAN"
             }
         },
         "binary_sensor": {
@@ -741,22 +741,22 @@
                 "name": "Filtr přiváděného vzduchu"
             },
             "wpm2_compressor": {
-                "name": "WPM-2 compressor"
+                "name": "Kompresor"
             },
             "wpm2_buffer_pump": {
-                "name": "WPM-2 buffer charging pump"
+                "name": "Nabíjecí čerpadlo akumulační nádrže"
             },
             "wpm2_nhz1": {
-                "name": "WPM-2 booster stage 1"
+                "name": "Přídavný ohřev 1. stupně"
             },
             "wpm2_nhz2": {
-                "name": "WPM-2 booster stage 2"
+                "name": "Přídavný ohřev 2. stupně"
             },
             "wpm2_sg_input_1": {
-                "name": "SG physical input 1"
+                "name": "Vstup SG 1"
             },
             "wpm2_sg_input_2": {
-                "name": "SG physical input 2"
+                "name": "Vstup SG 2"
             }
         },
         "number": {

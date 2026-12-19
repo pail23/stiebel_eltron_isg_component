@@ -562,10 +562,10 @@
                 "name": "Estimated water/inverter COP hot water HP1"
             },
             "wpm2_status": {
-                "name": "WPM-2 operating status"
+                "name": "Estado de funcionamento"
             },
             "wpm2_bus": {
-                "name": "WPM-2 CAN bus status"
+                "name": "Estado do barramento CAN"
             }
         },
         "binary_sensor": {
@@ -741,22 +741,22 @@
                 "name": "Filtro ar de insuflação"
             },
             "wpm2_compressor": {
-                "name": "WPM-2 compressor"
+                "name": "Compressor"
             },
             "wpm2_buffer_pump": {
-                "name": "WPM-2 buffer charging pump"
+                "name": "Bomba de carga do depósito de inércia"
             },
             "wpm2_nhz1": {
-                "name": "WPM-2 booster stage 1"
+                "name": "Aquecimento auxiliar 1.º estágio"
             },
             "wpm2_nhz2": {
-                "name": "WPM-2 booster stage 2"
+                "name": "Aquecimento auxiliar 2.º estágio"
             },
             "wpm2_sg_input_1": {
-                "name": "SG physical input 1"
+                "name": "Entrada SG 1"
             },
             "wpm2_sg_input_2": {
-                "name": "SG physical input 2"
+                "name": "Entrada SG 2"
             }
         },
         "number": {

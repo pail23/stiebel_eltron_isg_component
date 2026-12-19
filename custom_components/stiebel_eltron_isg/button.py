@@ -8,10 +8,13 @@ from homeassistant.components.button import ButtonEntity, ButtonEntityDescriptio
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from pystiebeleltron import ControllerModel
 
 from .const import RESET_HEATPUMP
-from .coordinator import StiebelEltronConfigEntry, StiebelEltronDataCoordinator
+from .coordinator import (
+    ControllerFamily,
+    StiebelEltronConfigEntry,
+    StiebelEltronDataCoordinator,
+)
 from .entity import StiebelEltronISGEntity
 
 PARALLEL_UPDATES = 1
@@ -41,7 +44,7 @@ async def async_setup_entry(
 ) -> None:
     """Set up the button platform."""
     coordinator = entry.runtime_data
-    if coordinator.model is ControllerModel.WPM_2:
+    if coordinator.family is ControllerFamily.WPM_2:
         return
 
     async_add_devices(
