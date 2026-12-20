@@ -11,6 +11,7 @@ from custom_components.stiebel_eltron_isg import binary_sensor
 from custom_components.stiebel_eltron_isg.const import CIRCULATION_PUMP
 from custom_components.stiebel_eltron_isg.coordinator import CONTROLLER_FAMILIES
 from custom_components.stiebel_eltron_isg.switch import SWITCH_TYPES
+from tests.runtime_helpers import modbus_runtime
 
 
 def test_circulation_pump_is_a_running_status() -> None:
@@ -42,7 +43,8 @@ async def test_circulation_pump_is_only_added_for_supported_models(
 ) -> None:
     """Only controllers exposing the register get the status entity."""
     entry = SimpleNamespace(
-        runtime_data=SimpleNamespace(model=model, family=CONTROLLER_FAMILIES[model])
+        data={},
+        runtime_data=modbus_runtime(model=model, family=CONTROLLER_FAMILIES[model]),
     )
     async_add_entities = MagicMock()
 

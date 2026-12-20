@@ -85,7 +85,10 @@ async def async_setup_entry(
     async_add_devices: AddEntitiesCallback,
 ) -> None:
     """Set up the select platform."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.modbus
+    if coordinator is None:
+        # Controls need Modbus; the web interface only reads.
+        return
     if coordinator.family is ControllerFamily.LWZ:
         descriptions = LWZ_SELECT_TYPES
     elif coordinator.model is ControllerModel.LWZ_R290:

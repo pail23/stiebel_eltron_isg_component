@@ -30,6 +30,7 @@ from custom_components.stiebel_eltron_isg.const import DOMAIN, UNIT_ID
 from custom_components.stiebel_eltron_isg.coordinator import CONTROLLER_FAMILIES
 from custom_components.stiebel_eltron_isg.entity import build_unique_id
 from tests.pending import FakeApi, attach, make_coordinator, poll
+from tests.runtime_helpers import modbus_runtime
 
 
 def test_climate_unavailable_when_last_update_failed() -> None:
@@ -125,7 +126,8 @@ def _make_wpm_climate(operating_mode: int | None) -> StiebelEltronWPMClimateEnti
 async def test_setup_uses_wpm_3i_descriptions() -> None:
     """WPM 3i receives its narrower climate description set."""
     entry = SimpleNamespace(
-        runtime_data=SimpleNamespace(
+        data={},
+        runtime_data=modbus_runtime(
             model=ControllerModel.WPM_3i,
             family=CONTROLLER_FAMILIES[ControllerModel.WPM_3i],
         ),
@@ -221,7 +223,7 @@ async def test_wpm_3i_hk2_reads_and_writes_its_own_target(
         180 if other_target_address == 1505 else 190
     )
 
-    coordinator = mock_config_entry.runtime_data
+    coordinator = mock_config_entry.runtime_data.modbus
     await coordinator.async_refresh()
     assert hass.states.get(entity_id).attributes["temperature"] == 22.5
 

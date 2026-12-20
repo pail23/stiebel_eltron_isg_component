@@ -1,0 +1,16 @@
+scan_registers:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: stiebel_eltron_isg
+    mode:
+      required: false
+      default: known
+      selector:
+        select:
+          translation_key: scan_mode
+          options:
+            - known
+            - full

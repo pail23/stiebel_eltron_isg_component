@@ -83,7 +83,7 @@ async def test_manual_target_accepts_half_step_and_rejects_tenth_step(
     assert len(writes) == 1
     assert float(hass.states.get(entity_id).state) == 45.5
 
-    coordinator = mock_config_entry.runtime_data
+    coordinator = mock_config_entry.runtime_data.modbus
     unit.holding[address] = 0x8000
     await coordinator.async_refresh()
     assert hass.states.get(entity_id).state == STATE_UNAVAILABLE

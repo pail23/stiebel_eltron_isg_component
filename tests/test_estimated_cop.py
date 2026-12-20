@@ -199,7 +199,7 @@ async def test_enabled_estimates_follow_decoded_registers_in_home_assistant(
     ]
     for supply_raw, status_raw, power_raw, expected in cases:
         unit.load_raw({"input": {542: supply_raw, 2500: status_raw, 3679: power_raw}})
-        await mock_config_entry.runtime_data.async_refresh()
+        await mock_config_entry.runtime_data.modbus.async_refresh()
         await hass.async_block_till_done()
         states = [hass.states.get(entry.entity_id) for entry in entities]
         assert all(state is not None for state in states)

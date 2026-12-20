@@ -17,6 +17,8 @@ dependencies = [
     # Keep the test stack aligned with Home Assistant's Modbus manifest.
     "pymodbus==3.13.1",
     "tmodbus==1.1.0",
+    # Parses the ISG web interface (values Modbus does not offer).
+    "beautifulsoup4>=4.13.0",
 ]
 
 [dependency-groups]

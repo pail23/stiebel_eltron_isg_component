@@ -20,8 +20,8 @@
 rules:
   # Bronze
   action-setup:
-    status: exempt
-    comment: No custom service actions are registered; entities use Home Assistant platform actions.
+    status: done
+    comment: __init__.py registers the scan_registers action in async_setup through services.py, so it exists while no entry is loaded; the action checks the entry it is given.
   appropriate-polling:
     status: done
     comment: coordinator.py uses DEFAULT_SCAN_INTERVAL (30 seconds) from const.py; tests/test_coordinator.py covers refresh and recovery.
@@ -41,14 +41,14 @@ rules:
     status: done
     comment: manifest.json declares the open-source pystiebeleltron library and Home Assistant modbus dependency; the library implements device protocol I/O.
   docs-actions:
-    status: exempt
-    comment: No custom service actions are provided; the integration uses standard platform actions.
+    status: done
+    comment: See README.md#scanning-all-modbus-registers-debugging for the scan_registers action and its fields.
   docs-conditions:
     status: exempt
     comment: This integration does not provide custom conditions.
   docs-high-level-description:
     status: done
-    comment: See README.md#what-this-integration-does.
+    comment: See README.md#how-values-are-chosen.
   docs-installation-instructions:
     status: done
     comment: See README.md#prerequisites and README.md#installation.
@@ -136,10 +136,10 @@ rules:
     comment: See README.md#troubleshooting and README.md#energy-and-long-term-statistics for register availability, firmware and statistics limitations.
   docs-supported-devices:
     status: done
-    comment: See README.md#what-this-integration-does for supported controller families and register-dependent availability.
+    comment: See README.md#supported-devices for supported controller families and register-dependent availability.
   docs-supported-functions:
     status: done
-    comment: See README.md#what-this-integration-does for supported measurements, controls and modes.
+    comment: See README.md#supported-devices for supported measurements, controls and modes.
   docs-troubleshooting:
     status: done
     comment: See README.md#troubleshooting.

@@ -2,14 +2,20 @@
     "config": {
         "step": {
             "user": {
-                "description": "Geben Sie die Verbindungsdaten für Ihre Stiebel Eltron ISG Wärmepumpe ein.",
+                "description": "Geben Sie die Verbindungsdaten für Ihre Stiebel Eltron ISG Wärmepumpe ein. Wo das ISG Modbus bietet, wird Modbus genutzt; die Weboberfläche ergänzt die Werte, die Modbus nicht liefert, und übernimmt allein bei ISGs ohne Modbus.",
                 "data": {
                     "host": "Die IP-Adresse des Stiebel Eltron ISG",
-                    "port": "Der TCP Port des Stiebel Eltron ISG (z.B. 502)"
+                    "name": "Name",
+                    "port": "Der TCP Port des Stiebel Eltron ISG (z.B. 502)",
+                    "username": "Benutzername (Weboberfläche)",
+                    "password": "Passwort (Weboberfläche)"
                 },
                 "data_description": {
                     "host": "Die IP-Adresse oder der Hostname des Stiebel Eltron ISG Webservers.",
-                    "port": "Der Modbus-TCP-Port des ISG (Standard: 502)."
+                    "name": "Benennt das Gerät und die Entitäts-IDs, z. B. „ISG“ ergibt sensor.isg_…. Ohne Namen wird „ISG“ verwendet. Der Eintrag kann später umbenannt werden.",
+                    "port": "Der Modbus-TCP-Port des ISG (Standard: 502). Bei ISGs ohne Modbus unverändert lassen.",
+                    "username": "Nur nötig, wenn die Weboberfläche des ISG eine Anmeldung verlangt.",
+                    "password": "Nur nötig, wenn die Weboberfläche des ISG eine Anmeldung verlangt."
                 }
             },
             "discovery_confirm": {
@@ -19,11 +25,22 @@
                 "description": "Aktualisieren Sie die Verbindungsdaten für Ihre Stiebel Eltron ISG Wärmepumpe.",
                 "data": {
                     "host": "Die IP-Adresse des Stiebel Eltron ISG",
-                    "port": "Der TCP Port des Stiebel Eltron ISG (z.B. 502)"
+                    "port": "Der TCP Port des Stiebel Eltron ISG (z.B. 502)",
+                    "username": "Benutzername (Weboberfläche)",
+                    "password": "Passwort (Weboberfläche)"
                 },
                 "data_description": {
                     "host": "Die IP-Adresse oder der Hostname des Stiebel Eltron ISG Webservers.",
-                    "port": "Der Modbus-TCP-Port des ISG (Standard: 502)."
+                    "port": "Der Modbus-TCP-Port des ISG (Standard: 502). Bei ISGs ohne Modbus unverändert lassen.",
+                    "username": "Nur nötig, wenn die Weboberfläche des ISG eine Anmeldung verlangt.",
+                    "password": "Nur nötig, wenn die Weboberfläche des ISG eine Anmeldung verlangt."
+                }
+            },
+            "reauth_confirm": {
+                "description": "Die Weboberfläche des ISG unter {host} hat die Anmeldung abgelehnt. Geben Sie den aktuellen Benutzernamen und das Passwort ein.",
+                "data": {
+                    "username": "Benutzername (Weboberfläche)",
+                    "password": "Passwort (Weboberfläche)"
                 }
             }
         },
@@ -31,7 +48,8 @@
             "cannot_connect": "Verbindung zum Gerät nicht möglich. Bitte überprüfen Sie Host und Port.",
             "link_conflict": "Eine andere Integration verwendet dieses Modbus-Gerät bereits mit inkompatiblen Verbindungseinstellungen. Konfigurieren Sie die andere Integration neu oder entfernen Sie die kollidierende Verbindung.",
             "unknown": "Unerwarteter Fehler",
-            "unsupported_controller": "Das ISG meldet die Reglermodell-ID {model_id}, die diese Version der Integration nicht unterstützt. Prüfen Sie, ob ein Update der Integration verfügbar ist. Wird das Modell weiterhin nicht unterstützt, melden Sie diese Modell-ID im Issue-Tracker des Projekts."
+            "unsupported_controller": "Das ISG meldet die Reglermodell-ID {model_id}, die diese Version der Integration nicht unterstützt. Prüfen Sie, ob ein Update der Integration verfügbar ist. Wird das Modell weiterhin nicht unterstützt, melden Sie diese Modell-ID im Issue-Tracker des Projekts.",
+            "invalid_auth": "Die Weboberfläche des ISG hat Benutzername oder Passwort abgelehnt."
         },
         "abort": {
             "already_configured": "Das Gerät ist bereits konfiguriert.",
@@ -39,7 +57,9 @@
             "link_conflict": "Eine andere Integration verwendet dieses Modbus-Gerät bereits mit inkompatiblen Verbindungseinstellungen. Konfigurieren Sie die andere Integration neu oder entfernen Sie die kollidierende Verbindung.",
             "reconfigure_successful": "Verbindungsdaten erfolgreich aktualisiert.",
             "unknown": "Unerwarteter Fehler",
-            "unsupported_controller": "Das ISG meldet die Reglermodell-ID {model_id}, die diese Version der Integration nicht unterstützt. Prüfen Sie, ob ein Update der Integration verfügbar ist. Wird das Modell weiterhin nicht unterstützt, melden Sie diese Modell-ID im Issue-Tracker des Projekts."
+            "unsupported_controller": "Das ISG meldet die Reglermodell-ID {model_id}, die diese Version der Integration nicht unterstützt. Prüfen Sie, ob ein Update der Integration verfügbar ist. Wird das Modell weiterhin nicht unterstützt, melden Sie diese Modell-ID im Issue-Tracker des Projekts.",
+            "reauth_successful": "Die Anmeldung wurde aktualisiert.",
+            "invalid_auth": "Die Weboberfläche des ISG hat Benutzername oder Passwort abgelehnt."
         }
     },
     "exceptions": {
@@ -69,6 +89,15 @@
         },
         "operating_mode_unknown": {
             "message": "Diese Einstellung kann nicht geändert werden, solange die Betriebsart der Wärmepumpe unbekannt ist."
+        },
+        "scan_not_loaded": {
+            "message": "Der Eintrag {entry} ist nicht geladen."
+        },
+        "scan_no_modbus": {
+            "message": "Der Eintrag {entry} liest gerade kein Modbus, es gibt nichts zu scannen."
+        },
+        "scan_failed": {
+            "message": "Der Register-Scan ist fehlgeschlagen: {error}"
         }
     },
     "issues": {
@@ -89,39 +118,43 @@
         "unsupported_controller": {
             "title": "Nicht unterstütztes Reglermodell",
             "description": "Das ISG meldet die Reglermodell-ID {model_id}, die von dieser Version der Integration nicht unterstützt wird. Aktualisieren Sie die Integration und laden Sie den Eintrag erneut. Falls er weiterhin nicht verfügbar ist, wurde die Unterstützung noch nicht in der Gerätebibliothek und dieser Integration veröffentlicht; melden Sie die Modell-ID im Issue-Tracker des Projekts."
+        },
+        "modbus_unreachable": {
+            "title": "Modbus von {title} ist nicht erreichbar",
+            "description": "Modbus von {title} war beim Start nicht erreichbar. Bis dahin werden die Werte der Weboberfläche angezeigt; Steuerung und Modbus-Werte fehlen. Modbus wird alle paar Minuten erneut versucht. Hat das ISG kein Modbus, konfigurieren Sie das Gerät neu, damit nur die Weboberfläche genutzt wird."
         }
     },
     "entity": {
         "sensor": {
             "actual_temperature": {
-                "name": "Ist-Temperatur"
+                "name": "Isttemperatur"
             },
             "target_temperature": {
-                "name": "Soll-Temperatur"
+                "name": "Solltemperatur"
             },
             "actual_temperature_fek": {
-                "name": "Ist-Temperatur FEK"
+                "name": "Isttemperatur FEK"
             },
             "target_temperature_fek": {
-                "name": "Soll-Temperatur FEK"
+                "name": "Solltemperatur FEK"
             },
             "actual_humidity": {
                 "name": "Luftfeuchtigkeit"
             },
             "actual_humidity_hk1": {
-                "name": "Luftfeuchtigkeit HK 1"
+                "name": "Raumluftfeuchte"
             },
             "actual_humidity_hk2": {
-                "name": "Luftfeuchtigkeit HK 2"
+                "name": "Raumluftfeuchte HK 2"
             },
             "actual_humidity_hk3": {
-                "name": "Luftfeuchtigkeit HK 3"
+                "name": "Raumluftfeuchte HK 3"
             },
             "actual_humidity_hk4": {
-                "name": "Luftfeuchtigkeit HK 4"
+                "name": "Raumluftfeuchte HK 4"
             },
             "actual_humidity_hk5": {
-                "name": "Luftfeuchtigkeit HK 5"
+                "name": "Raumluftfeuchte HK 5"
             },
             "dew_point_temperature": {
                 "name": "Taupunkttemperatur"
@@ -145,49 +178,49 @@
                 "name": "Außentemperatur"
             },
             "actual_temperature_hk1": {
-                "name": "Ist-Temperatur HK 1"
+                "name": "Isttemperatur HK 1"
             },
             "target_temperature_hk1": {
-                "name": "Soll-Temperatur HK 1"
+                "name": "Solltemperatur HK 1"
             },
             "actual_temperature_hk2": {
-                "name": "Ist-Temperatur HK 2"
+                "name": "Isttemperatur HK 2"
             },
             "target_temperature_hk2": {
-                "name": "Soll-Temperatur HK 2"
+                "name": "Solltemperatur HK 2"
             },
             "actual_temperature_hk3": {
-                "name": "Ist-Temperatur HK 3"
+                "name": "Isttemperatur HK 3"
             },
             "target_temperature_hk3": {
-                "name": "Soll-Temperatur HK 3"
+                "name": "Solltemperatur HK 3"
             },
             "actual_temperature_hk4": {
-                "name": "Ist-Temperatur HK 4"
+                "name": "Isttemperatur HK 4"
             },
             "target_temperature_hk4": {
-                "name": "Soll-Temperatur HK 4"
+                "name": "Solltemperatur HK 4"
             },
             "actual_temperature_hk5": {
-                "name": "Ist-Temperatur HK 5"
+                "name": "Isttemperatur HK 5"
             },
             "target_temperature_hk5": {
-                "name": "Soll-Temperatur HK 5"
+                "name": "Solltemperatur HK 5"
             },
             "actual_temperature_cooling_fancoil": {
-                "name": "Ist-Temperatur Gebläsekühlung"
+                "name": "Isttemperatur Gebläsekühlung"
             },
             "target_temperature_cooling_fancoil": {
-                "name": "Soll-Temperatur Gebläsekühlung"
+                "name": "Solltemperatur Gebläsekühlung"
             },
             "actual_temperature_cooling_surface": {
-                "name": "Ist-Temperatur Flächenkühlung"
+                "name": "Isttemperatur Flächenkühlung"
             },
             "target_temperature_cooling_surface": {
-                "name": "Soll-Temperatur Flächenkühlung"
+                "name": "Solltemperatur Flächenkühlung"
             },
             "target_temperature_cooling_circuit_1_hk1": {
-                "name": "Soll-Temperatur Kühlkreis 1 / HK1"
+                "name": "Solltemperatur Kühlkreis 1 / HK 1"
             },
             "solar_cylinder_temperature": {
                 "name": "Solarspeichertemperatur"
@@ -196,64 +229,64 @@
                 "name": "Solarlaufzeit"
             },
             "actual_room_temperature_hk1": {
-                "name": "Ist-Raumtemperatur HK 1"
+                "name": "Raumtemperatur"
             },
             "target_room_temperature_hk1": {
-                "name": "Soll-Raumtemperatur HK 1"
+                "name": "Raum-Solltemperatur"
             },
             "actual_room_temperature_hk2": {
-                "name": "Ist-Raumtemperatur HK 2"
+                "name": "Raumtemperatur HK 2"
             },
             "target_room_temperature_hk2": {
-                "name": "Soll-Raumtemperatur HK 2"
+                "name": "Raum-Solltemperatur HK 2"
             },
             "actual_room_temperature_hk3": {
-                "name": "Ist-Raumtemperatur HK 3"
+                "name": "Raumtemperatur HK 3"
             },
             "actual_room_temperature_hk4": {
-                "name": "Ist-Raumtemperatur HK 4"
+                "name": "Raumtemperatur HK 4"
             },
             "actual_room_temperature_hk5": {
-                "name": "Ist-Raumtemperatur HK 5"
+                "name": "Raumtemperatur HK 5"
             },
             "target_room_temperature_hk3": {
-                "name": "Soll-Raumtemperatur HK 3"
+                "name": "Raum-Solltemperatur HK 3"
             },
             "target_room_temperature_hk4": {
-                "name": "Soll-Raumtemperatur HK 4"
+                "name": "Raum-Solltemperatur HK 4"
             },
             "target_room_temperature_hk5": {
-                "name": "Soll-Raumtemperatur HK 5"
+                "name": "Raum-Solltemperatur HK 5"
             },
             "flow_temperature_wp": {
-                "name": "Vorlauftemperatur WP"
+                "name": "Vorlauf-Isttemperatur WP"
             },
             "flow_temperature_nhz": {
-                "name": "Vorlauftemperatur NHZ"
+                "name": "Vorlauf-Isttemperatur NHZ"
             },
             "flow_temperature": {
                 "name": "Vorlauftemperatur"
             },
             "return_temperature": {
-                "name": "Rücklauftemperatur"
+                "name": "Rücklauf-Isttemperatur"
             },
             "actual_temperature_buffer": {
-                "name": "Ist-Temperatur Puffer"
+                "name": "Puffer-Isttemperatur"
             },
             "target_temperature_buffer": {
-                "name": "Soll-Temperatur Puffer"
+                "name": "Puffer-Solltemperatur"
             },
             "heater_pressure": {
-                "name": "Heizdruck"
+                "name": "Heizungsdruck"
             },
             "volume_stream": {
-                "name": "Volumenstrom"
+                "name": "Volumenstrom Heizung"
             },
             "actual_temperature_water": {
-                "name": "Ist-Temperatur Warmwasser"
+                "name": "Warmwassertemperatur"
             },
             "target_temperature_water": {
-                "name": "Soll-Temperatur Warmwasser"
+                "name": "Warmwasser-Solltemperatur"
             },
             "solar_collector_temperature": {
                 "name": "Solarkollektortemperatur"
@@ -265,7 +298,7 @@
                 "name": "Min. Quellentemperatur"
             },
             "source_pressure": {
-                "name": "Quellendruck"
+                "name": "Wärmequellendruck"
             },
             "hot_gas_temperature": {
                 "name": "Heißgastemperatur"
@@ -277,10 +310,10 @@
                 "name": "Niederdruck"
             },
             "return_temperature_wp1": {
-                "name": "Rücklauftemperatur WP1"
+                "name": "Rücklauftemperatur Wärmepumpe WP1"
             },
             "flow_temperature_wp1": {
-                "name": "Vorlauftemperatur WP1"
+                "name": "Vorlauftemperatur Wärmepumpe WP1"
             },
             "hot_gas_temperature_wp1": {
                 "name": "Heißgastemperatur WP1"
@@ -292,13 +325,13 @@
                 "name": "Hochdruck WP1"
             },
             "volume_stream_wp1": {
-                "name": "Volumenstrom WP1"
+                "name": "Wasservolumenstrom Wärmepumpe WP1"
             },
             "return_temperature_wp2": {
-                "name": "Rücklauftemperatur WP2"
+                "name": "Rücklauftemperatur Wärmepumpe WP2"
             },
             "flow_temperature_wp2": {
-                "name": "Vorlauftemperatur WP2"
+                "name": "Vorlauftemperatur Wärmepumpe WP2"
             },
             "hot_gas_temperature_wp2": {
                 "name": "Heißgastemperatur WP2"
@@ -310,112 +343,112 @@
                 "name": "Hochdruck WP2"
             },
             "volume_stream_wp2": {
-                "name": "Volumenstrom WP2"
+                "name": "Wasservolumenstrom Wärmepumpe WP2"
             },
             "active_error": {
                 "name": "Aktiver Fehler"
             },
             "sg_ready_state": {
-                "name": "SG Ready Status"
+                "name": "SG Ready"
             },
             "produced_heating_total": {
-                "name": "Erzeugte Heizwärme gesamt"
+                "name": "Wärmemenge Heizen gesamt"
             },
             "produced_heating": {
                 "name": "Erzeugte Heizwärme"
             },
             "produced_water_heating_total": {
-                "name": "Erzeugte Warmwasserwärme gesamt"
+                "name": "Wärmemenge Warmwasser gesamt"
             },
             "produced_water_heating": {
                 "name": "Erzeugte Warmwasserwärme"
             },
             "consumed_heating_total": {
-                "name": "Verbrauchte Heizenergie gesamt"
+                "name": "Stromaufnahme Heizen gesamt"
             },
             "consumed_heating": {
                 "name": "Verbrauchte Heizenergie"
             },
             "consumed_water_heating_total": {
-                "name": "Verbrauchte Warmwasserenergie gesamt"
+                "name": "Stromaufnahme Warmwasser gesamt"
             },
             "consumed_water_heating": {
                 "name": "Verbrauchte Warmwasserenergie"
             },
             "consumed_heating_last_24h": {
-                "name": "Verbrauchte Heizenergie letzte 24 h"
+                "name": "Stromverbrauch Heizen letzte 24 h"
             },
             "consumed_heating_12m": {
-                "name": "Verbrauchte Heizenergie letzte 12 Monate"
+                "name": "Stromverbrauch Heizen letzte 12 Monate"
             },
             "consumed_heating_prev_12m": {
-                "name": "Verbrauchte Heizenergie vorherige 12 Monate"
+                "name": "Stromverbrauch Heizen vorherige 12 Monate"
             },
             "consumed_cooling_last_24h": {
-                "name": "Verbrauchte Kühlenergie letzte 24 h"
+                "name": "Stromverbrauch Kühlen letzte 24 h"
             },
             "consumed_cooling_12m": {
-                "name": "Verbrauchte Kühlenergie letzte 12 Monate"
+                "name": "Stromverbrauch Kühlen letzte 12 Monate"
             },
             "consumed_cooling_prev_12m": {
-                "name": "Verbrauchte Kühlenergie vorherige 12 Monate"
+                "name": "Stromverbrauch Kühlen vorherige 12 Monate"
             },
             "produced_cooling_total": {
-                "name": "Abgeführte Kühlenergie gesamt"
+                "name": "Wärmemenge Kühlen gesamt"
             },
             "consumed_water_heating_last_24h": {
-                "name": "Verbrauchte Warmwasserenergie letzte 24 h"
+                "name": "Stromverbrauch Warmwasser letzte 24 h"
             },
             "consumed_water_heating_12m": {
-                "name": "Verbrauchte Warmwasserenergie letzte 12 Monate"
+                "name": "Stromverbrauch Warmwasser letzte 12 Monate"
             },
             "consumed_water_heating_prev_12m": {
-                "name": "Verbrauchte Warmwasserenergie vorherige 12 Monate"
+                "name": "Stromverbrauch Warmwasser vorherige 12 Monate"
             },
             "produced_heating_last_24h": {
-                "name": "Erzeugte Heizwärme letzte 24 h"
+                "name": "Wärmemenge Heizen letzte 24 h"
             },
             "produced_heating_12m": {
-                "name": "Erzeugte Heizwärme letzte 12 Monate"
+                "name": "Wärmemenge Heizen letzte 12 Monate"
             },
             "produced_heating_prev_12m": {
-                "name": "Erzeugte Heizwärme vorherige 12 Monate"
+                "name": "Wärmemenge Heizen vorherige 12 Monate"
             },
             "cooling_energy_last_24h": {
-                "name": "Abgeführte Kühlenergie letzte 24 h"
+                "name": "Wärmemenge Kühlen letzte 24 h"
             },
             "cooling_energy_12m": {
-                "name": "Abgeführte Kühlenergie letzte 12 Monate"
+                "name": "Wärmemenge Kühlen letzte 12 Monate"
             },
             "cooling_energy_prev_12m": {
-                "name": "Abgeführte Kühlenergie vorherige 12 Monate"
+                "name": "Wärmemenge Kühlen vorherige 12 Monate"
             },
             "produced_water_heating_last_24h": {
-                "name": "Erzeugte Warmwasserwärme letzte 24 h"
+                "name": "Wärmemenge Warmwasser letzte 24 h"
             },
             "produced_water_heating_12m": {
-                "name": "Erzeugte Warmwasserwärme letzte 12 Monate"
+                "name": "Wärmemenge Warmwasser letzte 12 Monate"
             },
             "produced_water_heating_prev_12m": {
-                "name": "Erzeugte Warmwasserwärme vorherige 12 Monate"
+                "name": "Wärmemenge Warmwasser vorherige 12 Monate"
             },
             "efficiency_heating_1_24_h": {
-                "name": "Effizienz Heizung letzte 24 h"
+                "name": "Effizienz Heizen letzte 24 h"
             },
             "efficiency_heating_1_12_m": {
-                "name": "Effizienz Heizung letzte 12 Monate"
+                "name": "Effizienz Heizen letzte 12 Monate"
             },
             "efficiency_heating_13_24_m": {
-                "name": "Effizienz Heizung vorherige 12 Monate"
+                "name": "Effizienz Heizen vorherige 12 Monate"
             },
             "efficiency_cooling_1_24_h": {
-                "name": "Effizienz Kühlung letzte 24 h"
+                "name": "Effizienz Kühlen letzte 24 h"
             },
             "efficiency_cooling_1_12_m": {
-                "name": "Effizienz Kühlung letzte 12 Monate"
+                "name": "Effizienz Kühlen letzte 12 Monate"
             },
             "efficiency_cooling_13_24_m": {
-                "name": "Effizienz Kühlung vorherige 12 Monate"
+                "name": "Effizienz Kühlen vorherige 12 Monate"
             },
             "efficiency_dhw_1_24_h": {
                 "name": "Effizienz Warmwasser letzte 24 h"
@@ -427,10 +460,10 @@
                 "name": "Effizienz Warmwasser vorherige 12 Monate"
             },
             "produced_electrical_booster_heating_total": {
-                "name": "Erzeugte Elektroheizung Heizung gesamt"
+                "name": "Wärmemenge NHZ Heizen gesamt"
             },
             "produced_electrical_booster_water_heating_total": {
-                "name": "Erzeugte Elektroheizung Warmwasser gesamt"
+                "name": "Wärmemenge NHZ Warmwasser gesamt"
             },
             "produced_recovery": {
                 "name": "Erzeugte Wärmerückgewinnung"
@@ -451,16 +484,16 @@
                 "name": "Erzeugte Solar-Warmwasserwärme"
             },
             "produced_heating_today": {
-                "name": "Erzeugte Heizwärme heute"
+                "name": "Wärmemenge Heizen heute"
             },
             "produced_water_heating_today": {
-                "name": "Erzeugte Warmwasserwärme heute"
+                "name": "Wärmemenge Warmwasser heute"
             },
             "consumed_heating_today": {
-                "name": "Verbrauchte Heizenergie heute"
+                "name": "Stromaufnahme Heizen heute"
             },
             "consumed_water_heating_today": {
-                "name": "Verbrauchte Warmwasserenergie heute"
+                "name": "Stromaufnahme Warmwasser heute"
             },
             "produced_recovery_today": {
                 "name": "Erzeugte Wärmerückgewinnung heute"
@@ -475,37 +508,37 @@
                 "name": "Verdichterstarts"
             },
             "compressor_speed": {
-                "name": "Verdichterfrequenz"
+                "name": "Verdichterdrehzahl Ist"
             },
             "compressor_heating": {
-                "name": "Verdichter Heizung"
+                "name": "Laufzeit Verdichter Heizen"
             },
             "compressor_heating_water": {
-                "name": "Verdichter Warmwasser"
+                "name": "Laufzeit Verdichter Warmwasser"
             },
             "compressor_cooling": {
-                "name": "Verdichter Kühlung"
+                "name": "Laufzeit Verdichter Kühlen"
             },
             "cooling_runtime": {
-                "name": "Kühlbetrieb Laufzeit"
+                "name": "Laufzeit Passivkühlung"
             },
             "compressor_heating_hp_1": {
-                "name": "Verdichter Heizung Wärmepumpe 1"
+                "name": "Laufzeit Verdichter Heizen WP1"
             },
             "compressor_heating_water_hp_1": {
-                "name": "Verdichter Warmwasser Wärmepumpe 1"
+                "name": "Laufzeit Verdichter Warmwasser WP1"
             },
             "cooling_runtime_hp_1": {
-                "name": "Kühlbetrieb Laufzeit Wärmepumpe 1"
+                "name": "Laufzeit Passivkühlung WP1"
             },
             "nhz_1_runtime": {
-                "name": "NHZ 1 Laufzeit"
+                "name": "Laufzeit NHZ 1"
             },
             "nhz_2_runtime": {
-                "name": "NHZ 2 Laufzeit"
+                "name": "Laufzeit NHZ 2"
             },
             "nhz_1_2_runtime": {
-                "name": "NHZ 1/2 Laufzeit"
+                "name": "Laufzeit NHZ 1/2"
             },
             "current_power_consumption": {
                 "name": "Inverter Aufnahmeleistung"
@@ -560,6 +593,291 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Geschätzter Wasser/Inverter-COP Warmwasser WP1"
+            },
+            "http_room_temperature": {
+                "name": "Raumtemperatur"
+            },
+            "http_room_relative_humidity": {
+                "name": "Raumluftfeuchte"
+            },
+            "http_outside_temperature": {
+                "name": "Außentemperatur"
+            },
+            "http_dhw_temperature": {
+                "name": "Warmwassertemperatur"
+            },
+            "http_target_dhw_temperature": {
+                "name": "Warmwasser-Solltemperatur"
+            },
+            "http_heating_energy": {
+                "name": "Wärmemenge Heizen heute"
+            },
+            "http_total_heating_energy": {
+                "name": "Wärmemenge Heizen gesamt"
+            },
+            "http_power_consumption": {
+                "name": "Stromaufnahme Heizen heute"
+            },
+            "http_power_consumption_dhw": {
+                "name": "Stromaufnahme Warmwasser heute"
+            },
+            "http_total_power_consumption": {
+                "name": "Stromaufnahme Heizen gesamt"
+            },
+            "http_total_power_consumption_dhw": {
+                "name": "Stromaufnahme Warmwasser gesamt"
+            },
+            "http_flow_temperature": {
+                "name": "Isttemperatur HK 1"
+            },
+            "http_target_flow_temperature": {
+                "name": "Solltemperatur HK 1"
+            },
+            "http_compressor_starts": {
+                "name": "Verdichterstarts"
+            },
+            "http_compressor_speed_actual": {
+                "name": "Verdichterdrehzahl Ist"
+            },
+            "http_compressor_speed_target": {
+                "name": "Verdichterdrehzahl Soll"
+            },
+            "http_source_flow_temperature": {
+                "name": "Wärmequelle Vorlauftemperatur"
+            },
+            "http_source_return_temperature": {
+                "name": "Wärmequelle Rücklauftemperatur"
+            },
+            "http_source_pump_power": {
+                "name": "Leistung Wärmequellenpumpe"
+            },
+            "http_source_pressure": {
+                "name": "Wärmequellendruck"
+            },
+            "http_source_temperature": {
+                "name": "Quellentemperatur"
+            },
+            "http_hp_flow_temperature": {
+                "name": "Vorlauftemperatur Wärmepumpe"
+            },
+            "http_hp_return_temperature": {
+                "name": "Rücklauftemperatur Wärmepumpe"
+            },
+            "http_evaporator_temperature": {
+                "name": "Verdampfertemperatur"
+            },
+            "http_evaporator_exhaust_air_temperature": {
+                "name": "Verdampfer Fortlufttemperatur"
+            },
+            "http_compressor_inlet_temperature": {
+                "name": "Verdichtereintrittstemperatur"
+            },
+            "http_intermediate_injection_temperature": {
+                "name": "Zwischeneinspritzungstemperatur"
+            },
+            "http_hot_gas_temperature": {
+                "name": "Heißgastemperatur"
+            },
+            "http_condenser_temperature": {
+                "name": "Verflüssigertemperatur"
+            },
+            "http_oil_sump_temperature": {
+                "name": "Ölsumpftemperatur"
+            },
+            "http_low_pressure": {
+                "name": "Niederdruck"
+            },
+            "http_medium_pressure": {
+                "name": "Mitteldruck"
+            },
+            "http_high_pressure": {
+                "name": "Hochdruck"
+            },
+            "http_hp_volume_flow": {
+                "name": "Wasservolumenstrom Wärmepumpe"
+            },
+            "http_inverter_current": {
+                "name": "Strom Inverter"
+            },
+            "http_inverter_voltage": {
+                "name": "Spannung Inverter"
+            },
+            "http_inverter_power": {
+                "name": "Inverter Aufnahmeleistung"
+            },
+            "http_fan_power": {
+                "name": "Lüfterleistung"
+            },
+            "http_dhw_heating_energy": {
+                "name": "Wärmemenge Warmwasser heute"
+            },
+            "http_total_dhw_heating_energy": {
+                "name": "Wärmemenge Warmwasser gesamt"
+            },
+            "http_total_booster_heating_energy": {
+                "name": "Wärmemenge NHZ Heizen gesamt"
+            },
+            "http_total_booster_dhw_energy": {
+                "name": "Wärmemenge NHZ Warmwasser gesamt"
+            },
+            "http_runtime_heating": {
+                "name": "Laufzeit Verdichter Heizen"
+            },
+            "http_runtime_dhw": {
+                "name": "Laufzeit Verdichter Warmwasser"
+            },
+            "http_runtime_defrost": {
+                "name": "Laufzeit Verdichter Abtauen"
+            },
+            "http_runtime_booster_1": {
+                "name": "Laufzeit NHZ 1"
+            },
+            "http_runtime_booster_2": {
+                "name": "Laufzeit NHZ 2"
+            },
+            "http_runtime_booster_1_2": {
+                "name": "Laufzeit NHZ 1/2"
+            },
+            "http_runtime_passive_cooling": {
+                "name": "Laufzeit Passivkühlung"
+            },
+            "http_defrost_starts": {
+                "name": "Abtaustarts"
+            },
+            "http_hp_flow_temperature_actual": {
+                "name": "Vorlauf-Isttemperatur WP"
+            },
+            "http_booster_flow_temperature_actual": {
+                "name": "Vorlauf-Isttemperatur NHZ"
+            },
+            "http_return_temperature_actual": {
+                "name": "Rücklauf-Isttemperatur"
+            },
+            "http_buffer_temperature": {
+                "name": "Puffer-Isttemperatur"
+            },
+            "http_target_buffer_temperature": {
+                "name": "Puffer-Solltemperatur"
+            },
+            "http_heating_pressure": {
+                "name": "Heizungsdruck"
+            },
+            "http_heating_volume_flow": {
+                "name": "Volumenstrom Heizung"
+            },
+            "http_target_room_temperature": {
+                "name": "Raum-Solltemperatur"
+            },
+            "http_dew_point_temperature": {
+                "name": "Taupunkttemperatur"
+            },
+            "http_remaining_standstill": {
+                "name": "Reststillstandszeit"
+            },
+            "http_superheat_target": {
+                "name": "Soll-Überhitzung Sauggas"
+            },
+            "http_superheat_actual": {
+                "name": "Ist-Überhitzung Sauggas"
+            },
+            "http_exv_opening": {
+                "name": "Öffnungsgrad Expansionsventil"
+            },
+            "http_superheat_ze_target": {
+                "name": "Soll-Überhitzung Zwischeneinspritzung"
+            },
+            "http_superheat_ze_actual": {
+                "name": "Ist-Überhitzung Zwischeneinspritzung"
+            },
+            "http_exv_ze_opening": {
+                "name": "Öffnungsgrad Expansionsventil Zwischeneinspritzung"
+            },
+            "http_subcooling_condenser": {
+                "name": "Unterkühlung Verflüssiger"
+            },
+            "http_inverter_ambient_temperature": {
+                "name": "Umgebungstemperatur Inverter"
+            },
+            "http_inverter_compressor_temperature": {
+                "name": "Temperatur Inverter-Verdichter"
+            },
+            "http_compressor_motor_current": {
+                "name": "Strom Verdichtermotor"
+            },
+            "http_compressor_speed_limit": {
+                "name": "Verdichterdrehzahlgrenze"
+            },
+            "http_evaporator_inlet_temperature": {
+                "name": "Verdampfereintrittstemperatur"
+            },
+            "http_expansion_valve_inlet_temperature": {
+                "name": "Expansionsventil-Eintrittstemperatur"
+            },
+            "http_defrost_duration": {
+                "name": "Zeit Abtauen"
+            },
+            "http_heat_heating_24h": {
+                "name": "Wärmemenge Heizen letzte 24 h"
+            },
+            "http_heat_heating_12m": {
+                "name": "Wärmemenge Heizen letzte 12 Monate"
+            },
+            "http_heat_heating_prev_12m": {
+                "name": "Wärmemenge Heizen vorherige 12 Monate"
+            },
+            "http_heat_dhw_24h": {
+                "name": "Wärmemenge Warmwasser letzte 24 h"
+            },
+            "http_heat_dhw_12m": {
+                "name": "Wärmemenge Warmwasser letzte 12 Monate"
+            },
+            "http_heat_dhw_prev_12m": {
+                "name": "Wärmemenge Warmwasser vorherige 12 Monate"
+            },
+            "http_consumption_heating_24h": {
+                "name": "Stromverbrauch Heizen letzte 24 h"
+            },
+            "http_consumption_heating_12m": {
+                "name": "Stromverbrauch Heizen letzte 12 Monate"
+            },
+            "http_consumption_heating_prev_12m": {
+                "name": "Stromverbrauch Heizen vorherige 12 Monate"
+            },
+            "http_consumption_dhw_24h": {
+                "name": "Stromverbrauch Warmwasser letzte 24 h"
+            },
+            "http_consumption_dhw_12m": {
+                "name": "Stromverbrauch Warmwasser letzte 12 Monate"
+            },
+            "http_consumption_dhw_prev_12m": {
+                "name": "Stromverbrauch Warmwasser vorherige 12 Monate"
+            },
+            "http_efficiency_heating_24h": {
+                "name": "Effizienz Heizen letzte 24 h"
+            },
+            "http_efficiency_heating_12m": {
+                "name": "Effizienz Heizen letzte 12 Monate"
+            },
+            "http_efficiency_heating_prev_12m": {
+                "name": "Effizienz Heizen vorherige 12 Monate"
+            },
+            "http_efficiency_dhw_24h": {
+                "name": "Effizienz Warmwasser letzte 24 h"
+            },
+            "http_efficiency_dhw_12m": {
+                "name": "Effizienz Warmwasser letzte 12 Monate"
+            },
+            "http_efficiency_dhw_prev_12m": {
+                "name": "Effizienz Warmwasser vorherige 12 Monate"
+            },
+            "http_active_status": {
+                "name": "Aktiver Status"
+            },
+            "http_last_message": {
+                "name": "Letzte Meldung"
+            },
+            "http_message_count": {
+                "name": "Meldungen in der Liste"
             }
         },
         "binary_sensor": {
@@ -594,55 +912,55 @@
                 "name": "Kühlbetrieb"
             },
             "evaporator_defrost": {
-                "name": "Verdampferabtauung"
+                "name": "Abtauen"
             },
             "power_off": {
                 "name": "Sperrzeit (EVU)"
             },
             "error_status": {
-                "name": "Fehlerstatus"
+                "name": "Störung"
             },
             "cooling_mode": {
                 "name": "Kühlung aktiv"
             },
             "heating_circuit_1_pump": {
-                "name": "Heizkreis 1 Pumpe"
+                "name": "Heizkreispumpe 1"
             },
             "heating_circuit_2_pump": {
-                "name": "Heizkreis 2 Pumpe"
+                "name": "Heizkreispumpe 2"
             },
             "heating_circuit_3_pump": {
-                "name": "Heizkreis 3 Pumpe"
+                "name": "Heizkreispumpe 3"
             },
             "heating_circuit_4_pump": {
-                "name": "Heizkreis 4 Pumpe"
+                "name": "Heizkreispumpe 4"
             },
             "heating_circuit_5_pump": {
-                "name": "Heizkreis 5 Pumpe"
+                "name": "Heizkreispumpe 5"
             },
             "buffer_1_charging_pump": {
-                "name": "Puffer 1 Ladepumpe"
+                "name": "Pufferladepumpe 1"
             },
             "buffer_2_charging_pump": {
-                "name": "Puffer 2 Ladepumpe"
+                "name": "Pufferladepumpe 2"
             },
             "buffer_3_charging_pump": {
-                "name": "Puffer 3 Ladepumpe"
+                "name": "Pufferladepumpe 3"
             },
             "buffer_4_charging_pump": {
-                "name": "Puffer 4 Ladepumpe"
+                "name": "Pufferladepumpe 4"
             },
             "buffer_5_charging_pump": {
-                "name": "Puffer 5 Ladepumpe"
+                "name": "Pufferladepumpe 5"
             },
             "buffer_6_charging_pump": {
-                "name": "Puffer 6 Ladepumpe"
+                "name": "Pufferladepumpe 6"
             },
             "dhw_charging_pump": {
-                "name": "Warmwasser Ladepumpe"
+                "name": "Warmwasserladepumpe"
             },
             "source_pump": {
-                "name": "Quellenpumpe"
+                "name": "Wärmequellenpumpe"
             },
             "diff_controller_1_pump": {
                 "name": "Differenzregler 1 Pumpe"
@@ -657,22 +975,22 @@
                 "name": "Schwimmbad Sekundärpumpe"
             },
             "heat_pump_1_on": {
-                "name": "Wärmepumpe 1 EIN"
+                "name": "Wärmepumpe 1 ein"
             },
             "heat_pump_2_on": {
-                "name": "Wärmepumpe 2 EIN"
+                "name": "Wärmepumpe 2 ein"
             },
             "heat_pump_3_on": {
-                "name": "Wärmepumpe 3 EIN"
+                "name": "Wärmepumpe 3 ein"
             },
             "heat_pump_4_on": {
-                "name": "Wärmepumpe 4 EIN"
+                "name": "Wärmepumpe 4 ein"
             },
             "heat_pump_5_on": {
-                "name": "Wärmepumpe 5 EIN"
+                "name": "Wärmepumpe 5 ein"
             },
             "heat_pump_6_on": {
-                "name": "Wärmepumpe 6 EIN"
+                "name": "Wärmepumpe 6 ein"
             },
             "second_generator_dhw": {
                 "name": "2. Wärmeerzeuger Warmwasser"
@@ -705,13 +1023,13 @@
                 "name": "Mischer schließt HK 5"
             },
             "emergency_heating_1": {
-                "name": "Notheizung 1"
+                "name": "NHZ Stufe 1"
             },
             "emergency_heating_2": {
-                "name": "Notheizung 2"
+                "name": "NHZ Stufe 2"
             },
             "emergency_heating_1_2": {
-                "name": "Notheizung 1 & 2"
+                "name": "NHZ Stufe 1 und 2"
             },
             "switching_program_enabled": {
                 "name": "Schaltprogramm aktiv"
@@ -733,6 +1051,69 @@
             },
             "filter_ventilation_air": {
                 "name": "Filter Zuluft"
+            },
+            "http_compressor_status": {
+                "name": "Verdichter"
+            },
+            "http_auxiliary_heater_status": {
+                "name": "Begleitheizung"
+            },
+            "http_booster_heater_1_status": {
+                "name": "NHZ Stufe 1"
+            },
+            "http_booster_heater_2_status": {
+                "name": "NHZ Stufe 2"
+            },
+            "http_defrost_status": {
+                "name": "Abtauen"
+            },
+            "http_heating_mode": {
+                "name": "Heizbetrieb"
+            },
+            "http_heating_circuit_1_pump": {
+                "name": "Heizkreispumpe 1"
+            },
+            "http_buffer_charging_pump_1": {
+                "name": "Pufferladepumpe 1"
+            },
+            "http_source_pump": {
+                "name": "Wärmequellenpumpe"
+            },
+            "http_inverter_power_supply": {
+                "name": "Netzversorgung Inverter"
+            },
+            "http_passive_cooling_valve": {
+                "name": "Passivkühlventil Stellung Heizen"
+            },
+            "http_sg_ready_input_1": {
+                "name": "SG-Ready-Eingang 1"
+            },
+            "http_sg_ready_input_2": {
+                "name": "SG-Ready-Eingang 2"
+            },
+            "http_can_status": {
+                "name": "CAN-Bus"
+            },
+            "http_dhw_mode": {
+                "name": "Warmwasserbetrieb"
+            },
+            "http_dhw_valve": {
+                "name": "Warmwasserventil"
+            },
+            "http_sg_ready_state": {
+                "name": "SG Ready"
+            },
+            "http_dhw_charging_pump": {
+                "name": "Warmwasserladepumpe"
+            },
+            "http_oil_sump_heater": {
+                "name": "Ölsumpfheizung"
+            },
+            "http_reversing_valve": {
+                "name": "Kältekreisumkehrventil"
+            },
+            "http_fault": {
+                "name": "Störung"
             }
         },
         "number": {
@@ -889,15 +1270,18 @@
                 "name": "SG Ready aktiv"
             },
             "sg_ready_input_1": {
-                "name": "SG Ready Eingang 1"
+                "name": "SG-Ready-Eingang 1"
             },
             "sg_ready_input_2": {
-                "name": "SG Ready Eingang 2"
+                "name": "SG-Ready-Eingang 2"
             }
         },
         "button": {
             "reset_heatpump": {
                 "name": "Wärmepumpe zurücksetzen"
+            },
+            "scan_registers": {
+                "name": "Modbus-Register scannen"
             }
         },
         "select": {
@@ -1003,6 +1387,30 @@
                         }
                     }
                 }
+            }
+        }
+    },
+    "services": {
+        "scan_registers": {
+            "name": "Modbus-Register scannen",
+            "description": "Liest alle Modbus-Registerblöcke des Reglers einmal aus, zeigt was jede Adresse enthält und welche Register zu den Werten der Weboberfläche passen. Zur Fehlersuche; das Ergebnis steht auch im Diagnose-Download.",
+            "fields": {
+                "config_entry_id": {
+                    "name": "Gerät",
+                    "description": "Der Stiebel-Eltron-ISG-Eintrag, der gescannt wird."
+                },
+                "mode": {
+                    "name": "Modus",
+                    "description": "Bekannt: die Registerbereiche, die die Bibliothek liest. Vollständig: auch die Lücken dazwischen, um undokumentierte Register zu finden."
+                }
+            }
+        }
+    },
+    "selector": {
+        "scan_mode": {
+            "options": {
+                "known": "Bekannte Bereiche",
+                "full": "Vollständig (mit Lücken)"
             }
         }
     }

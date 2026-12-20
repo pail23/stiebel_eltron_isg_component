@@ -52,6 +52,20 @@ async def mock_modbus_connection() -> AsyncGenerator[MockModbusConnection]:
 
 
 @pytest.fixture(autouse=True)
+def mock_check_web_interface() -> Generator[MagicMock]:
+    """Report no web interface unless a test says otherwise.
+
+    Tests opening a socket fail; the Modbus tests keep their meaning: an ISG
+    whose web interface does not answer is read over Modbus only.
+    """
+    with patch(
+        "custom_components.stiebel_eltron_isg.config_flow.check_web_interface",
+        return_value="cannot_connect",
+    ) as mock:
+        yield mock
+
+
+@pytest.fixture(autouse=True)
 def mock_get_controller_model() -> Generator[MagicMock]:
     """Mock the Stiebel Eltron get_controller_model function."""
     with (

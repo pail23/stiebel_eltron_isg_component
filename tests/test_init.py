@@ -61,7 +61,7 @@ async def test_async_setup_entry_selects_wpm_3i_api(
 
     assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
 
-    assert mock_config_entry.runtime_data._api is mock_wpm_3i_api
+    assert mock_config_entry.runtime_data.modbus._api is mock_wpm_3i_api
 
 
 async def test_setup_registers_every_wpm_sensor(
@@ -398,10 +398,10 @@ async def test_connection_lost_reconnects_without_entry_reload(
         mock_modbus_connection.simulate_connection_lost()
         assert mock_modbus_connection.connected is False
 
-        await mock_config_entry.runtime_data.async_refresh()
+        await mock_config_entry.runtime_data.modbus.async_refresh()
 
     mock_schedule_reload.assert_not_called()
-    assert mock_config_entry.runtime_data.last_update_success is True
+    assert mock_config_entry.runtime_data.modbus.last_update_success is True
     assert mock_modbus_connection.connected is True
     assert len(unit.read_events) == 2
 
@@ -550,7 +550,7 @@ async def test_unload_entry_does_not_close_connection_if_platform_unload_fails(
     # Home Assistant puts the entry into FAILED_UNLOAD, which cannot be
     # unloaded a second time. Stop the coordinator and connection explicitly
     # so the deliberately failed unload does not leak resources from the test.
-    await mock_config_entry.runtime_data.async_shutdown()
+    await mock_config_entry.runtime_data.modbus.async_shutdown()
     await mock_modbus_connection.close()
 
 
