@@ -859,6 +859,27 @@
             "heating_curve_low_end_hk2": {
                 "name": "Dolní bod topné křivky TO 2"
             },
+            "sg_ready_load_temperature_hk1": {
+                "name": "SG Ready teplota nabíjení TO 1 / zásobník"
+            },
+            "sg_ready_load_temperature_hk2": {
+                "name": "SG Ready teplota nabíjení TO 2"
+            },
+            "sg_ready_load_temperature_hk3": {
+                "name": "SG Ready teplota nabíjení TO 3"
+            },
+            "sg_ready_load_temperature_hk4": {
+                "name": "SG Ready teplota nabíjení TO 4"
+            },
+            "sg_ready_load_temperature_hk5": {
+                "name": "SG Ready teplota nabíjení TO 5"
+            },
+            "sg_ready_load_temperature_buffer": {
+                "name": "SG Ready teplota nabíjení zásobník"
+            },
+            "sg_ready_load_temperature_water": {
+                "name": "SG Ready teplota nabíjení TUV"
+            },
             "comfort_temperature_target_hk1_thz": {
                 "name": "Denní teplota Soll TO 1"
             },
