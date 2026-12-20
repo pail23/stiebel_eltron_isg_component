@@ -77,7 +77,7 @@ from .coordinator import (
     StiebelEltronConfigEntry,
     StiebelEltronDataCoordinator,
 )
-from .entity import StiebelEltronISGEntity, ValueAccessor
+from .entity import StiebelEltronISGEntity, ValueAccessor, async_add_when_served
 
 PARALLEL_UPDATES = 1
 
@@ -219,7 +219,59 @@ LWZ_BINARY_SENSOR_TYPES = [
 ]
 
 
+WPM2_BINARY_SENSOR_TYPES = [
+    StiebelEltronBinarySensorEntityDescription(
+        key=ERROR_STATUS,
+        translation_key=ERROR_STATUS,
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        modbus_register=lambda api: api.system_state.fault_status,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_compressor",
+        translation_key="wpm2_compressor",
+        device_class=BinarySensorDeviceClass.RUNNING,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=0,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_buffer_pump",
+        translation_key="wpm2_buffer_pump",
+        device_class=BinarySensorDeviceClass.RUNNING,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=6,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_nhz1",
+        translation_key="wpm2_nhz1",
+        device_class=BinarySensorDeviceClass.RUNNING,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=12,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_nhz2",
+        translation_key="wpm2_nhz2",
+        device_class=BinarySensorDeviceClass.RUNNING,
+        modbus_register=lambda api: api.system_state.operating_status_wpm_3,
+        bit_number=13,
+    ),
+]
+
+WPM2_SG_BINARY_SENSOR_TYPES = [
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_sg_input_1",
+        translation_key="wpm2_sg_input_1",
+        modbus_register=lambda api: api.sg_physical_inputs.sg_input_1,
+    ),
+    StiebelEltronBinarySensorEntityDescription(
+        key="wpm2_sg_input_2",
+        translation_key="wpm2_sg_input_2",
+        modbus_register=lambda api: api.sg_physical_inputs.sg_input_2,
+    ),
+]
+
+
 _BINARY_SENSOR_TYPES = {
+    ControllerFamily.WPM_2: WPM2_BINARY_SENSOR_TYPES,
     ControllerFamily.WPM_3I: WPM_3I_BINARY_SENSOR_TYPES,
     ControllerFamily.WPM: WPM_BINARY_SENSOR_TYPES,
     ControllerFamily.LWZ: LWZ_BINARY_SENSOR_TYPES,
@@ -241,6 +293,17 @@ async def async_setup_entry(
         StiebelEltronISGBinarySensor(coordinator, entry, description)
         for description in descriptions
     ])
+
+    if coordinator.family is ControllerFamily.WPM_2:
+        async_add_when_served(
+            entry,
+            "sg_physical_inputs",
+            WPM2_SG_BINARY_SENSOR_TYPES,
+            lambda description: StiebelEltronISGBinarySensor(
+                coordinator, entry, description
+            ),
+            async_add_devices,
+        )
 
 
 class StiebelEltronISGBinarySensor(StiebelEltronISGEntity, BinarySensorEntity):

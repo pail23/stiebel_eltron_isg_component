@@ -33,6 +33,7 @@ from custom_components.stiebel_eltron_isg import (
 )
 from custom_components.stiebel_eltron_isg.const import UNIT_ID
 
+WPM_2 = "wpm_2"
 WPM = "wpm"
 WPM_3I = "wpm_3i"
 LWZ = "lwz"
@@ -44,7 +45,7 @@ _API_CLASSES = {
 }
 
 # button is left out on purpose: its descriptions carry a coordinator level
-# press_action rather than an api accessor, and the same list serves every model.
+# press_action rather than an api accessor, and WPM-2 has no buttons.
 _PLATFORM_MODULES = (binary_sensor, climate, number, select, sensor, switch)
 
 # Description attributes holding an accessor lambda, or a list of them.
@@ -68,6 +69,9 @@ _WRITE_FIELD_ATTRIBUTES = (
 # be spliced into one of these are covered through their parent;
 # ``test_every_description_is_covered`` fails if one is missed entirely.
 _DESCRIPTION_LISTS: list[tuple[str, str, list[Any]]] = [
+    ("WPM2_SENSOR_TYPES", WPM_2, sensor.WPM2_SENSOR_TYPES),
+    ("WPM2_SG_BINARY_SENSOR_TYPES", WPM_2, binary_sensor.WPM2_SG_BINARY_SENSOR_TYPES),
+    ("WPM2_BINARY_SENSOR_TYPES", WPM_2, binary_sensor.WPM2_BINARY_SENSOR_TYPES),
     ("NUMBER_TYPES_WPM", WPM, number.NUMBER_TYPES_WPM),
     ("NUMBER_TYPES_THZ", WPM, number.NUMBER_TYPES_THZ),
     ("NUMBER_TYPES_WPMSYSTEM", WPM, number.NUMBER_TYPES_WPMSYSTEM),
@@ -155,6 +159,9 @@ _PARITY_CASES = [
 @cache
 def _api(model: str) -> Any:
     """Return the API object a coordinator builds for ``model``."""
+    if model == WPM_2:
+        wpm2 = pytest.importorskip("pystiebeleltron.wpm2")
+        return wpm2.Wpm2StiebelEltronAPI(MockModbusConnection().for_unit(UNIT_ID))
     return _API_CLASSES[model](MockModbusConnection().for_unit(UNIT_ID))
 
 

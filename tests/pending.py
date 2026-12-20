@@ -12,6 +12,7 @@ from unittest.mock import AsyncMock
 
 from homeassistant.helpers.update_coordinator import CoordinatorEntity, UpdateFailed
 from modbus_connection import ModbusError
+from pystiebeleltron import ControllerModel
 
 from custom_components.stiebel_eltron_isg.coordinator import (
     StiebelEltronDataCoordinator,
@@ -54,6 +55,7 @@ def make_coordinator(api: Any) -> StiebelEltronDataCoordinator:
     """
     coordinator = StiebelEltronDataCoordinator.__new__(StiebelEltronDataCoordinator)
     coordinator._api = api
+    coordinator._model = ControllerModel.WPM_3
     coordinator._refresh_generation = 0
     coordinator._last_successful_refresh_generation = 0
     coordinator._pending_writes = {}

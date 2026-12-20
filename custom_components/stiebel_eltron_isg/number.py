@@ -387,6 +387,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the number platform."""
     coordinator = entry.runtime_data
+    if coordinator.family is ControllerFamily.WPM_2:
+        return
     if coordinator.model is ControllerModel.WPMsystem:
         descriptions = NUMBER_TYPES_WPMSYSTEM
     elif coordinator.model is ControllerModel.LWZ_R290:

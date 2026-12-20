@@ -262,3 +262,11 @@ supply_air_temperature
 ventilation_stage_comfort
 ventilation_stage_eco
 ventilation_stage_standby
+wpm2_buffer_pump
+wpm2_bus
+wpm2_compressor
+wpm2_nhz1
+wpm2_nhz2
+wpm2_sg_input_1
+wpm2_sg_input_2
+wpm2_status

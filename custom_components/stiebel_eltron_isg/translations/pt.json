@@ -560,6 +560,12 @@
             },
             "estimated_water_inverter_cop_dhw_hp_1": {
                 "name": "Estimated water/inverter COP hot water HP1"
+            },
+            "wpm2_status": {
+                "name": "Estado de funcionamento"
+            },
+            "wpm2_bus": {
+                "name": "Estado do barramento CAN"
             }
         },
         "binary_sensor": {
@@ -733,6 +739,24 @@
             },
             "filter_ventilation_air": {
                 "name": "Filtro ar de insuflação"
+            },
+            "wpm2_compressor": {
+                "name": "Compressor"
+            },
+            "wpm2_buffer_pump": {
+                "name": "Bomba de carga do depósito de inércia"
+            },
+            "wpm2_nhz1": {
+                "name": "Aquecimento auxiliar 1.º estágio"
+            },
+            "wpm2_nhz2": {
+                "name": "Aquecimento auxiliar 2.º estágio"
+            },
+            "wpm2_sg_input_1": {
+                "name": "Entrada SG 1"
+            },
+            "wpm2_sg_input_2": {
+                "name": "Entrada SG 2"
             }
         },
         "number": {

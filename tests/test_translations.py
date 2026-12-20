@@ -70,6 +70,8 @@ _CUSTOM_ICON_TRANSLATION_KEYS = {
         "extract_air_actual",
         "extract_air_target_flowrate",
         "sg_ready_state",
+        "wpm2_bus",
+        "wpm2_status",
         "ventilation_air_actual_fan_speed",
         "ventilation_air_target_flow_rate",
     }
