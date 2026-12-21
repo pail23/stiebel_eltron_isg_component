@@ -166,12 +166,11 @@ serve the hot water counter, so that sensor stays unavailable there.
 
 ## SG Ready and the climate targets
 
-In SG Ready state 3 (start-up recommendation) a WPM heats each circuit to its SG Ready load temperature instead of the comfort or eco temperature.
-On WPM, WPMsystem and LWZ R290 the climate entities of heating circuits 1 to 3 then show that load temperature as their target, and setting a target changes the load temperature.
-In SG Ready state 4 (maximum operation) the controller ignores the load temperatures and sets the room targets to their maximum, limited only by the maximum flow temperature of each circuit; the climate entities then show the room target the controller reports, and setting a target is refused because no setting would change it.
-In the other states they show the comfort or eco temperature as before.
-
-Heating circuit 1 is the exception when a buffer cylinder is configured: its load temperature ("HC1 / buffer" in the ISG) is then the buffer temperature, not a room temperature, so its climate entity keeps showing the comfort or eco temperature in both states.
+In SG Ready state 3 (start-up recommendation) a WPM heats each circuit to its SG Ready load temperature instead of the comfort or eco temperature, and in state 4 (maximum operation) it sets the room targets to their maximum, limited only by the maximum flow temperature of each circuit.
+On WPM, WPMsystem and LWZ R290 the climate entities of heating circuits 1 to 3 (and 4 and 5 on WPMsystem) then show the room target the controller reports for the circuit.
+Where the controller reports none, they show the load temperature in state 3, capped at 30 °C like the room target, and 30 °C in state 4.
+Setting a target is refused in both states, because neither comfort nor eco temperature is in force then; the load temperatures are changed with the "SG Ready load temperature" number entities.
+This applies while the heat pump runs in program, comfort or eco operation; in the other modes, and in SG Ready states 1 and 2, the climate entities show and change the comfort or eco temperature as before.
 
 ## Automation example
 

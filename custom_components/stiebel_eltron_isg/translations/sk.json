@@ -67,8 +67,11 @@
         "write_failed": {
             "message": "The setting {field} could not be written because communication with the heat pump failed."
         },
+        "sg_ready_start_recommendation": {
+            "message": "Požadovanú teplotu nemožno zmeniť počas odporúčania zapnutia SG Ready (stav 3): tepelné čerpadlo vtedy kúri na teplotu nabíjania SG Ready, ktorá má vlastné nastavenie."
+        },
         "sg_ready_maximum_operation": {
-            "message": "Požadovanú teplotu nemožno zmeniť, kým je aktívna maximálna prevádzka SG Ready (stav 4): tepelné čerpadlo vtedy používa maximálnu teplotu miestnosti, obmedzenú iba maximálnou teplotou vykurovacieho okruhu."
+            "message": "Požadovanú teplotu nemožno zmeniť počas maximálnej prevádzky SG Ready (stav 4): tepelné čerpadlo vtedy kúri až do maximálnej teploty výstupu vykurovacieho okruhu."
         },
         "operating_mode_unknown": {
             "message": "Toto nastavenie nie je možné zmeniť, kým nie je známy prevádzkový režim tepelného čerpadla."

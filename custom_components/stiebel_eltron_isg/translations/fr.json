@@ -67,8 +67,11 @@
         "write_failed": {
             "message": "The setting {field} could not be written because communication with the heat pump failed."
         },
+        "sg_ready_start_recommendation": {
+            "message": "La température de consigne ne peut pas être modifiée pendant la recommandation de démarrage SG Ready (état 3) : la pompe à chaleur chauffe alors à la température de charge SG Ready, qui a son propre réglage."
+        },
         "sg_ready_maximum_operation": {
-            "message": "La température de consigne ne peut pas être modifiée pendant le fonctionnement maximal SG Ready (état 4) : la pompe à chaleur utilise alors sa température ambiante maximale, limitée uniquement par la température maximale du circuit de chauffage."
+            "message": "La température de consigne ne peut pas être modifiée pendant le fonctionnement maximal SG Ready (état 4) : la pompe à chaleur chauffe alors jusqu'à la température de départ maximale du circuit de chauffage."
         },
         "operating_mode_unknown": {
             "message": "Ce réglage ne peut pas être modifié tant que le mode de fonctionnement de la pompe à chaleur est inconnu."

@@ -1,4 +1,4 @@
-"""Climate targets follow SG Ready: load temperatures in state 3, the reported target in state 4."""
+"""Climate targets follow SG Ready in states 3 and 4, and target changes are refused there."""
 
 import asyncio
 from types import SimpleNamespace
@@ -23,13 +23,17 @@ from custom_components.stiebel_eltron_isg.climate import (
     LWZ_CLIMATE_TYPES,
     WPM_3I_CLIMATE_TYPES,
     WPM_CLIMATE_TYPES,
+    WPMSYSTEM_CLIMATE_TYPES,
     StiebelEltronWPMClimateEntity,
 )
 from custom_components.stiebel_eltron_isg.const import DOMAIN, UNIT_ID
 from custom_components.stiebel_eltron_isg.entity import build_unique_id
 
 SG_READY_STATE = 5000
-HEATING_BUFFER = 4251
+OPERATING_MODE = 1500
+COMFORT_HK_2 = 1504
+COMFORT_HK_3 = 1550
+ECO_HK_3 = 1551
 LOAD_TEMPERATURE_HC1 = 4253
 LOAD_TEMPERATURE_HC2 = 4254
 LOAD_TEMPERATURE_HC1_2 = 4271
@@ -55,19 +59,24 @@ async def _setup_wpmsystem(hass, mock_config_entry, mock_get_controller_model, u
     }
     raw["input"][SG_READY_STATE] = 2
     raw["holding"].update({
-        1500: 2,  # program mode
+        OPERATING_MODE: 2,  # program mode
         1501: 240,  # comfort / eco HK 1
         1502: 200,
         1504: 160,  # comfort / eco HK 2
         1505: 140,
         1550: 170,  # comfort / eco HK 3
         1551: 150,
-        HEATING_BUFFER: 2,  # buffer without mixer
-        LOAD_TEMPERATURE_HC1: 500,
-        LOAD_TEMPERATURE_HC2: 235,
+        LOAD_TEMPERATURE_HC1: 450,
+        LOAD_TEMPERATURE_HC2: 225,
         LOAD_TEMPERATURE_HC1_2: 500,
         LOAD_TEMPERATURE_HC2_2: 235,
         LOAD_TEMPERATURE_HC3: 225,
+    })
+    # Like the WPMsystem this was observed on: no room target reported for HC 1.
+    raw["input"].update({
+        ROOM_TARGET[CLIMATE_HK_1]: UNAVAILABLE,
+        ROOM_TARGET[CLIMATE_HK_2]: 160,
+        ROOM_TARGET[CLIMATE_HK_3]: 170,
     })
     unit.load_raw(raw)
     api = WpmStiebelEltronAPI(unit)
@@ -96,13 +105,26 @@ def _targets(hass: HomeAssistant, entity_ids: dict[str, str]) -> list:
     ]
 
 
+def _targets(hass: HomeAssistant, entity_ids: dict[str, str]) -> list:
+    return [
+        hass.states.get(entity_ids[key]).attributes["temperature"]
+        for key in (CLIMATE_HK_1, CLIMATE_HK_2, CLIMATE_HK_3)
+    ]
+
+
+async def _refresh(coordinator, unit, input_values=None, holding_values=None) -> None:
+    unit.input.update(input_values or {})
+    unit.holding.update(holding_values or {})
+    await coordinator.async_refresh()
+
+
 async def test_wpmsystem_targets_follow_sg_ready_state(
     hass: HomeAssistant,
     mock_config_entry,
     mock_get_controller_model,
     mock_modbus_connection,
 ) -> None:
-    """State 3 shows the load temperatures, state 4 the reported room targets."""
+    """States 3 and 4 show the reported room target, else the load temperature or maximum."""
     unit = mock_modbus_connection.for_unit(UNIT_ID)
     entity_ids = await _setup_wpmsystem(
         hass, mock_config_entry, mock_get_controller_model, unit
@@ -111,45 +133,113 @@ async def test_wpmsystem_targets_follow_sg_ready_state(
 
     assert _targets(hass, entity_ids) == [24.0, 16.0, 17.0]
 
-    unit.input[SG_READY_STATE] = 3
-    await coordinator.async_refresh()
-    # With a buffer cylinder the HC 1 load temperature is the buffer's, so the
-    # HC 1 room target stays the program target.
-    assert _targets(hass, entity_ids) == [24.0, 23.5, 22.5]
+    # State 3: HC 2 and HC 3 report their load temperatures as room targets.
+    # HC 1 reports none, so its load temperature applies, capped at 30 as
+    # the controller caps it (observed: flow target of a room target of 30).
+    await _refresh(
+        coordinator,
+        unit,
+        {
+            SG_READY_STATE: 3,
+            ROOM_TARGET[CLIMATE_HK_2]: 235,
+            ROOM_TARGET[CLIMATE_HK_3]: 225,
+        },
+    )
+    assert _targets(hass, entity_ids) == [30.0, 23.5, 22.5]
 
-    # State 4 ignores the load temperatures; the controller reports the room
-    # target it uses (its maximum), and HC 2 without one falls back to 30.
-    unit.input[SG_READY_STATE] = 4
-    unit.input[ROOM_TARGET[CLIMATE_HK_2]] = UNAVAILABLE
-    unit.input[ROOM_TARGET[CLIMATE_HK_3]] = 300
-    await coordinator.async_refresh()
-    assert _targets(hass, entity_ids) == [24.0, 30.0, 30.0]
-    unit.input[ROOM_TARGET[CLIMATE_HK_3]] = 285
-    await coordinator.async_refresh()
-    assert _targets(hass, entity_ids) == [24.0, 30.0, 28.5]
+    # The reported room target wins over the load temperature, which is only
+    # the fallback. The two load registers differ, so the preferred one shows.
+    await _refresh(coordinator, unit, {ROOM_TARGET[CLIMATE_HK_2]: UNAVAILABLE})
+    assert _targets(hass, entity_ids)[1] == 23.5
+    await _refresh(
+        coordinator,
+        unit,
+        holding_values={
+            LOAD_TEMPERATURE_HC1_2: 230,
+            LOAD_TEMPERATURE_HC2_2: UNAVAILABLE,
+        },
+    )
+    assert _targets(hass, entity_ids)[:2] == [23.0, 22.5]
+    await _refresh(
+        coordinator, unit, holding_values={LOAD_TEMPERATURE_HC1_2: UNAVAILABLE}
+    )
+    assert _targets(hass, entity_ids)[0] == 30.0
+    await _refresh(coordinator, unit, holding_values={LOAD_TEMPERATURE_HC1: 220})
+    assert _targets(hass, entity_ids)[0] == 22.0
+    # Nothing readable: the program target, as without SG Ready support.
+    await _refresh(
+        coordinator, unit, holding_values={LOAD_TEMPERATURE_HC1: UNAVAILABLE}
+    )
+    assert _targets(hass, entity_ids)[0] == 24.0
 
-    unit.holding[HEATING_BUFFER] = 1  # no buffer
-    unit.holding[LOAD_TEMPERATURE_HC1_2] = 230
-    unit.input[ROOM_TARGET[CLIMATE_HK_1]] = 300
-    await coordinator.async_refresh()
+    # State 4: the reported room targets; HC 1 without one gets the maximum.
+    await _refresh(
+        coordinator,
+        unit,
+        {
+            SG_READY_STATE: 4,
+            ROOM_TARGET[CLIMATE_HK_2]: 300,
+            ROOM_TARGET[CLIMATE_HK_3]: 285,
+        },
+    )
     assert _targets(hass, entity_ids) == [30.0, 30.0, 28.5]
-    unit.input[SG_READY_STATE] = 3
-    await coordinator.async_refresh()
-    assert _targets(hass, entity_ids) == [23.0, 23.5, 22.5]
 
     for state in (1, 2, UNAVAILABLE):
-        unit.input[SG_READY_STATE] = state
-        await coordinator.async_refresh()
+        await _refresh(coordinator, unit, {SG_READY_STATE: state})
         assert _targets(hass, entity_ids) == [24.0, 16.0, 17.0]
 
 
-async def test_wpmsystem_writes_the_load_temperature_in_force(
+async def test_sg_ready_applies_only_while_the_rooms_are_heated(
     hass: HomeAssistant,
     mock_config_entry,
     mock_get_controller_model,
     mock_modbus_connection,
 ) -> None:
-    """The target shown is the one changed, falling back to the older register."""
+    """In standby or hot water operation the circuits keep their usual target."""
+    unit = mock_modbus_connection.for_unit(UNIT_ID)
+    entity_ids = await _setup_wpmsystem(
+        hass, mock_config_entry, mock_get_controller_model, unit
+    )
+    coordinator = mock_config_entry.runtime_data
+
+    await _refresh(
+        coordinator, unit, {SG_READY_STATE: 4, ROOM_TARGET[CLIMATE_HK_2]: 300}
+    )
+    assert _targets(hass, entity_ids)[1] == 30.0
+    for mode in (1, 5):  # standby, hot water
+        await _refresh(coordinator, unit, holding_values={OPERATING_MODE: mode})
+        assert _targets(hass, entity_ids)[1] == 16.0
+
+
+async def test_a_missing_circuit_stays_unavailable_in_state_4(
+    hass: HomeAssistant,
+    mock_config_entry,
+    mock_get_controller_model,
+    mock_modbus_connection,
+) -> None:
+    """A circuit whose setpoints read unavailable does not get the maximum as target."""
+    unit = mock_modbus_connection.for_unit(UNIT_ID)
+    entity_ids = await _setup_wpmsystem(
+        hass, mock_config_entry, mock_get_controller_model, unit
+    )
+    coordinator = mock_config_entry.runtime_data
+
+    missing = {COMFORT_HK_3: UNAVAILABLE, ECO_HK_3: UNAVAILABLE}
+    await _refresh(coordinator, unit, {ROOM_TARGET[CLIMATE_HK_3]: UNAVAILABLE}, missing)
+    assert hass.states.get(entity_ids[CLIMATE_HK_3]).state == "unavailable"
+    for state in (3, 4):
+        await _refresh(coordinator, unit, {SG_READY_STATE: state})
+        assert hass.states.get(entity_ids[CLIMATE_HK_3]).state == "unavailable"
+        assert hass.states.get(entity_ids[CLIMATE_HK_2]).state != "unavailable"
+
+
+async def test_target_changes_are_refused_in_states_3_and_4(
+    hass: HomeAssistant,
+    mock_config_entry,
+    mock_get_controller_model,
+    mock_modbus_connection,
+) -> None:
+    """Neither setpoint is in force then, so nothing is written."""
     unit = mock_modbus_connection.for_unit(UNIT_ID)
     entity_ids = await _setup_wpmsystem(
         hass, mock_config_entry, mock_get_controller_model, unit
@@ -166,32 +256,26 @@ async def test_wpmsystem_writes_the_load_temperature_in_force(
             blocking=True,
         )
 
-    unit.input[SG_READY_STATE] = 3
-    await coordinator.async_refresh()
-    await set_hk2(23.0)
-    assert hass.states.get(entity_ids[CLIMATE_HK_2]).attributes["temperature"] == 23.0
+    for state, key in (
+        (3, "sg_ready_start_recommendation"),
+        (4, "sg_ready_maximum_operation"),
+    ):
+        await _refresh(coordinator, unit, {SG_READY_STATE: state})
+        with pytest.raises(ServiceValidationError) as err:
+            await set_hk2(21.0)
+        assert err.value.translation_key == key
+    assert writes == []
 
-    unit.holding[LOAD_TEMPERATURE_HC2_2] = UNAVAILABLE
-    await coordinator.async_refresh()
-    assert hass.states.get(entity_ids[CLIMATE_HK_2]).attributes["temperature"] == 23.5
-    await set_hk2(22.0)
-
-    # In state 4 no settable value is the target, so a change is refused.
-    unit.input[SG_READY_STATE] = 4
-    await coordinator.async_refresh()
-    with pytest.raises(ServiceValidationError) as err:
-        await set_hk2(21.0)
-    assert err.value.translation_key == "sg_ready_maximum_operation"
-
-    unit.input[SG_READY_STATE] = 2
-    await coordinator.async_refresh()
-    assert hass.states.get(entity_ids[CLIMATE_HK_2]).attributes["temperature"] == 16.0
+    # In standby SG Ready does not set the target, so the comfort setpoint is.
+    await _refresh(coordinator, unit, holding_values={OPERATING_MODE: 1})
+    await set_hk2(17.0)
+    await _refresh(
+        coordinator, unit, {SG_READY_STATE: 2}, {OPERATING_MODE: 2, COMFORT_HK_2: 170}
+    )
     await set_hk2(18.0)
-
     assert [(event.register_type, event.address, event.values) for event in writes] == [
-        ("holding", LOAD_TEMPERATURE_HC2_2, [230]),
-        ("holding", LOAD_TEMPERATURE_HC2, [220]),
-        ("holding", 1504, [180]),
+        ("holding", COMFORT_HK_2, [170]),
+        ("holding", COMFORT_HK_2, [180]),
     ]
 
 
@@ -217,20 +301,7 @@ class _StubCoordinator:
         self._pending[(component, field)] = value
 
 
-async def test_assumed_target_does_not_survive_an_sg_ready_change() -> None:
-    """A comfort write no longer applies once SG Ready makes the load temperature the target."""
-    api = SimpleNamespace(
-        system_parameters=SimpleNamespace(
-            operating_mode=2, comfort_temperature_hk_2=16.0, eco_temperature_hk_2=14.0
-        ),
-        energy_system_information=SimpleNamespace(sg_ready_operating_state=2),
-        extended_energy_management_settings=SimpleNamespace(
-            load_temperature_hc2_2=23.5, load_temperature_hc2=23.5, heating_buffer=2
-        ),
-        system_values=SimpleNamespace(
-            room_temperatures=[SimpleNamespace(set_temperature=None)] * 5
-        ),
-    )
+def _stub_entity(api) -> StiebelEltronWPMClimateEntity:
     entity = StiebelEltronWPMClimateEntity(
         SimpleNamespace(device_info={}),
         SimpleNamespace(entry_id="test"),
@@ -238,36 +309,61 @@ async def test_assumed_target_does_not_survive_an_sg_ready_change() -> None:
     )
     entity.coordinator = _StubCoordinator(api)
     entity.async_write_ha_state = lambda: None
+    return entity
 
-    await entity.async_set_temperature(temperature=17.0)
-    assert entity.target_temperature == 17.0
 
-    api.energy_system_information.sg_ready_operating_state = 3
+def _stub_api(sg_ready_state: int) -> SimpleNamespace:
+    return SimpleNamespace(
+        system_parameters=SimpleNamespace(
+            operating_mode=2, comfort_temperature_hk_2=16.0, eco_temperature_hk_2=14.0
+        ),
+        energy_system_information=SimpleNamespace(
+            sg_ready_operating_state=sg_ready_state
+        ),
+        extended_energy_management_settings=SimpleNamespace(
+            load_temperature_hc2_2=23.5, load_temperature_hc2=22.5
+        ),
+        system_values=SimpleNamespace(
+            room_temperatures=[SimpleNamespace(set_temperature=None)] * 5
+        ),
+    )
+
+
+async def test_the_sg_ready_state_is_checked_under_the_write_lock() -> None:
+    """A state change while the call waits for the lock is taken into account."""
+    api = _stub_api(sg_ready_state=2)
+    entity = _stub_entity(api)
+
+    async with entity.coordinator.write_lock:
+        task = asyncio.create_task(entity.async_set_temperature(temperature=17.0))
+        await asyncio.sleep(0)
+        api.energy_system_information.sg_ready_operating_state = 4
+    with pytest.raises(ServiceValidationError):
+        await task
+    assert entity.coordinator.writes == []
+
+
+async def test_a_mode_passed_along_is_written_before_the_state_check() -> None:
+    """Leaving standby with the call makes SG Ready apply, so the change is refused."""
+    api = _stub_api(sg_ready_state=3)
+    api.system_parameters.operating_mode = 1  # standby
+    entity = _stub_entity(api)
+
+    assert entity.target_temperature == 16.0
+    with pytest.raises(ServiceValidationError) as err:
+        await entity.async_set_temperature(temperature=17.0, hvac_mode="auto")
+    assert err.value.translation_key == "sg_ready_start_recommendation"
+    assert entity.coordinator.writes == [("system_parameters", "operating_mode", 2)]
     assert entity.target_temperature == 23.5
-
-    await entity.async_set_temperature(temperature=22.0)
-    assert entity.coordinator.writes == [
-        ("system_parameters", "comfort_temperature_hk_2", 17.0),
-        ("extended_energy_management_settings", "load_temperature_hc2_2", 22.0),
-    ]
-    assert entity.target_temperature == 22.0
-
-    # The assumed load temperature is not the state 4 target either.
-    api.energy_system_information.sg_ready_operating_state = 4
-    assert entity.target_temperature == 30.0
 
 
 def test_only_wpm_family_follows_sg_ready() -> None:
-    """WPM 3i and LWZ have no load temperatures to follow."""
+    """WPM 3i and LWZ report no room target and have no load temperatures."""
+    assert len(WPMSYSTEM_CLIMATE_TYPES) == 5
     assert all(
-        description.sg_ready_load_temp_registers for description in WPM_CLIMATE_TYPES
-    )
-    assert [
-        description.sg_ready_load_temp_requires_no_buffer
-        for description in WPM_CLIMATE_TYPES
-    ] == [True, False, False]
-    assert all(
-        description.sg_ready_room_target_register for description in WPM_CLIMATE_TYPES
+        description.sg_ready_room_target_register
+        and description.sg_ready_load_temp_registers
+        for description in WPMSYSTEM_CLIMATE_TYPES
     )
     assert not any(
         description.sg_ready_load_temp_registers
@@ -276,14 +372,12 @@ def test_only_wpm_family_follows_sg_ready() -> None:
     )
 
 
-def test_load_temperature_references_resolve_against_the_wpm_api() -> None:
-    """Every accessor reads and every write field exists on the real WPM API."""
+def test_sg_ready_references_resolve_against_the_wpm_api() -> None:
+    """Every SG Ready accessor reads on the real WPM API."""
     unit = MockModbusConnection().for_unit(UNIT_ID)
     api = WpmStiebelEltronAPI(unit)
-    component = api.extended_energy_management_settings
 
-    for description in WPM_CLIMATE_TYPES:
-        for accessor, field in description.sg_ready_load_temp_registers:
+    for description in WPMSYSTEM_CLIMATE_TYPES:
+        for accessor in description.sg_ready_load_temp_registers:
             accessor(api)
-            assert hasattr(component, field), field
         description.sg_ready_room_target_register(api)

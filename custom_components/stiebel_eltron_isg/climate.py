@@ -48,9 +48,6 @@ SG_READY_START_RECOMMENDATION = 3
 # the room targets to their maximum; only the maximum flow temperature of a
 # circuit limits it.
 SG_READY_MAXIMUM_OPERATION = 4
-# Value of the SG Ready buffer setting for a system without a buffer cylinder.
-SG_READY_NO_BUFFER = 1
-SG_READY_WRITE_COMPONENT = "extended_energy_management_settings"
 
 WPM_TO_HA_HVAC = {
     1: HVACMode.AUTO,
@@ -140,16 +137,13 @@ class StiebelEltronClimateEntityDescription(ClimateEntityDescription):
     write_component: str = "system_parameters"
     eco_target_temp_write_field: str | None = None
     comfort_target_temp_write_field: str | None = None
-    # In SG Ready states 3 and 4 the circuit's room target is its SG Ready load
-    # temperature. Pairs of accessor and write field (of
-    # extended_energy_management_settings), the first readable one applies.
-    sg_ready_load_temp_registers: tuple[tuple[ValueAccessor, str], ...] = ()
-    # The load temperature of HC 1 is the buffer temperature when a buffer
-    # cylinder is configured, so it is a room target only without one.
-    sg_ready_load_temp_requires_no_buffer: bool = False
-    # The room target the controller reports for the circuit, shown in SG Ready
-    # maximum operation (state 4), where it is not one of the settable values.
+    # The room target the controller reports for the circuit. In SG Ready states
+    # 3 and 4 it is the target in force, and none of the settable values is.
+    # Circuits without it do not follow SG Ready.
     sg_ready_room_target_register: ValueAccessor | None = None
+    # The circuit's SG Ready load temperatures, the first readable one applies.
+    # In state 3 they stand in for a room target the controller does not report.
+    sg_ready_load_temp_registers: tuple[ValueAccessor, ...] = ()
 
 
 def _circuit(
@@ -231,12 +225,9 @@ WPM_3I_CLIMATE_TYPES = [
 ]
 
 
-def _load_temperature(field: str) -> tuple[ValueAccessor, str]:
-    """Pair an SG Ready load temperature field with its accessor."""
-    return (
-        lambda api: getattr(api.extended_energy_management_settings, field),
-        field,
-    )
+def _load_temperature(field: str) -> ValueAccessor:
+    """Return the accessor of an SG Ready load temperature field."""
+    return lambda api: getattr(api.extended_energy_management_settings, field)
 
 
 def _sg_ready_room_circuit(
@@ -254,11 +245,11 @@ def _sg_ready_room_circuit(
     return _room_circuit(
         circuit,
         key,
-        sg_ready_load_temp_registers=tuple(
-            _load_temperature(field) for field in load_temperature_fields
-        ),
         sg_ready_room_target_register=lambda api: (
             api.system_values.room_temperatures[index].set_temperature
+        ),
+        sg_ready_load_temp_registers=tuple(
+            _load_temperature(field) for field in load_temperature_fields
         ),
         **kwargs,
     )
@@ -269,7 +260,6 @@ WPM_CLIMATE_TYPES = [
         1,
         CLIMATE_HK_1,
         ("load_temperature_hc1_2", "load_temperature_hc1"),
-        sg_ready_load_temp_requires_no_buffer=True,
         humidity=(lambda api: api.system_values.relative_humidity,),
         temperature=(
             lambda api: api.system_values.actual_temperature_fe7,
@@ -287,8 +277,18 @@ WPM_CLIMATE_TYPES = [
 # sensors.
 WPMSYSTEM_CLIMATE_TYPES = [
     *WPM_CLIMATE_TYPES,
-    _room_circuit(4, CLIMATE_HK_4, entity_registry_enabled_default=False),
-    _room_circuit(5, CLIMATE_HK_5, entity_registry_enabled_default=False),
+    _sg_ready_room_circuit(
+        4,
+        CLIMATE_HK_4,
+        ("load_temperature_hc4",),
+        entity_registry_enabled_default=False,
+    ),
+    _sg_ready_room_circuit(
+        5,
+        CLIMATE_HK_5,
+        ("load_temperature_hc5",),
+        entity_registry_enabled_default=False,
+    ),
 ]
 
 
@@ -352,9 +352,8 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
     _mode_by_hvac: dict[HVACMode, int]
     _preset_by_mode: dict[int, str]
     _mode_by_preset: dict[str, int]
-    sg_ready_load_temp_registers: tuple[tuple[ValueAccessor, str], ...] = ()
-    sg_ready_load_temp_requires_no_buffer = False
     sg_ready_room_target_register: ValueAccessor | None = None
+    sg_ready_load_temp_registers: tuple[ValueAccessor, ...] = ()
     # The raw modes in which the heat pump heats the rooms to a setpoint.
     _running_modes: frozenset[int]
     _attr_supported_features = _BASE_FEATURES
@@ -382,11 +381,8 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         self.comfort_target_temp_write_field = (
             description.comfort_target_temp_write_field
         )
-        self.sg_ready_load_temp_registers = description.sg_ready_load_temp_registers
-        self.sg_ready_load_temp_requires_no_buffer = (
-            description.sg_ready_load_temp_requires_no_buffer
-        )
         self.sg_ready_room_target_register = description.sg_ready_room_target_register
+        self.sg_ready_load_temp_registers = description.sg_ready_load_temp_registers
 
     @property
     def available(self) -> bool:
@@ -407,7 +403,10 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
                     self.eco_target_temp_register,
                 )
             )
-        return self.native_target_temperature is not None
+        # The SG Ready target is left out: a circuit that does not exist reads
+        # its setpoints as unavailable, while state 4 would still give it the
+        # maximum as target.
+        return self._program_target_temperature is not None
 
     @property
     def operation_mode(self) -> int | None:
@@ -461,52 +460,54 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
 
     @property
     def _sg_ready_state(self) -> int | None:
-        """Return the SG Ready state if it changes the target of this circuit."""
-        if not self.sg_ready_load_temp_registers:
+        """Return SG Ready state 3 or 4 while it sets this circuit's target.
+
+        Only in the modes that heat the rooms to a setpoint; in standby, hot
+        water operation or an unknown mode the circuit keeps its usual target.
+        """
+        if self.sg_ready_room_target_register is None:
+            return None
+        if self.operation_mode not in self._running_modes:
             return None
         state = self._read_accessor(
             lambda api: api.energy_system_information.sg_ready_operating_state
         )
         if state not in (SG_READY_START_RECOMMENDATION, SG_READY_MAXIMUM_OPERATION):
             return None
-        if self.sg_ready_load_temp_requires_no_buffer and (
-            self._read_accessor(
-                lambda api: api.extended_energy_management_settings.heating_buffer
-            )
-            != SG_READY_NO_BUFFER
-        ):
-            return None
         return int(state)
 
     @property
-    def _sg_ready_maximum_operation(self) -> bool:
-        """Return True while SG Ready maximum operation sets this circuit's target."""
-        return self._sg_ready_state == SG_READY_MAXIMUM_OPERATION
+    def _sg_ready_target(self) -> float | int | None:
+        """Return the room target SG Ready sets, or None outside states 3 and 4.
 
-    @property
-    def _sg_ready_load_temp(self) -> tuple[ValueAccessor, str] | None:
-        """Return accessor and field of the SG Ready load temperature in force.
-
-        In SG Ready state 3 the controller heats the circuit to its load
-        temperature instead of the comfort or eco target of the operating mode.
+        The room target the controller reports is the one in force. Where the
+        controller reports none (HC 1 on some WPMs), state 3 takes the load
+        temperature, capped at the maximum room target as the controller caps
+        it, and state 4 that maximum. Without a readable load temperature in
+        state 3 the target stays the program target, as before SG Ready
+        support.
         """
-        if self._sg_ready_state != SG_READY_START_RECOMMENDATION:
+        state = self._sg_ready_state
+        if state is None or self.sg_ready_room_target_register is None:
             return None
-        for accessor, field in self.sg_ready_load_temp_registers:
-            if self._read_accessor(accessor) is not None:
-                return accessor, field
+        reported = self._read_accessor(self.sg_ready_room_target_register)
+        if reported is not None:
+            return reported
+        if state == SG_READY_MAXIMUM_OPERATION:
+            return self.max_temp
+        for accessor in self.sg_ready_load_temp_registers:
+            load = self._read_accessor(accessor)
+            if load is not None:
+                return min(load, self.max_temp)
         return None
 
     @property
     def _target_temp_write_field(self) -> str | None:
-        """Return the field the current target temperature is taken from.
+        """Return the field the current operating mode takes its target from.
 
-        In SG Ready state 3 that is the load temperature. Otherwise None while
-        the operating mode is unknown: without it there is no way to tell which
-        of the two setpoints applies.
+        None while the operating mode is unknown: without it there is no way to
+        tell which of the two setpoints applies.
         """
-        if (sg_ready := self._sg_ready_load_temp) is not None:
-            return sg_ready[1]
         mode = self.operation_mode
         if mode is None:
             return None
@@ -518,22 +519,21 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
     def native_target_temperature(self) -> float | None:
         """Return the temperature we try to reach.
 
-        A written target only holds for the field it was written to. Once the
-        operating mode or the SG Ready state makes another field the target, it
-        no longer applies, whoever changed that mode.
+        In SG Ready states 3 and 4 that is the target SG Ready sets, otherwise
+        the program target.
         """
-        if self._sg_ready_maximum_operation:
-            # The controller sets the room target to its maximum; show what it
-            # reports, or that maximum when the circuit has no room target value.
-            if self.sg_ready_room_target_register is not None:
-                reported = self._read_accessor(self.sg_ready_room_target_register)
-                if reported is not None:
-                    return reported
-            return self.max_temp
-        if (sg_ready := self._sg_ready_load_temp) is not None:
-            return self._read_written_or_device(
-                sg_ready[1], sg_ready[0], SG_READY_WRITE_COMPONENT
-            )
+        if (sg_ready := self._sg_ready_target) is not None:
+            return sg_ready
+        return self._program_target_temperature
+
+    @property
+    def _program_target_temperature(self) -> float | None:
+        """Return the comfort or eco target of the operating mode.
+
+        A written target only holds for the field it was written to. Once the
+        operating mode makes the other field the target, it no longer applies,
+        whoever changed that mode.
+        """
         mode = self.operation_mode
         if mode is None:
             return None
@@ -553,21 +553,28 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         to the one of the mode left. Only eco has a setpoint of its own; every
         other mode, LWZ manual operation included, uses the comfort setpoint.
 
-        While SG Ready heats to the load temperature, that load temperature is the
-        target shown, so it is also the one changed. In SG Ready maximum operation
-        no settable value is the target, so a change is refused.
+        In SG Ready states 3 and 4 a change is refused: none of the setpoints is
+        the target then, and a change made without knowing the state (an
+        automation, a schedule) must not end up somewhere else. The SG Ready
+        load temperatures have number entities of their own. The state is
+        checked under the write lock, after the mode write, so a state or mode
+        change while the call waits for the lock is taken into account.
         """
-        if self._sg_ready_maximum_operation:
-            raise ServiceValidationError(
-                translation_domain=DOMAIN,
-                translation_key="sg_ready_maximum_operation",
-            )
         value = kwargs[ATTR_TEMPERATURE]
         hvac_mode = kwargs.get(ATTR_HVAC_MODE)
         async with self.coordinator.write_lock:
             if hvac_mode is not None:
                 await self._write_operating_mode_locked(
                     self._mode_by_hvac.get(hvac_mode)
+                )
+            if (state := self._sg_ready_state) is not None:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key=(
+                        "sg_ready_maximum_operation"
+                        if state == SG_READY_MAXIMUM_OPERATION
+                        else "sg_ready_start_recommendation"
+                    ),
                 )
             # The field depends on the mode, which another entity may be
             # writing right now, so it is chosen under the same lock.
@@ -581,12 +588,7 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
             if current is not None and math.isclose(current, value, abs_tol=1e-9):
                 return
 
-            component = (
-                SG_READY_WRITE_COMPONENT
-                if self._sg_ready_load_temp is not None
-                else None
-            )
-            await self._write_field(field, value, component)
+            await self._write_field(field, value)
 
     async def _async_write_operating_mode(self, new_mode: int | None) -> None:
         """Write a raw operating mode unless the controller already runs it.
@@ -642,25 +644,18 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         return self.coordinator.get_value(accessor)
 
     def _read_written_or_device(
-        self,
-        field: str | None,
-        accessor: ValueAccessor,
-        component: str | None = None,
+        self, field: str | None, accessor: ValueAccessor
     ) -> float | int | None:
         """Return the value written to ``field`` until the device confirmed it."""
-        pending = self.coordinator.pending_value(
-            component or self.write_component, field
-        )
+        pending = self.coordinator.pending_value(self.write_component, field)
         if pending is not None:
             return pending
         return self.coordinator.get_value(accessor)
 
-    async def _write_field(
-        self, field: str, value: float | int, component: str | None = None
-    ) -> None:
+    async def _write_field(self, field: str, value: float | int) -> None:
         """Write a component field reference."""
         await self.coordinator.write_component_value(
-            component or self.write_component,
+            self.write_component,
             field,
             value,
         )

@@ -67,8 +67,11 @@
         "write_failed": {
             "message": "The setting {field} could not be written because communication with the heat pump failed."
         },
+        "sg_ready_start_recommendation": {
+            "message": "La temperatura target non può essere modificata durante la raccomandazione di avvio SG Ready (stato 3): la pompa di calore riscalda allora alla temperatura di carica SG Ready, che ha una propria impostazione."
+        },
         "sg_ready_maximum_operation": {
-            "message": "La temperatura target non può essere modificata durante il funzionamento massimo SG Ready (stato 4): la pompa di calore usa allora la temperatura ambiente massima, limitata solo dalla temperatura massima del circuito di riscaldamento."
+            "message": "La temperatura target non può essere modificata durante il funzionamento massimo SG Ready (stato 4): la pompa di calore riscalda allora fino alla temperatura di mandata massima del circuito di riscaldamento."
         },
         "operating_mode_unknown": {
             "message": "Questa impostazione non può essere modificata finché la modalità di funzionamento della pompa di calore è sconosciuta."
