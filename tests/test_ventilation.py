@@ -206,6 +206,16 @@ async def test_other_models_get_no_ventilation_entities(model) -> None:
             actual_temperature_hk_5=None,
             set_temperature_hk_5=None,
         ),
+        # Answered too, so the SG Ready load temperatures are added at once.
+        extended_energy_management_settings=SimpleNamespace(
+            load_temperature_hc1_2=50.0,
+            load_temperature_hc2_2=None,
+            load_temperature_hc3=None,
+            load_temperature_hc4=None,
+            load_temperature_hc5=None,
+            load_temperature_buffer=None,
+            load_temperature_dhw_2=None,
+        ),
     )
     coordinator = _Coordinator(api, model)
     coordinator.family = CONTROLLER_FAMILIES[model]

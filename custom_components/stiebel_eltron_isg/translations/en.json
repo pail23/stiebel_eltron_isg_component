@@ -860,25 +860,25 @@
                 "name": "Heating curve low end HK2"
             },
             "sg_ready_load_temperature_hk1": {
-                "name": "SG Ready Load Temperature HK1 / Buffer"
+                "name": "SG Ready load temperature HK 1 / buffer"
             },
             "sg_ready_load_temperature_hk2": {
-                "name": "SG Ready Load Temperature HK2"
+                "name": "SG Ready load temperature HK 2"
             },
             "sg_ready_load_temperature_hk3": {
-                "name": "SG Ready Load Temperature HK3"
+                "name": "SG Ready load temperature HK 3"
             },
             "sg_ready_load_temperature_hk4": {
-                "name": "SG Ready Load Temperature HK4"
+                "name": "SG Ready load temperature HK 4"
             },
             "sg_ready_load_temperature_hk5": {
-                "name": "SG Ready Load Temperature HK5"
+                "name": "SG Ready load temperature HK 5"
             },
             "sg_ready_load_temperature_buffer": {
-                "name": "SG Ready Load Temperature Buffer"
+                "name": "SG Ready load temperature buffer"
             },
             "sg_ready_load_temperature_water": {
-                "name": "SG Ready Load Temperature Water"
+                "name": "SG Ready load temperature water"
             },
             "comfort_temperature_target_hk1_thz": {
                 "name": "Comfort temperature target HK1"

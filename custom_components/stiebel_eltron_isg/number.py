@@ -223,19 +223,23 @@ def _load_temperature(
 ) -> StiebelEltronNumberEntityDescription:
     """Describe an SG Ready load temperature.
 
-    These are the targets SG Ready operating states 3 and 4 heat to. They live
-    in the newer energy management block (holding registers 4271-4277); the
-    ranges are those the ISG page "Power consumption control" offers.
+    These are the targets SG Ready operating state 3 (start-up recommendation)
+    heats to; state 4 sets the targets to their maximum instead. They live in
+    the optional energy management block of the library (holding registers
+    4271-4277), so they are added once the controller serves it. The ranges
+    are those the ISG page "Power consumption control" offers.
     """
     return _temperature(
         key,
         field,
         minimum,
         maximum,
-        write_component="extended_energy_management_settings",
+        write_component=SG_READY_LOAD_TEMPERATURE_COMPONENT,
         **kwargs,
     )
 
+
+SG_READY_LOAD_TEMPERATURE_COMPONENT = "extended_energy_management_settings"
 
 SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES = [
     # "HK1 / buffer" is the buffer target when a buffer cylinder is configured.
@@ -274,7 +278,6 @@ NUMBER_TYPES_WPM = [
     _temperature(COMFORT_TEMPERATURE_TARGET_HK3, "comfort_temperature_hk_3", 5, 30),
     _temperature(ECO_TEMPERATURE_TARGET_HK3, "eco_temperature_hk_3", 5, 30),
     _curve_rise(HEATING_CURVE_RISE_HK3, "heating_curve_rise_hk_3"),
-    *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES,
 ]
 
 
@@ -324,7 +327,6 @@ NUMBER_TYPES_WPMSYSTEM = [
         ECO_TEMPERATURE_TARGET_HK5,
         HEATING_CURVE_RISE_HK5,
     ),
-    *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES_HK4_HK5,
 ]
 
 
@@ -441,6 +443,23 @@ _NUMBER_TYPES = {
 }
 
 
+def _sg_ready_load_temperatures(
+    coordinator: StiebelEltronDataCoordinator,
+) -> list[StiebelEltronNumberEntityDescription] | None:
+    """Return the SG Ready load temperatures of the controller, if it has them.
+
+    WPM, WPM 3 and LWZ R290 have them; circuits 4 and 5 only WPMsystem.
+    """
+    if coordinator.model is ControllerModel.WPMsystem:
+        return [
+            *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES,
+            *SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES_HK4_HK5,
+        ]
+    if coordinator.family is ControllerFamily.WPM:
+        return SG_READY_LOAD_TEMPERATURE_NUMBER_TYPES
+    return None
+
+
 async def async_setup_entry(
     _hass: HomeAssistant,
     entry: StiebelEltronConfigEntry,
@@ -458,6 +477,16 @@ async def async_setup_entry(
         StiebelEltronISGNumberEntity(coordinator, entry, description)
         for description in descriptions
     ])
+    if (load_temperatures := _sg_ready_load_temperatures(coordinator)) is not None:
+        async_add_when_served(
+            entry,
+            SG_READY_LOAD_TEMPERATURE_COMPONENT,
+            load_temperatures,
+            lambda description: StiebelEltronISGNumberEntity(
+                coordinator, entry, description
+            ),
+            async_add_devices,
+        )
     if coordinator.model is ControllerModel.LWZ_R290:
         # Only the THZ 7.1 (LWZ_R290) is confirmed on hardware.
         async_add_when_served(
