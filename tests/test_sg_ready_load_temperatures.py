@@ -4,9 +4,10 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from modbus_connection.mock import WriteEvent
-from pystiebeleltron import ControllerModel
+from pystiebeleltron import UNAVAILABLE, ControllerModel
 from pystiebeleltron.wpm import (
     WPM_HOLDING_RANGES,
     WPM_INPUT_RANGES,
@@ -16,6 +17,7 @@ import pytest
 
 from custom_components.stiebel_eltron_isg import number as number_module
 from custom_components.stiebel_eltron_isg.const import (
+    COMFORT_TEMPERATURE_TARGET_HK2,
     DOMAIN,
     SG_READY_LOAD_TEMPERATURE_BUFFER,
     SG_READY_LOAD_TEMPERATURE_HK1,
@@ -39,6 +41,118 @@ LOAD_TEMPERATURES = [
     (SG_READY_LOAD_TEMPERATURE_BUFFER, 4276, 230, (20, 50)),
     (SG_READY_LOAD_TEMPERATURE_WATER, 4277, 550, (40, 65)),
 ]
+
+
+async def _setup_wpmsystem(
+    hass, mock_config_entry, mock_get_controller_model, unit, load_temperatures
+):
+    """Set up a WPMsystem with the given raw load temperature registers."""
+    raw = {
+        "input": {
+            address: 0
+            for start, end in WPM_INPUT_RANGES
+            for address in range(start, end + 1)
+        },
+        "holding": {
+            address: 0
+            for start, end in WPM_HOLDING_RANGES
+            for address in range(start, end + 1)
+        },
+    }
+    raw["holding"].update(load_temperatures)
+    unit.load_raw(raw)
+    api = WpmStiebelEltronAPI(unit)
+    mock_get_controller_model.return_value = ControllerModel.WPMsystem
+    mock_config_entry.add_to_hass(hass)
+    with patch(
+        "custom_components.stiebel_eltron_isg.coordinator.WpmStiebelEltronAPI",
+        return_value=api,
+    ):
+        assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+
+
+def _load_entity_ids(hass: HomeAssistant, mock_config_entry) -> dict[str, str | None]:
+    registry = er.async_get(hass)
+    return {
+        key: registry.async_get_entity_id(
+            "number", DOMAIN, build_unique_id(mock_config_entry, key)
+        )
+        for key, *_ in LOAD_TEMPERATURES
+    }
+
+
+async def test_no_load_temperatures_while_the_block_is_not_served(
+    hass: HomeAssistant,
+    mock_config_entry,
+    mock_get_controller_model,
+    mock_modbus_connection,
+) -> None:
+    """A controller that refuses 4271-4277 gets no load temperatures, the rest stays."""
+    unit = mock_modbus_connection.for_unit(UNIT_ID)
+    await _setup_wpmsystem(
+        hass,
+        mock_config_entry,
+        mock_get_controller_model,
+        unit,
+        {address: UNAVAILABLE for _, address, _, _ in LOAD_TEMPERATURES},
+    )
+    coordinator = mock_config_entry.runtime_data
+
+    assert set(_load_entity_ids(hass, mock_config_entry).values()) == {None}
+    registry = er.async_get(hass)
+    comfort_hk2 = registry.async_get_entity_id(
+        "number",
+        DOMAIN,
+        build_unique_id(mock_config_entry, COMFORT_TEMPERATURE_TARGET_HK2),
+    )
+    assert hass.states.get(comfort_hk2).state != "unavailable"
+
+    # Once the block answers, for example after a controller restart, they come.
+    for _, address, value, _ in LOAD_TEMPERATURES:
+        unit.holding[address] = value
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    entity_ids = _load_entity_ids(hass, mock_config_entry)
+    assert None not in entity_ids.values()
+    assert (
+        float(hass.states.get(entity_ids[SG_READY_LOAD_TEMPERATURE_HK2]).state) == 24.0
+    )
+
+
+async def test_fractional_and_out_of_range_writes(
+    hass: HomeAssistant,
+    mock_config_entry,
+    mock_get_controller_model,
+    mock_modbus_connection,
+) -> None:
+    """Tenths are written as they are; values outside the ISG range are refused."""
+    unit = mock_modbus_connection.for_unit(UNIT_ID)
+    await _setup_wpmsystem(
+        hass,
+        mock_config_entry,
+        mock_get_controller_model,
+        unit,
+        {address: value for _, address, value, _ in LOAD_TEMPERATURES},
+    )
+    entity_id = _load_entity_ids(hass, mock_config_entry)[SG_READY_LOAD_TEMPERATURE_HK2]
+    writes: list[WriteEvent] = []
+    unit.on_write(writes.append)
+
+    async def set_value(value: float) -> None:
+        await hass.services.async_call(
+            "number",
+            "set_value",
+            {"entity_id": entity_id, "value": value},
+            blocking=True,
+        )
+
+    await set_value(23.5)
+    for outside in (19.9, 30.1):
+        with pytest.raises(ServiceValidationError):
+            await set_value(outside)
+    assert [(event.address, event.values) for event in writes] == [(4272, [235])]
+    assert float(hass.states.get(entity_id).state) == 23.5
 
 
 async def test_wpmsystem_load_temperatures_read_and_write(
@@ -156,10 +270,17 @@ async def test_load_temperatures_per_controller_model(model, expected) -> None:
             "StiebelEltronISGNumberEntity",
             side_effect=lambda coordinator, config_entry, description: description.key,
         ),
-        # The THZ ventilation stages are added once the controller serves them.
-        patch.object(number_module, "async_add_when_served"),
+        # Optional blocks are added once the controller serves them.
+        patch.object(number_module, "async_add_when_served") as add_when_served,
     ):
         await number_module.async_setup_entry(None, entry, add_entities)
 
     added = {key for call in add_entities.call_args_list for key in call.args[0]}
-    assert added & ALL_KEYS == expected
+    assert not added & ALL_KEYS
+    when_served = {
+        description.key
+        for call in add_when_served.call_args_list
+        if call.args[1] == "extended_energy_management_settings"
+        for description in call.args[2]
+    }
+    assert when_served == expected

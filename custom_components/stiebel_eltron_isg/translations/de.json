@@ -860,25 +860,25 @@
                 "name": "Heizkurve Fußpunkt HK 2"
             },
             "sg_ready_load_temperature_hk1": {
-                "name": "SG Ready Lasttemperatur HK 1 / Puffer"
+                "name": "SG Ready Ladetemperatur HK 1 / Puffer"
             },
             "sg_ready_load_temperature_hk2": {
-                "name": "SG Ready Lasttemperatur HK 2"
+                "name": "SG Ready Ladetemperatur HK 2"
             },
             "sg_ready_load_temperature_hk3": {
-                "name": "SG Ready Lasttemperatur HK 3"
+                "name": "SG Ready Ladetemperatur HK 3"
             },
             "sg_ready_load_temperature_hk4": {
-                "name": "SG Ready Lasttemperatur HK 4"
+                "name": "SG Ready Ladetemperatur HK 4"
             },
             "sg_ready_load_temperature_hk5": {
-                "name": "SG Ready Lasttemperatur HK 5"
+                "name": "SG Ready Ladetemperatur HK 5"
             },
             "sg_ready_load_temperature_buffer": {
-                "name": "SG Ready Lasttemperatur Puffer"
+                "name": "SG Ready Ladetemperatur Puffer"
             },
             "sg_ready_load_temperature_water": {
-                "name": "SG Ready Lasttemperatur Warmwasser"
+                "name": "SG Ready Ladetemperatur Warmwasser"
             },
             "comfort_temperature_target_hk1_thz": {
                 "name": "Komfortbetrieb Temperatursoll HK 1"
