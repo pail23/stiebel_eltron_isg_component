@@ -229,6 +229,9 @@ history is retained by Home Assistant until it is deleted separately.
   the connection.
 - Reserve the ISG address in DHCP, or use **Reconfigure** after an address
   change.
+- If the ISG does not report a controller model yet, wait until it has started
+  and check its connection to the heat pump. Home Assistant retries the setup of
+  an existing entry by itself.
 - If the integration fails to start with _Unsupported controller model_,
   include the controller ID from that error and the relevant Home Assistant log
   in a GitHub issue.

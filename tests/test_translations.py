@@ -55,6 +55,7 @@ _TRANSLATIONS_DIR = _COMPONENT_DIR / "translations"
 _RUNTIME_FILE = _TRANSLATIONS_DIR / "en.json"
 _CONTROLLER_VALIDATION_REASONS = {
     "cannot_connect",
+    "controller_not_ready",
     "link_conflict",
     "unknown",
     "unsupported_controller",
@@ -414,15 +415,21 @@ def test_english_config_flow_matches_strings() -> None:
     assert _key_tree(english) == _key_tree(strings)
 
 
-@pytest.mark.parametrize("translation_file", [_STRINGS_FILE, _RUNTIME_FILE])
+@pytest.mark.parametrize(
+    "translation_file",
+    [_STRINGS_FILE, *sorted(_TRANSLATIONS_DIR.glob("*.json"))],
+    ids=lambda file: file.name,
+)
 @pytest.mark.parametrize("section", ["error", "abort"])
-def test_unsupported_controller_flow_uses_model_id_placeholder(
+@pytest.mark.parametrize("key", ["unsupported_controller", "controller_not_ready"])
+def test_controller_flow_messages_use_model_id_placeholder(
     translation_file: pathlib.Path,
     section: str,
+    key: str,
 ) -> None:
-    """Unsupported-controller flow text must include the reported model ID."""
+    """Flow text about the controller model must include the reported ID."""
     config = _load_json(translation_file)["config"]
-    text = config[section]["unsupported_controller"]
+    text = config[section][key]
     placeholders = {
         field for _, field, _, _ in Formatter().parse(text) if field is not None
     }

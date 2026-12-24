@@ -26,7 +26,7 @@ from pystiebeleltron import (
     get_controller_model,
 )
 
-from .const import DEFAULT_PORT, DOMAIN, UNIT_ID
+from .const import CONTROLLER_IDS_NOT_READY, DEFAULT_PORT, DOMAIN, UNIT_ID
 from .coordinator import CONTROLLER_FAMILIES
 
 _LOGGER = logging.getLogger(__name__)
@@ -71,6 +71,12 @@ async def check_controller_model(
         ) as unit:
             model = await get_controller_model(unit)
     except UnknownControllerModelError as exception:
+        if exception.model_id in CONTROLLER_IDS_NOT_READY:
+            _LOGGER.debug("No controller model reported yet (%s)", exception.model_id)
+            return ControllerCheckResult(
+                "controller_not_ready",
+                {"model_id": str(exception.model_id)},
+            )
         _LOGGER.debug("Unsupported controller model %s", exception.model_id)
         return ControllerCheckResult(
             "unsupported_controller",

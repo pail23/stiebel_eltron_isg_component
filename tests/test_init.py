@@ -15,6 +15,7 @@ from pystiebeleltron import (
     ControllerModel,
     StiebelEltronModbusError,
     UnknownControllerModelError,
+    get_controller_model,
 )
 import pytest
 from pytest_homeassistant.common import (
@@ -224,6 +225,43 @@ async def test_async_setup_entry_modbus_error(
         is None
     )
     assert mock_modbus_connection.connected is False
+
+
+@pytest.mark.parametrize("model_id", [0, 0x8000])
+async def test_async_setup_entry_retries_until_the_model_is_known(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_get_controller_model: MagicMock,
+    mock_modbus_connection_class: MagicMock,
+    model_id: int,
+) -> None:
+    """An ISG that does not know its heat pump yet is retried, not refused."""
+    # The library's own reader, so that the test covers what it does with the id.
+    mock_get_controller_model.side_effect = get_controller_model
+    connection = mock_modbus_connection_class.return_value
+    connection.for_unit(UNIT_ID).load_raw({"input": {5001: model_id}})
+    mock_config_entry.add_to_hass(hass)
+
+    assert not await hass.config_entries.async_setup(mock_config_entry.entry_id)
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert mock_config_entry.error_reason_translation_key == "controller_not_ready"
+    assert mock_config_entry.error_reason_translation_placeholders == {
+        "model_id": str(model_id)
+    }
+    assert connection.connected is False
+    issue_id = f"unsupported_controller_{mock_config_entry.entry_id}"
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+
+    # The failed setup released its connection, so the next attempt opens a new one.
+    connection = MockModbusConnection()
+    await connection.connect()
+    connection.for_unit(UNIT_ID).load_raw({
+        "input": {5001: ControllerModel.WPM_3.value}
+    })
+    mock_modbus_connection_class.return_value = connection
+    assert await hass.config_entries.async_reload(mock_config_entry.entry_id)
+    assert mock_config_entry.state is ConfigEntryState.LOADED
 
 
 async def test_async_setup_entry_unknown_model(

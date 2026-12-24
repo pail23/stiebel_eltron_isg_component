@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Não foi possível ligar ao dispositivo. Por favor verifique o host e a porta.",
+            "controller_not_ready": "O ISG responde, mas ainda não reporta um modelo de controlador (ID {model_id}). Pode ainda estar a arrancar ou não ter ligação à bomba de calor. Tente novamente dentro de alguns minutos.",
             "link_conflict": "Outra integração já está a utilizar este dispositivo Modbus com definições de ligação incompatíveis. Reconfigure essa integração ou remova a ligação em conflito.",
             "unknown": "Erro inesperado",
             "unsupported_controller": "O ISG reporta o ID de modelo de controlador {model_id}, que esta versão da integração não suporta. Verifique se existe uma actualização da integração. Se o modelo continuar sem suporte, comunique este ID de modelo no issue tracker do projecto."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "Equipamento já se encontra configurado.",
             "cannot_connect": "Não foi possível ligar ao dispositivo. Por favor verifique o host e a porta.",
+            "controller_not_ready": "O ISG responde, mas ainda não reporta um modelo de controlador (ID {model_id}). Pode ainda estar a arrancar ou não ter ligação à bomba de calor. Tente novamente dentro de alguns minutos.",
             "link_conflict": "Outra integração já está a utilizar este dispositivo Modbus com definições de ligação incompatíveis. Reconfigure essa integração ou remova a ligação em conflito.",
             "reconfigure_successful": "Detalhes de conexão atualizados com sucesso.",
             "unknown": "Erro inesperado",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Não foi possível ler o modelo do controlador: {error}"
+        },
+        "controller_not_ready": {
+            "message": "O ISG ainda não reporta um modelo de controlador (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Modelo de controlador não suportado: {model_id}"

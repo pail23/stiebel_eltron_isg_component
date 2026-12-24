@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Impossibile connettersi al dispositivo. Controllare host e porta.",
+            "controller_not_ready": "L'ISG risponde ma non segnala ancora un modello di regolatore (ID {model_id}). Potrebbe essere ancora in fase di avvio o non essere collegato alla pompa di calore. Riprovare tra qualche minuto.",
             "link_conflict": "Un'altra integrazione sta già utilizzando questo dispositivo Modbus con impostazioni di connessione incompatibili. Riconfigurare tale integrazione o rimuovere la connessione in conflitto.",
             "unknown": "Errore imprevisto",
             "unsupported_controller": "L'ISG segnala l'ID del modello di regolatore {model_id}, che questa versione dell'integrazione non supporta. Verificare se è disponibile un aggiornamento dell'integrazione. Se il modello resta non supportato, segnalare questo ID modello nell'issue tracker del progetto."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "Il dispositivo è già configurato",
             "cannot_connect": "Impossibile connettersi al dispositivo. Controllare host e porta.",
+            "controller_not_ready": "L'ISG risponde ma non segnala ancora un modello di regolatore (ID {model_id}). Potrebbe essere ancora in fase di avvio o non essere collegato alla pompa di calore. Riprovare tra qualche minuto.",
             "link_conflict": "Un'altra integrazione sta già utilizzando questo dispositivo Modbus con impostazioni di connessione incompatibili. Riconfigurare tale integrazione o rimuovere la connessione in conflitto.",
             "reconfigure_successful": "Dettagli di connessione aggiornati correttamente.",
             "unknown": "Errore imprevisto",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Impossibile leggere il modello del regolatore: {error}"
+        },
+        "controller_not_ready": {
+            "message": "L'ISG non segnala ancora un modello di regolatore (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Modello di regolatore non supportato: {model_id}"

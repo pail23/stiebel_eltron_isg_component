@@ -7,6 +7,11 @@ DEFAULT_SCAN_INTERVAL = 30
 DEFAULT_PORT = 502
 UNIT_ID = 1
 
+# Values of the controller id register that name no model: 0 and the ISG's
+# marker for an unavailable value. The ISG may answer Modbus before it knows the
+# heat pump, so these mean "try again", not "unsupported controller".
+CONTROLLER_IDS_NOT_READY = frozenset({0, 0x8000})
+
 ACTUAL_TEMPERATURE = "actual_temperature"
 TARGET_TEMPERATURE = "target_temperature"
 ACTUAL_TEMPERATURE_FEK = "actual_temperature_fek"
