@@ -1,5 +1,6 @@
 """Test the STIEBEL ELTRON config flow."""
 
+import asyncio
 import socket
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -747,6 +748,12 @@ def _resolved(ip: str) -> list[tuple]:
     return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 0))]
 
 
+async def _never_resolved(*args: Any, **kwargs: Any) -> list[tuple]:
+    """Stand in for a name server that does not answer."""
+    await asyncio.Event().wait()
+    return []
+
+
 async def test_dhcp_recognizes_an_entry_configured_by_host_name(
     hass: HomeAssistant,
 ) -> None:
@@ -795,18 +802,19 @@ async def test_dhcp_leaves_a_host_name_with_several_addresses_alone(
     assert config_entry.unique_id is None
 
 
+@pytest.mark.parametrize("host", [DHCP_DISCOVERY.ip, "servicewelt"])
 async def test_dhcp_sees_an_entry_added_during_the_name_lookup(
-    hass: HomeAssistant,
+    hass: HomeAssistant, host: str
 ) -> None:
     """An entry created while another host name is resolved still counts."""
     MockConfigEntry(
         domain=DOMAIN, data={CONF_HOST: "other-isg", CONF_PORT: 502}
     ).add_to_hass(hass)
-    added = MockConfigEntry(
-        domain=DOMAIN, data={CONF_HOST: DHCP_DISCOVERY.ip, CONF_PORT: 502}
-    )
+    added = MockConfigEntry(domain=DOMAIN, data={CONF_HOST: host, CONF_PORT: 502})
 
-    async def resolve(*args: Any, **kwargs: Any) -> list[tuple]:
+    async def resolve(name: str, *args: Any, **kwargs: Any) -> list[tuple]:
+        if name == "servicewelt":
+            return _resolved(DHCP_DISCOVERY.ip)
         added.add_to_hass(hass)
         return _resolved("1.1.1.9")
 
@@ -825,7 +833,7 @@ async def test_dhcp_sees_an_entry_added_during_the_name_lookup(
     [
         pytest.param({"return_value": _resolved("1.1.1.9")}, id="other_address"),
         pytest.param({"side_effect": socket.gaierror}, id="unknown_name"),
-        pytest.param({"side_effect": TimeoutError}, id="timeout"),
+        pytest.param({"side_effect": _never_resolved}, id="timeout"),
         pytest.param({"side_effect": UnicodeError}, id="invalid_name"),
     ],
 )
@@ -838,7 +846,10 @@ async def test_dhcp_offers_an_isg_no_host_name_points_to(
     )
     config_entry.add_to_hass(hass)
 
-    with _patch_resolver(hass, **resolver):
+    with (
+        _patch_resolver(hass, **resolver),
+        patch("custom_components.stiebel_eltron_isg.config_flow.RESOLVE_TIMEOUT", 0.01),
+    ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
         )
