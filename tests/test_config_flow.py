@@ -756,8 +756,10 @@ async def test_dhcp_recognizes_an_entry_configured_by_host_name(
     )
     config_entry.add_to_hass(hass)
 
-    for ip in (DHCP_DISCOVERY.ip, "1.1.1.3"):
-        with _patch_resolver(hass, return_value=_resolved(DHCP_DISCOVERY.ip)):
+    for ip, lookups in ((DHCP_DISCOVERY.ip, 1), ("1.1.1.3", 0)):
+        with _patch_resolver(
+            hass, return_value=_resolved(DHCP_DISCOVERY.ip)
+        ) as resolver:
             result = await hass.config_entries.flow.async_init(
                 DOMAIN,
                 context={"source": SOURCE_DHCP},
@@ -769,6 +771,53 @@ async def test_dhcp_recognizes_an_entry_configured_by_host_name(
         assert result["reason"] == "already_configured"
         assert config_entry.unique_id == "00:00:00:00:00:01"
         assert config_entry.data[CONF_HOST] == "servicewelt.fritz.box"
+        assert resolver.await_count == lookups
+
+
+async def test_dhcp_leaves_a_host_name_with_several_addresses_alone(
+    hass: HomeAssistant,
+) -> None:
+    """The MAC is not adopted when the entry may use another ISG."""
+    config_entry = MockConfigEntry(
+        domain=DOMAIN, data={CONF_HOST: "servicewelt", CONF_PORT: 502}
+    )
+    config_entry.add_to_hass(hass)
+
+    with _patch_resolver(
+        hass, return_value=_resolved("1.1.1.1") + _resolved(DHCP_DISCOVERY.ip)
+    ):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+        )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert config_entry.unique_id is None
+
+
+async def test_dhcp_sees_an_entry_added_during_the_name_lookup(
+    hass: HomeAssistant,
+) -> None:
+    """An entry created while another host name is resolved still counts."""
+    MockConfigEntry(
+        domain=DOMAIN, data={CONF_HOST: "other-isg", CONF_PORT: 502}
+    ).add_to_hass(hass)
+    added = MockConfigEntry(
+        domain=DOMAIN, data={CONF_HOST: DHCP_DISCOVERY.ip, CONF_PORT: 502}
+    )
+
+    async def resolve(*args: Any, **kwargs: Any) -> list[tuple]:
+        added.add_to_hass(hass)
+        return _resolved("1.1.1.9")
+
+    with _patch_resolver(hass, side_effect=resolve):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+        )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert added.unique_id == "00:00:00:00:00:01"
 
 
 @pytest.mark.parametrize(
@@ -776,6 +825,7 @@ async def test_dhcp_recognizes_an_entry_configured_by_host_name(
     [
         pytest.param({"return_value": _resolved("1.1.1.9")}, id="other_address"),
         pytest.param({"side_effect": socket.gaierror}, id="unknown_name"),
+        pytest.param({"side_effect": TimeoutError}, id="timeout"),
         pytest.param({"side_effect": UnicodeError}, id="invalid_name"),
     ],
 )
@@ -819,22 +869,12 @@ async def test_discovery_confirm_aborts_when_added_manually_meanwhile(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert hass.config_entries.async_entries(DOMAIN) == [manual["result"]]
-    assert manual["result"].unique_id == "00:00:00:00:00:01"
+    # The open discovery may be outdated, so its MAC is not adopted.
+    assert manual["result"].unique_id is None
 
 
-@pytest.mark.parametrize(
-    ("user_input", "expected_unique_id"),
-    [
-        pytest.param(RECONFIGURE_INPUT, None, id="other_host"),
-        pytest.param(
-            {CONF_HOST: "1.1.1.1", CONF_PORT: 503}, "00:00:00:00:00:01", id="other_port"
-        ),
-    ],
-)
-async def test_reconfigure_drops_the_mac_of_the_previous_host(
-    hass: HomeAssistant, user_input: dict[str, Any], expected_unique_id: str | None
-) -> None:
-    """DHCP discovery of the previous ISG must not move the entry back."""
+async def test_reconfigure_to_another_host_drops_the_mac(hass: HomeAssistant) -> None:
+    """DHCP offers the previous ISG again instead of moving the entry back."""
     config_entry = MockConfigEntry(
         domain=DOMAIN, data=USER_INPUT, unique_id="00:00:00:00:00:01"
     )
@@ -843,12 +883,11 @@ async def test_reconfigure_drops_the_mac_of_the_previous_host(
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={"source": SOURCE_RECONFIGURE, "entry_id": config_entry.entry_id},
-        data=user_input,
+        data=RECONFIGURE_INPUT,
     )
     await hass.async_block_till_done()
-
     assert result["reason"] == "reconfigure_successful"
-    assert config_entry.unique_id == expected_unique_id
+    assert config_entry.unique_id is None
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
@@ -857,7 +896,60 @@ async def test_reconfigure_drops_the_mac_of_the_previous_host(
             ip="1.1.1.1", hostname="servicewelt", macaddress="000000000001"
         ),
     )
-    assert config_entry.data[CONF_HOST] == user_input[CONF_HOST]
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "discovery_confirm"
+    assert config_entry.data[CONF_HOST] == RECONFIGURE_INPUT[CONF_HOST]
+
+
+async def test_reconfigure_of_the_port_keeps_tracking_the_isg(
+    hass: HomeAssistant,
+) -> None:
+    """The MAC stays when only the port changes."""
+    config_entry = MockConfigEntry(
+        domain=DOMAIN, data=USER_INPUT, unique_id="00:00:00:00:00:01"
+    )
+    config_entry.add_to_hass(hass)
+
+    await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_RECONFIGURE, "entry_id": config_entry.entry_id},
+        data={**USER_INPUT, CONF_PORT: 503},
+    )
+    await hass.async_block_till_done()
+    assert config_entry.unique_id == "00:00:00:00:00:01"
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert config_entry.data == {CONF_HOST: DHCP_DISCOVERY.ip, CONF_PORT: 503}
+
+
+@pytest.mark.parametrize("source", [SOURCE_USER, SOURCE_RECONFIGURE])
+async def test_host_configured_by_another_flow_during_the_check(
+    hass: HomeAssistant, mock_get_controller_model: MagicMock, source: str
+) -> None:
+    """An entry created while the controller is checked is not duplicated."""
+    config_entry = MockConfigEntry(domain=DOMAIN, data=USER_INPUT)
+    config_entry.add_to_hass(hass)
+    context = {"source": source}
+    if source == SOURCE_RECONFIGURE:
+        context["entry_id"] = config_entry.entry_id
+
+    async def check(*args: Any) -> ControllerModel:
+        MockConfigEntry(domain=DOMAIN, data=RECONFIGURE_INPUT).add_to_hass(hass)
+        return ControllerModel.WPM_3
+
+    mock_get_controller_model.side_effect = check
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context=context, data=RECONFIGURE_INPUT
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 2
+    assert config_entry.data == USER_INPUT
 
 
 async def test_user_flow_host_name_duplicate_ignores_case(hass: HomeAssistant) -> None:
