@@ -18,7 +18,7 @@ from homeassistant.components.climate.const import (
 )
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pystiebeleltron import ControllerModel
 
@@ -40,6 +40,14 @@ CLIMATE_HK_5 = "climate_hk_5"
 
 ECO_MODE = 4
 MANUAL_MODE = 14
+
+# SG Ready start-up recommendation: the controller heats the circuits to their SG
+# Ready load temperatures instead of the comfort or eco temperature.
+SG_READY_START_RECOMMENDATION = 3
+# SG Ready maximum operation: the controller ignores the load temperatures and sets
+# the room targets to their maximum; only the maximum flow temperature of a
+# circuit limits it.
+SG_READY_MAXIMUM_OPERATION = 4
 
 WPM_TO_HA_HVAC = {
     1: HVACMode.AUTO,
@@ -129,6 +137,13 @@ class StiebelEltronClimateEntityDescription(ClimateEntityDescription):
     write_component: str = "system_parameters"
     eco_target_temp_write_field: str | None = None
     comfort_target_temp_write_field: str | None = None
+    # The room target the controller reports for the circuit. In SG Ready states
+    # 3 and 4 it is the target in force, and none of the settable values is.
+    # Circuits without it do not follow SG Ready.
+    sg_ready_room_target_register: ValueAccessor | None = None
+    # The circuit's SG Ready load temperatures, the first readable one applies.
+    # In state 3 they stand in for a room target the controller does not report.
+    sg_ready_load_temp_registers: tuple[ValueAccessor, ...] = ()
 
 
 def _circuit(
@@ -209,18 +224,52 @@ WPM_3I_CLIMATE_TYPES = [
     ),
 ]
 
+
+def _load_temperature(field: str) -> ValueAccessor:
+    """Return the accessor of an SG Ready load temperature field."""
+    return lambda api: getattr(api.extended_energy_management_settings, field)
+
+
+def _sg_ready_room_circuit(
+    circuit: int,
+    key: str,
+    load_temperature_fields: tuple[str, ...],
+    **kwargs: Any,
+) -> StiebelEltronClimateEntityDescription:
+    """Describe a WPM heating circuit that follows the SG Ready targets.
+
+    ``load_temperature_fields`` are the circuit's SG Ready load temperatures,
+    the first readable one applies.
+    """
+    index = circuit - 1
+    return _room_circuit(
+        circuit,
+        key,
+        sg_ready_room_target_register=lambda api: (
+            api.system_values.room_temperatures[index].set_temperature
+        ),
+        sg_ready_load_temp_registers=tuple(
+            _load_temperature(field) for field in load_temperature_fields
+        ),
+        **kwargs,
+    )
+
+
 WPM_CLIMATE_TYPES = [
-    _room_circuit(
+    _sg_ready_room_circuit(
         1,
         CLIMATE_HK_1,
+        ("load_temperature_hc1_2", "load_temperature_hc1"),
         humidity=(lambda api: api.system_values.relative_humidity,),
         temperature=(
             lambda api: api.system_values.actual_temperature_fe7,
             lambda api: api.system_values.actual_temperature_fek,
         ),
     ),
-    _room_circuit(2, CLIMATE_HK_2),
-    _room_circuit(3, CLIMATE_HK_3),
+    _sg_ready_room_circuit(
+        2, CLIMATE_HK_2, ("load_temperature_hc2_2", "load_temperature_hc2")
+    ),
+    _sg_ready_room_circuit(3, CLIMATE_HK_3, ("load_temperature_hc3",)),
 ]
 
 # Heating circuits 4 and 5 need the WPE extension module. Only WPMsystem
@@ -228,8 +277,18 @@ WPM_CLIMATE_TYPES = [
 # sensors.
 WPMSYSTEM_CLIMATE_TYPES = [
     *WPM_CLIMATE_TYPES,
-    _room_circuit(4, CLIMATE_HK_4, entity_registry_enabled_default=False),
-    _room_circuit(5, CLIMATE_HK_5, entity_registry_enabled_default=False),
+    _sg_ready_room_circuit(
+        4,
+        CLIMATE_HK_4,
+        ("load_temperature_hc4",),
+        entity_registry_enabled_default=False,
+    ),
+    _sg_ready_room_circuit(
+        5,
+        CLIMATE_HK_5,
+        ("load_temperature_hc5",),
+        entity_registry_enabled_default=False,
+    ),
 ]
 
 
@@ -293,6 +352,8 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
     _mode_by_hvac: dict[HVACMode, int]
     _preset_by_mode: dict[int, str]
     _mode_by_preset: dict[str, int]
+    sg_ready_room_target_register: ValueAccessor | None = None
+    sg_ready_load_temp_registers: tuple[ValueAccessor, ...] = ()
     # The raw modes in which the heat pump heats the rooms to a setpoint.
     _running_modes: frozenset[int]
     _attr_supported_features = _BASE_FEATURES
@@ -320,6 +381,8 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         self.comfort_target_temp_write_field = (
             description.comfort_target_temp_write_field
         )
+        self.sg_ready_room_target_register = description.sg_ready_room_target_register
+        self.sg_ready_load_temp_registers = description.sg_ready_load_temp_registers
 
     @property
     def available(self) -> bool:
@@ -340,7 +403,10 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
                     self.eco_target_temp_register,
                 )
             )
-        return self.native_target_temperature is not None
+        # The SG Ready target is left out: a circuit that does not exist reads
+        # its setpoints as unavailable, while state 4 would still give it the
+        # maximum as target.
+        return self._program_target_temperature is not None
 
     @property
     def operation_mode(self) -> int | None:
@@ -393,6 +459,49 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         return zero
 
     @property
+    def _sg_ready_state(self) -> int | None:
+        """Return SG Ready state 3 or 4 while it sets this circuit's target.
+
+        Only in the modes that heat the rooms to a setpoint; in standby, hot
+        water operation or an unknown mode the circuit keeps its usual target.
+        """
+        if self.sg_ready_room_target_register is None:
+            return None
+        if self.operation_mode not in self._running_modes:
+            return None
+        state = self._read_accessor(
+            lambda api: api.energy_system_information.sg_ready_operating_state
+        )
+        if state not in (SG_READY_START_RECOMMENDATION, SG_READY_MAXIMUM_OPERATION):
+            return None
+        return int(state)
+
+    @property
+    def _sg_ready_target(self) -> float | int | None:
+        """Return the room target SG Ready sets, or None outside states 3 and 4.
+
+        The room target the controller reports is the one in force. Where the
+        controller reports none (HC 1 on some WPMs), state 3 takes the load
+        temperature, capped at the maximum room target as the controller caps
+        it, and state 4 that maximum. Without a readable load temperature in
+        state 3 the target stays the program target, as before SG Ready
+        support.
+        """
+        state = self._sg_ready_state
+        if state is None or self.sg_ready_room_target_register is None:
+            return None
+        reported = self._read_accessor(self.sg_ready_room_target_register)
+        if reported is not None:
+            return reported
+        if state == SG_READY_MAXIMUM_OPERATION:
+            return self.max_temp
+        for accessor in self.sg_ready_load_temp_registers:
+            load = self._read_accessor(accessor)
+            if load is not None:
+                return min(load, self.max_temp)
+        return None
+
+    @property
     def _target_temp_write_field(self) -> str | None:
         """Return the field the current operating mode takes its target from.
 
@@ -409,6 +518,17 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
     @property
     def native_target_temperature(self) -> float | None:
         """Return the temperature we try to reach.
+
+        In SG Ready states 3 and 4 that is the target SG Ready sets, otherwise
+        the program target.
+        """
+        if (sg_ready := self._sg_ready_target) is not None:
+            return sg_ready
+        return self._program_target_temperature
+
+    @property
+    def _program_target_temperature(self) -> float | None:
+        """Return the comfort or eco target of the operating mode.
 
         A written target only holds for the field it was written to. Once the
         operating mode makes the other field the target, it no longer applies,
@@ -432,6 +552,13 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         temperature goes to the setpoint this entity shows for that mode, not
         to the one of the mode left. Only eco has a setpoint of its own; every
         other mode, LWZ manual operation included, uses the comfort setpoint.
+
+        In SG Ready states 3 and 4 a change is refused: none of the setpoints is
+        the target then, and a change made without knowing the state (an
+        automation, a schedule) must not end up somewhere else. The SG Ready
+        load temperatures have number entities of their own. The state is
+        checked under the write lock, after the mode write, so a state or mode
+        change while the call waits for the lock is taken into account.
         """
         value = kwargs[ATTR_TEMPERATURE]
         hvac_mode = kwargs.get(ATTR_HVAC_MODE)
@@ -439,6 +566,15 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
             if hvac_mode is not None:
                 await self._write_operating_mode_locked(
                     self._mode_by_hvac.get(hvac_mode)
+                )
+            if (state := self._sg_ready_state) is not None:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key=(
+                        "sg_ready_maximum_operation"
+                        if state == SG_READY_MAXIMUM_OPERATION
+                        else "sg_ready_start_recommendation"
+                    ),
                 )
             # The field depends on the mode, which another entity may be
             # writing right now, so it is chosen under the same lock.

@@ -67,6 +67,12 @@
         "write_failed": {
             "message": "The setting {field} could not be written because communication with the heat pump failed."
         },
+        "sg_ready_start_recommendation": {
+            "message": "The target temperature cannot be changed during SG Ready start-up recommendation (state 3): the heat pump then heats to the SG Ready load temperature, which has its own setting."
+        },
+        "sg_ready_maximum_operation": {
+            "message": "The target temperature cannot be changed during SG Ready maximum operation (state 4): the heat pump then heats up to the maximum flow temperature of the heating circuit."
+        },
         "operating_mode_unknown": {
             "message": "This setting cannot be changed while the operating mode of the heat pump is unknown."
         }
