@@ -144,6 +144,7 @@ def _circuit(
 
     The range is the one of the WPM controllers unless stated otherwise.
     """
+    options: dict[str, Any] = {"min_temp": 5, "max_temp": 30} | kwargs
     return StiebelEltronClimateEntityDescription(
         key=key,
         translation_key=key,
@@ -155,7 +156,7 @@ def _circuit(
         ),
         eco_target_temp_write_field=eco_field,
         comfort_target_temp_write_field=comfort_field,
-        **{"min_temp": 5, "max_temp": 30} | kwargs,
+        **options,
     )
 
 
