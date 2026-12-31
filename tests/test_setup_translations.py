@@ -45,6 +45,13 @@ from custom_components.stiebel_eltron_isg.const import DOMAIN
             ConfigEntryState.SETUP_ERROR,
         ),
         (
+            "get_controller_model",
+            UnknownControllerModelError(0x8000),
+            "controller_not_ready",
+            {"model_id": "32768"},
+            ConfigEntryState.SETUP_RETRY,
+        ),
+        (
             "update",
             ModbusError("read timeout"),
             "initial_read_failed",
@@ -105,6 +112,7 @@ async def test_setup_messages_resolve_through_home_assistant(hass, language):
     for key, values in {
         "modbus_setup_failed": {"error": "link conflict"},
         "controller_read_failed": {"error": "timeout"},
+        "controller_not_ready": {"model_id": "32768"},
         "unsupported_controller": {"model_id": "165"},
         "initial_read_failed": {"error": "read timeout"},
     }.items():
@@ -124,6 +132,7 @@ def test_all_setup_translation_resources_have_matching_placeholders():
         for key in (
             "modbus_setup_failed",
             "controller_read_failed",
+            "controller_not_ready",
             "unsupported_controller",
             "initial_read_failed",
         ):
@@ -133,5 +142,7 @@ def test_all_setup_translation_resources_have_matching_placeholders():
                 if field
             }
             assert fields == (
-                {"model_id"} if key == "unsupported_controller" else {"error"}
+                {"model_id"}
+                if key in {"controller_not_ready", "unsupported_controller"}
+                else {"error"}
             ), path

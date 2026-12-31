@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Impossible de se connecter au périphérique. Veuillez vérifier l'hôte et le port.",
+            "controller_not_ready": "L'ISG répond mais ne signale pas encore de modèle de régulateur (ID {model_id}). Il est peut-être encore en cours de démarrage ou sans connexion avec la pompe à chaleur. Réessayez dans quelques minutes.",
             "link_conflict": "Une autre intégration utilise déjà cet appareil Modbus avec des paramètres de connexion incompatibles. Reconfigurez cette intégration ou supprimez la connexion en conflit.",
             "unknown": "Erreur inattendue",
             "unsupported_controller": "L'ISG signale l'ID de modèle de régulateur {model_id}, que cette version de l'intégration ne prend pas en charge. Vérifiez si une mise à jour de l'intégration est disponible. Si le modèle reste non pris en charge, signalez cet ID de modèle dans le suivi des tickets du projet."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "Périphérique déjà configuré",
             "cannot_connect": "Impossible de se connecter au périphérique. Veuillez vérifier l'hôte et le port.",
+            "controller_not_ready": "L'ISG répond mais ne signale pas encore de modèle de régulateur (ID {model_id}). Il est peut-être encore en cours de démarrage ou sans connexion avec la pompe à chaleur. Réessayez dans quelques minutes.",
             "link_conflict": "Une autre intégration utilise déjà cet appareil Modbus avec des paramètres de connexion incompatibles. Reconfigurez cette intégration ou supprimez la connexion en conflit.",
             "reconfigure_successful": "Les détails de connexion ont été mis à jour avec succès.",
             "unknown": "Erreur inattendue",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Impossible de lire le modèle du régulateur : {error}"
+        },
+        "controller_not_ready": {
+            "message": "L'ISG ne signale pas encore de modèle de régulateur (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Modèle de régulateur non pris en charge : {model_id}"

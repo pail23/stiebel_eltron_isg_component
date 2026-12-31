@@ -21,7 +21,7 @@ from pystiebeleltron import (
     get_controller_model,
 )
 
-from .const import DEFAULT_PORT, DOMAIN, UNIT_ID
+from .const import CONTROLLER_IDS_NOT_READY, DEFAULT_PORT, DOMAIN, UNIT_ID
 from .coordinator import (
     CONTROLLER_FAMILIES,
     StiebelEltronConfigEntry,
@@ -111,6 +111,12 @@ async def async_setup_entry(
             translation_placeholders={"error": str(exception)},
         ) from exception
     except UnknownControllerModelError as exception:
+        if exception.model_id in CONTROLLER_IDS_NOT_READY:
+            raise ConfigEntryNotReady(
+                translation_domain=DOMAIN,
+                translation_key="controller_not_ready",
+                translation_placeholders={"model_id": str(exception.model_id)},
+            ) from exception
         # An unrecognised controller id is a permanent condition, not a
         # transient modbus glitch: fail cleanly instead of retrying forever.
         # Adding support requires a pystiebeleltron update, which reloads the

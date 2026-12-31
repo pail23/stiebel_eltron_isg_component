@@ -363,6 +363,69 @@ async def test_reconfigure_flow_errors(
     await hass.async_block_till_done()
 
 
+@pytest.mark.parametrize("model_id", [0, 0x8000])
+async def test_form_reports_a_controller_that_is_not_ready(
+    hass: HomeAssistant,
+    mock_get_controller_model: MagicMock,
+    model_id: int,
+) -> None:
+    """An ISG that does not know its heat pump yet is not an unsupported model."""
+    mock_get_controller_model.side_effect = UnknownControllerModelError(model_id)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}, data=USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "controller_not_ready"}
+    assert result["description_placeholders"] == {"model_id": str(model_id)}
+    assert_suggested_values(result, USER_INPUT)
+
+    mock_get_controller_model.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_reconfigure_reports_a_controller_that_is_not_ready(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_get_controller_model: MagicMock,
+) -> None:
+    """Reconfiguring to an ISG that is not ready keeps the stored address."""
+    original_data = dict(mock_config_entry.data)
+    mock_config_entry.add_to_hass(hass)
+    mock_get_controller_model.side_effect = UnknownControllerModelError(0x8000)
+
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], RECONFIGURE_INPUT
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "controller_not_ready"}
+    assert result["description_placeholders"] == {"model_id": "32768"}
+    assert dict(mock_config_entry.data) == original_data
+
+
+async def test_dhcp_aborts_for_a_controller_that_is_not_ready(
+    hass: HomeAssistant,
+    mock_get_controller_model: MagicMock,
+) -> None:
+    """DHCP discovery does not offer an ISG that is not ready."""
+    mock_get_controller_model.side_effect = UnknownControllerModelError(0x8000)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "controller_not_ready"
+    assert result["description_placeholders"] == {"model_id": "32768"}
+
+
 async def test_reconfigure_reports_unsupported_controller(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,

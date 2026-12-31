@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Nelze se připojit k zařízení. Zkontrolujte prosím host a port.",
+            "controller_not_ready": "ISG odpovídá, ale zatím nehlásí model regulátoru (ID {model_id}). Možná se ještě spouští nebo nemá spojení s tepelným čerpadlem. Zkuste to znovu za několik minut.",
             "link_conflict": "Jiná integrace již používá toto zařízení Modbus s nekompatibilním nastavením připojení. Změňte konfiguraci uvedené integrace nebo odstraňte konfliktní připojení.",
             "unknown": "Neočekávaná chyba",
             "unsupported_controller": "ISG hlásí ID modelu regulátoru {model_id}, které tato verze integrace nepodporuje. Zkontrolujte, zda je k dispozici aktualizace integrace. Pokud model zůstane nepodporovaný, nahlaste toto ID modelu v issue trackeru projektu."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "Zařízení je už nakonfigurované.",
             "cannot_connect": "Nelze se připojit k zařízení. Zkontrolujte prosím host a port.",
+            "controller_not_ready": "ISG odpovídá, ale zatím nehlásí model regulátoru (ID {model_id}). Možná se ještě spouští nebo nemá spojení s tepelným čerpadlem. Zkuste to znovu za několik minut.",
             "link_conflict": "Jiná integrace již používá toto zařízení Modbus s nekompatibilním nastavením připojení. Změňte konfiguraci uvedené integrace nebo odstraňte konfliktní připojení.",
             "reconfigure_successful": "Připojovací údaje byly úspěšně aktualizovány.",
             "unknown": "Neočekávaná chyba",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Nepodařilo se přečíst model regulátoru: {error}"
+        },
+        "controller_not_ready": {
+            "message": "ISG zatím nehlásí model regulátoru (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Nepodporovaný model regulátoru: {model_id}"

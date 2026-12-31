@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Cannot connect to the device. Please check the host and port.",
+            "controller_not_ready": "The ISG answers but does not report a controller model yet (ID {model_id}). It may still be starting or have no connection to the heat pump. Try again in a few minutes.",
             "link_conflict": "Another integration is already using this Modbus device with incompatible connection settings. Reconfigure that integration or remove the conflicting connection.",
             "unknown": "Unexpected error",
             "unsupported_controller": "The ISG reports controller model ID {model_id}, which this version of the integration does not support. Check for an integration update. If the model remains unsupported, report this model ID in the project issue tracker."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "The device is already configured.",
             "cannot_connect": "Cannot connect to the device. Please check the host and port.",
+            "controller_not_ready": "The ISG answers but does not report a controller model yet (ID {model_id}). It may still be starting or have no connection to the heat pump. Try again in a few minutes.",
             "link_conflict": "Another integration is already using this Modbus device with incompatible connection settings. Reconfigure that integration or remove the conflicting connection.",
             "reconfigure_successful": "Connection details updated successfully.",
             "unknown": "Unexpected error",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Could not read the controller model: {error}"
+        },
+        "controller_not_ready": {
+            "message": "The ISG does not report a controller model yet (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Unsupported controller model: {model_id}"

@@ -29,6 +29,7 @@
         },
         "error": {
             "cannot_connect": "Verbindung zum Gerät nicht möglich. Bitte überprüfen Sie Host und Port.",
+            "controller_not_ready": "Das ISG antwortet, meldet aber noch kein Reglermodell (ID {model_id}). Möglicherweise startet es noch oder hat keine Verbindung zur Wärmepumpe. Versuchen Sie es in einigen Minuten erneut.",
             "link_conflict": "Eine andere Integration verwendet dieses Modbus-Gerät bereits mit inkompatiblen Verbindungseinstellungen. Konfigurieren Sie die andere Integration neu oder entfernen Sie die kollidierende Verbindung.",
             "unknown": "Unerwarteter Fehler",
             "unsupported_controller": "Das ISG meldet die Reglermodell-ID {model_id}, die diese Version der Integration nicht unterstützt. Prüfen Sie, ob ein Update der Integration verfügbar ist. Wird das Modell weiterhin nicht unterstützt, melden Sie diese Modell-ID im Issue-Tracker des Projekts."
@@ -36,6 +37,7 @@
         "abort": {
             "already_configured": "Das Gerät ist bereits konfiguriert.",
             "cannot_connect": "Verbindung zum Gerät nicht möglich. Bitte überprüfen Sie Host und Port.",
+            "controller_not_ready": "Das ISG antwortet, meldet aber noch kein Reglermodell (ID {model_id}). Möglicherweise startet es noch oder hat keine Verbindung zur Wärmepumpe. Versuchen Sie es in einigen Minuten erneut.",
             "link_conflict": "Eine andere Integration verwendet dieses Modbus-Gerät bereits mit inkompatiblen Verbindungseinstellungen. Konfigurieren Sie die andere Integration neu oder entfernen Sie die kollidierende Verbindung.",
             "reconfigure_successful": "Verbindungsdaten erfolgreich aktualisiert.",
             "unknown": "Unerwarteter Fehler",
@@ -48,6 +50,9 @@
         },
         "controller_read_failed": {
             "message": "Das Reglermodell konnte nicht gelesen werden: {error}"
+        },
+        "controller_not_ready": {
+            "message": "Das ISG meldet noch kein Reglermodell (ID {model_id})"
         },
         "unsupported_controller": {
             "message": "Nicht unterstütztes Reglermodell: {model_id}"
