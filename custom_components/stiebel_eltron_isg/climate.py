@@ -450,7 +450,11 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
                     translation_key="operating_mode_unknown",
                 )
             current = self.native_target_temperature
-            if current is not None and math.isclose(current, value, abs_tol=1e-9):
+            if (
+                current is not None
+                and math.isclose(current, value, abs_tol=1e-9)
+                and not self._may_hold_another_value(field, value)
+            ):
                 return
 
             await self._write_field(field, value)
@@ -466,7 +470,10 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
 
     async def _write_operating_mode_locked(self, new_mode: int | None) -> None:
         """Write a raw operating mode; the caller holds the write lock."""
-        if new_mode is not None and self.operation_mode != new_mode:
+        if new_mode is not None and (
+            self.operation_mode != new_mode
+            or self._may_hold_another_value("operating_mode", new_mode)
+        ):
             await self._write_field("operating_mode", new_mode)
 
     @property
@@ -490,9 +497,12 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         and an unknown mode.
         """
         async with self.coordinator.write_lock:
-            if self.operation_mode in self._running_modes:
-                return
-            await self._write_operating_mode_locked(self._mode_by_hvac[HVACMode.AUTO])
+            mode = self.operation_mode
+            if mode not in self._running_modes:
+                mode = self._mode_by_hvac[HVACMode.AUTO]
+            # A running mode is only written again if a command to leave it may
+            # have reached the heat pump.
+            await self._write_operating_mode_locked(mode)
 
     @property
     def preset_mode(self) -> str | None:
@@ -516,6 +526,12 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         if pending is not None:
             return pending
         return self.coordinator.get_value(accessor)
+
+    def _may_hold_another_value(self, field: str, value: float | int) -> bool:
+        """Return whether an unconfirmed write may have left another value."""
+        return self.coordinator.may_hold_another_value(
+            self.write_component, field, value
+        )
 
     async def _write_field(self, field: str, value: float | int) -> None:
         """Write a component field reference."""
@@ -609,5 +625,7 @@ class StiebelEltronLWZClimateEntity(StiebelEltronISGClimateEntity):
                     translation_domain=DOMAIN,
                     translation_key="operating_mode_unknown",
                 )
-            if self.fan_mode != fan_mode:
+            if self.fan_mode != fan_mode or self._may_hold_another_value(
+                field, new_mode
+            ):
                 await self._write_field(field, new_mode)

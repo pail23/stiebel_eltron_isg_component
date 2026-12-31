@@ -142,7 +142,12 @@ class StiebelEltronISGSelectEntity(StiebelEltronISGEntity, SelectEntity):
             return
 
         async with self.coordinator.write_lock:
-            if self.current_option == option:
+            if (
+                self.current_option == option
+                and not self.coordinator.may_hold_another_value(
+                    self.write_component, self.write_field, key
+                )
+            ):
                 return
 
             await self.coordinator.write_component_value(
