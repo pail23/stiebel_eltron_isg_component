@@ -580,3 +580,25 @@ async def test_turn_on_writes_the_running_mode_that_was_requested() -> None:
     await climate.async_turn_on()
 
     assert coordinator.writes == [("system_parameters", "operating_mode", ECO_MODE)]
+
+
+async def test_a_value_confirmed_during_a_failing_write_stays_confirmed() -> None:
+    """The failed write must not bring back what a poll settled meanwhile."""
+    coordinator = _wpm_setup(PROGRAM_MODE)
+    climate = _wpm_climate(coordinator)
+    component = coordinator._api.system_parameters
+    await climate.async_set_preset_mode(PRESET_ECO)
+    component.operating_mode = ECO_MODE
+
+    async def poll_then_lose_the_reply(field: str, value: float) -> None:
+        await poll(coordinator)
+        raise ModbusError("no reply")
+
+    await _fail(coordinator, climate.async_turn_off(), poll_then_lose_the_reply)
+    component.operating_mode = COMFORT_MODE
+    await poll(coordinator)
+    coordinator.writes.clear()
+
+    await climate.async_turn_on()
+
+    assert coordinator.writes == [("system_parameters", "operating_mode", COMFORT_MODE)]

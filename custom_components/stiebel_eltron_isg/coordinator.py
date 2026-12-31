@@ -413,15 +413,14 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
                 translation_placeholders={"field": field},
             )
 
-        previous = self.unconfirmed_values(component, field)
-        # What the field may hold afterwards. Without a clear answer, which
-        # includes a cancelled call, both the old and the new value are possible.
-        possible = (*(v for v in previous if not _same_value(v, value)), value)
+        # Without a clear answer, which includes a cancelled call, the device may
+        # or may not have taken the value over.
+        executed: bool | None = None
         try:
             await component_obj.write(field, value)
-            possible = (value,)
+            executed = True
         except ValueError as err:
-            possible = previous
+            executed = False
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="invalid_write_value",
@@ -434,7 +433,7 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
             # Only translate the two documented read-only errors. An unrelated
             # AttributeError from inside the library is a programming error and
             # must remain visible.
-            possible = previous
+            executed = False
             if not _is_read_only_write_error(err, field):
                 raise
             _LOGGER.debug(
@@ -450,16 +449,22 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
             ) from err
         except ModbusError as err:
             if isinstance(err, _WRITE_NOT_EXECUTED):
-                possible = previous
+                executed = False
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
                 translation_placeholders={"field": field},
             ) from err
         finally:
-            if possible is not previous:
+            if executed is not False:
+                # Read after the write, since a poll that ran meanwhile can have
+                # confirmed an earlier value.
+                earlier: tuple[float | int, ...] = ()
+                if executed is None:
+                    earlier = self.unconfirmed_values(component, field)
                 self._unconfirmed_writes[(component, field)] = UnconfirmedWrites(
-                    possible, self._refresh_generation
+                    (*(v for v in earlier if not _same_value(v, value)), value),
+                    self._refresh_generation,
                 )
 
         self._pending_writes[(component, field)] = PendingWrite(
