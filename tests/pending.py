@@ -57,6 +57,7 @@ def make_coordinator(api: Any) -> StiebelEltronDataCoordinator:
     coordinator._refresh_generation = 0
     coordinator._last_successful_refresh_generation = 0
     coordinator._pending_writes = {}
+    coordinator._unconfirmed_writes = {}
     coordinator._write_lock = asyncio.Lock()
     coordinator._listeners = {}
     coordinator.last_update_success = True

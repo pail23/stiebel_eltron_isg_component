@@ -121,7 +121,9 @@ class StiebelEltronISGSwitch(StiebelEltronISGEntity, SwitchEntity):
         """
         async with self.coordinator.write_lock:
             current = self.is_on
-            if current is not None and current == bool(value):
+            if current == bool(value) and not self.coordinator.may_hold_another_value(
+                self.write_component, self.write_field, value
+            ):
                 return
 
             await self.coordinator.write_component_value(

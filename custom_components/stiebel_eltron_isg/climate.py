@@ -450,7 +450,11 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
                     translation_key="operating_mode_unknown",
                 )
             current = self.native_target_temperature
-            if current is not None and math.isclose(current, value, abs_tol=1e-9):
+            if (
+                current is not None
+                and math.isclose(current, value, abs_tol=1e-9)
+                and not self._may_hold_another_value(field, value)
+            ):
                 return
 
             await self._write_field(field, value)
@@ -466,7 +470,10 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
 
     async def _write_operating_mode_locked(self, new_mode: int | None) -> None:
         """Write a raw operating mode; the caller holds the write lock."""
-        if new_mode is not None and self.operation_mode != new_mode:
+        if new_mode is not None and (
+            self.operation_mode != new_mode
+            or self._may_hold_another_value("operating_mode", new_mode)
+        ):
             await self._write_field("operating_mode", new_mode)
 
     @property
@@ -490,9 +497,25 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         and an unknown mode.
         """
         async with self.coordinator.write_lock:
-            if self.operation_mode in self._running_modes:
+            shown = self.operation_mode
+            unconfirmed = self.coordinator.unconfirmed_values(
+                self.write_component, "operating_mode"
+            )
+            # Only a command to leave a running mode that may have reached the
+            # heat pump makes turn_on write while a running mode is shown.
+            if shown in self._running_modes and self._running_modes.issuperset(
+                unconfirmed
+            ):
                 return
-            await self._write_operating_mode_locked(self._mode_by_hvac[HVACMode.AUTO])
+            running = [
+                mode
+                for mode in (shown, *unconfirmed)
+                if mode is not None and mode in self._running_modes
+            ]
+            await self._write_field(
+                "operating_mode",
+                running[-1] if running else self._mode_by_hvac[HVACMode.AUTO],
+            )
 
     @property
     def preset_mode(self) -> str | None:
@@ -516,6 +539,12 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         if pending is not None:
             return pending
         return self.coordinator.get_value(accessor)
+
+    def _may_hold_another_value(self, field: str, value: float | int) -> bool:
+        """Return whether an unconfirmed write may have left another value."""
+        return self.coordinator.may_hold_another_value(
+            self.write_component, field, value
+        )
 
     async def _write_field(self, field: str, value: float | int) -> None:
         """Write a component field reference."""
@@ -609,5 +638,7 @@ class StiebelEltronLWZClimateEntity(StiebelEltronISGClimateEntity):
                     translation_domain=DOMAIN,
                     translation_key="operating_mode_unknown",
                 )
-            if self.fan_mode != fan_mode:
+            if self.fan_mode != fan_mode or self._may_hold_another_value(
+                field, new_mode
+            ):
                 await self._write_field(field, new_mode)

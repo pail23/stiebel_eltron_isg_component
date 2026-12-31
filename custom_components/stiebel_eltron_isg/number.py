@@ -563,7 +563,13 @@ class StiebelEltronISGNumberEntity(StiebelEltronISGEntity, NumberEntity):
 
         async with self.coordinator.write_lock:
             current = self.native_value
-            if current is not None and math.isclose(current, value, abs_tol=1e-9):
+            if (
+                current is not None
+                and math.isclose(current, value, abs_tol=1e-9)
+                and not self.coordinator.may_hold_another_value(
+                    self.write_component, self.write_field, value
+                )
+            ):
                 return
 
             await self.coordinator.write_component_value(

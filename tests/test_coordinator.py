@@ -40,6 +40,7 @@ def _coordinator(api) -> StiebelEltronDataCoordinator:
     coordinator._model = ControllerModel.WPM_3
     coordinator._refresh_generation = 0
     coordinator._pending_writes = {}
+    coordinator._unconfirmed_writes = {}
     coordinator._listeners = {}
     return coordinator
 
