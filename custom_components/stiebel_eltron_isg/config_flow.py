@@ -1,11 +1,14 @@
 """Config flow for the STIEBEL ELTRON integration."""
 
+import asyncio
 from dataclasses import dataclass
 import logging
+import re
+import socket
 from typing import Any, override
 
 from homeassistant.components.modbus import async_get_temporary_unit
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import AbortFlow
@@ -18,6 +21,7 @@ from homeassistant.helpers.selector import (
     TextSelector,
 )
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
+from homeassistant.util.network import is_ip_address
 from modbus_connection import ModbusError, ModbusTcpParams
 import probatio
 from pystiebeleltron import (
@@ -30,6 +34,10 @@ from .const import CONTROLLER_IDS_NOT_READY, DEFAULT_PORT, DOMAIN, UNIT_ID
 from .coordinator import CONTROLLER_FAMILIES
 
 _LOGGER = logging.getLogger(__name__)
+
+RESOLVE_TIMEOUT = 5
+
+_MAC_UNIQUE_ID = re.compile(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}")
 
 STEP_USER_DATA_SCHEMA = probatio.Schema({
     probatio.Required(CONF_HOST): TextSelector(),
@@ -49,6 +57,30 @@ def _strip_host(user_input: dict[str, Any]) -> dict[str, Any]:
     end up in the entry and in the duplicate check.
     """
     return {**user_input, CONF_HOST: user_input[CONF_HOST].strip()}
+
+
+def _has_mac_unique_id(entry: ConfigEntry) -> bool:
+    """Return whether the entry is identified by the MAC address of its ISG.
+
+    Manually configured entries have no unique ID. Entries created by older
+    releases carry the host they were created with instead.
+    """
+    return entry.unique_id is not None and bool(
+        _MAC_UNIQUE_ID.fullmatch(entry.unique_id)
+    )
+
+
+async def _resolve_host(hass: HomeAssistant, host: str) -> set[str]:
+    """Return the IPv4 addresses a configured host name currently points to."""
+    try:
+        async with asyncio.timeout(RESOLVE_TIMEOUT):
+            addresses = await hass.loop.getaddrinfo(
+                host, None, family=socket.AF_INET, type=socket.SOCK_STREAM
+            )
+    except OSError, ValueError:
+        _LOGGER.debug("Cannot resolve the configured host", exc_info=True)
+        return set()
+    return {str(sockaddr[0]) for *_, sockaddr in addresses}
 
 
 @dataclass(frozen=True)
@@ -124,10 +156,40 @@ class StiebelEltronConfigFlow(ConfigFlow, domain=DOMAIN):
             if entry.entry_id == self.context.get("entry_id"):
                 continue
             if (
-                entry.data.get(CONF_HOST) == host
+                entry.data.get(CONF_HOST, "").lower() == host.lower()
                 and entry.data.get(CONF_PORT, DEFAULT_PORT) == port
             ):
                 raise AbortFlow("already_configured")
+
+    async def _async_addresses_of_entries_at(
+        self, ip: str
+    ) -> list[tuple[ConfigEntry, set[str]]]:
+        """Return the entries whose host is or resolves to the address.
+
+        Each entry comes with all addresses its host stands for.
+        """
+        resolved: dict[str, set[str]] = {}
+
+        def current_hosts() -> dict[ConfigEntry, str]:
+            return {
+                entry: host
+                for entry in self._async_current_entries(include_ignore=False)
+                if (host := entry.data.get(CONF_HOST))
+            }
+
+        # Entries may be added or changed while waiting for the resolver.
+        while pending := set(current_hosts().values()) - resolved.keys():
+            for host in pending:
+                resolved[host] = (
+                    {host}
+                    if is_ip_address(host)
+                    else await _resolve_host(self.hass, host)
+                )
+        return [
+            (entry, resolved[host])
+            for entry, host in current_hosts().items()
+            if ip in resolved[host]
+        ]
 
     @override
     async def async_step_dhcp(
@@ -135,19 +197,27 @@ class StiebelEltronConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Handle DHCP discovery."""
         mac = format_mac(discovery_info.macaddress)
-        await self.async_set_unique_id(mac)
-        self._abort_if_unique_id_configured(updates={CONF_HOST: discovery_info.ip})
+        known_entry = await self.async_set_unique_id(mac)
+        # A host name keeps pointing to the ISG, so only replace an address.
+        track_ip = known_entry is not None and is_ip_address(
+            known_entry.data.get(CONF_HOST, "")
+        )
+        self._abort_if_unique_id_configured(
+            updates={CONF_HOST: discovery_info.ip} if track_ip else None
+        )
 
-        # Manually configured entries have no unique ID. Adopt the MAC so a
-        # later IP change is tracked instead of creating a second entry.
-        host_matches = [
-            entry
-            for entry in self._async_current_entries(include_ignore=False)
-            if entry.data.get(CONF_HOST) == discovery_info.ip
-        ]
-        if len(host_matches) == 1 and host_matches[0].unique_id is None:
-            self.hass.config_entries.async_update_entry(host_matches[0], unique_id=mac)
-        self._async_abort_entries_match({CONF_HOST: discovery_info.ip})
+        # An entry that is not identified by a MAC yet adopts it, so a later IP
+        # change is tracked instead of creating a second entry. Leave it alone
+        # when it is unclear which ISG the entry uses.
+        if matches := await self._async_addresses_of_entries_at(discovery_info.ip):
+            entry, addresses = matches[0]
+            if (
+                len(matches) == 1
+                and len(addresses) == 1
+                and not _has_mac_unique_id(entry)
+            ):
+                self.hass.config_entries.async_update_entry(entry, unique_id=mac)
+            return self.async_abort(reason="already_configured")
 
         check_result = await check_controller_model(
             self.hass, discovery_info.ip, DEFAULT_PORT
@@ -167,6 +237,11 @@ class StiebelEltronConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Allow the user to confirm adding the discovered device."""
         if user_input is not None:
+            # The ISG may have been added manually while this step was open. Do
+            # not adopt the MAC here: the address may have changed hands since.
+            self._abort_if_unique_id_configured()
+            if await self._async_addresses_of_entries_at(self._discovered_host):
+                return self.async_abort(reason="already_configured")
             return self.async_create_entry(
                 title="Stiebel Eltron",
                 data={CONF_HOST: self._discovered_host, CONF_PORT: DEFAULT_PORT},
@@ -197,6 +272,10 @@ class StiebelEltronConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = check_result.error
                 description_placeholders = check_result.description_placeholders
             else:
+                # Another flow may have used the address during the check.
+                self._abort_if_host_port_configured(
+                    user_input[CONF_HOST], user_input[CONF_PORT]
+                )
                 return self.async_create_entry(title="Stiebel Eltron", data=user_input)
 
         return self.async_show_form(
@@ -228,8 +307,19 @@ class StiebelEltronConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = check_result.error
                 description_placeholders = check_result.description_placeholders
             else:
+                # Another flow may have used the address during the check.
+                self._abort_if_host_port_configured(
+                    user_input[CONF_HOST], user_input[CONF_PORT]
+                )
+                # The MAC belongs to the ISG at the previous host. Keeping it
+                # would let DHCP discovery move the entry back to that ISG.
+                same_host = (
+                    user_input[CONF_HOST].lower()
+                    == config_entry.data.get(CONF_HOST, "").lower()
+                )
                 return self.async_update_reload_and_abort(
                     config_entry,
+                    unique_id=config_entry.unique_id if same_host else None,
                     data_updates={
                         CONF_HOST: user_input[CONF_HOST],
                         CONF_PORT: user_input[CONF_PORT],
