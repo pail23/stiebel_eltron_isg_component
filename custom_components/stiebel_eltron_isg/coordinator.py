@@ -20,6 +20,12 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from modbus_connection import ModbusError, ModbusUnit
 from modbus_connection.cli_helper import field_rows, group_rows
+from modbus_connection.exceptions import (
+    ClientClosedError,
+    IllegalDataAddressError,
+    IllegalDataValueError,
+    IllegalFunctionError,
+)
 from modbus_connection.model import Component
 from pystiebeleltron import ControllerModel
 from pystiebeleltron.lwz import LwzStiebelEltronAPI
@@ -33,6 +39,15 @@ from custom_components.stiebel_eltron_isg.const import (
 )
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
+
+# Errors that prove the device did not carry out a write: it refused the request,
+# or the connection was closed before anything was sent.
+_WRITE_NOT_EXECUTED = (
+    ClientClosedError,
+    IllegalDataAddressError,
+    IllegalDataValueError,
+    IllegalFunctionError,
+)
 
 type StiebelEltronConfigEntry = ConfigEntry[StiebelEltronDataCoordinator]
 
@@ -131,6 +146,22 @@ class PendingWrite:
     refresh_generation: int
 
 
+@dataclass(frozen=True)
+class UnconfirmedWrites:
+    """The values the device may have taken over without a poll showing it."""
+
+    # In the order they were sent. More than one only after a write without a
+    # reply, which may or may not have replaced the value before it.
+    values: tuple[float | int, ...]
+    # The newest poll that had started when the last value was sent.
+    refresh_generation: int
+
+
+def _same_value(first: float, second: float) -> bool:
+    """Return whether two register values are equal apart from float noise."""
+    return isclose(first, second, abs_tol=1e-9)
+
+
 class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
     """Poll one controller and route writes to it.
 
@@ -153,7 +184,7 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
         self._refresh_generation = 0
         self._last_successful_refresh_generation = 0
         self._pending_writes: dict[tuple[str, str], PendingWrite] = {}
-        self._unconfirmed_writes: dict[tuple[str, str], PendingWrite] = {}
+        self._unconfirmed_writes: dict[tuple[str, str], UnconfirmedWrites] = {}
         self._write_lock = asyncio.Lock()
 
         super().__init__(
@@ -224,17 +255,25 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
             if pending.refresh_generation >= generation
         }
         self._unconfirmed_writes = {
-            key: write
-            for key, write in self._unconfirmed_writes.items()
-            if write.refresh_generation >= generation
-            or not self._device_reports(*key, write.value)
+            key: writes
+            for key, writes in self._unconfirmed_writes.items()
+            if writes.refresh_generation >= generation
+            or not self._device_confirms(*key, writes.values)
         }
 
-    def _device_reports(self, component: str, field: str, value: float | int) -> bool:
-        """Return whether the last poll read this value from the field."""
+    def _device_confirms(
+        self, component: str, field: str, values: tuple[float | int, ...]
+    ) -> bool:
+        """Return whether the last poll settled which value the field holds.
+
+        With several possible values it does not: the one it read can be the old
+        value, which a write sent earlier is about to replace.
+        """
         reported = getattr(getattr(self._api, component, None), field, None)
-        return isinstance(reported, (int, float)) and isclose(
-            reported, value, abs_tol=1e-9
+        return (
+            len(values) == 1
+            and isinstance(reported, (int, float))
+            and _same_value(reported, values[0])
         )
 
     @property
@@ -283,21 +322,30 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
         pending = self._pending_writes.get((component, field))
         return pending.value if pending is not None else None
 
+    def unconfirmed_values(self, component: str, field: str) -> tuple[float | int, ...]:
+        """Return the values the field may hold besides the one it shows.
+
+        The device can have carried out a write although its reply was lost, and
+        a poll shortly after a write can still read the old value. A sent value
+        counts until a poll started after it reports it, or until a later write
+        succeeds.
+        """
+        writes = self._unconfirmed_writes.get((component, field))
+        return writes.values if writes is not None else ()
+
     def may_hold_another_value(
         self, component: str, field: str, value: float | int
     ) -> bool:
         """Return whether an unconfirmed write may have left another value.
 
-        The device can have carried out a write although its reply was lost, and
-        a poll shortly after a write can still read the old value. The field
-        then shows a value the device is about to leave, and a command for that
-        value must be sent although it seems to change nothing. The last write
-        to a field counts until a poll started after it reports its value. If
-        that never happens, because the write was refused or the value clamped,
-        this costs one write that was not needed.
+        A command for ``value`` must then be sent although the field seems to
+        hold it already. If the device never took the other value over, for
+        example because it was clamped, this costs one write that was not needed.
         """
-        write = self._unconfirmed_writes.get((component, field))
-        return write is not None and not isclose(write.value, value, abs_tol=1e-9)
+        return any(
+            not _same_value(sent, value)
+            for sent in self.unconfirmed_values(component, field)
+        )
 
     def get_value(
         self,
@@ -365,11 +413,15 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
                 translation_placeholders={"field": field},
             )
 
-        sent = True
+        previous = self.unconfirmed_values(component, field)
+        # What the field may hold afterwards. Without a clear answer, which
+        # includes a cancelled call, both the old and the new value are possible.
+        possible = (*(v for v in previous if not _same_value(v, value)), value)
         try:
             await component_obj.write(field, value)
+            possible = (value,)
         except ValueError as err:
-            sent = False
+            possible = previous
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="invalid_write_value",
@@ -382,7 +434,7 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
             # Only translate the two documented read-only errors. An unrelated
             # AttributeError from inside the library is a programming error and
             # must remain visible.
-            sent = False
+            possible = previous
             if not _is_read_only_write_error(err, field):
                 raise
             _LOGGER.debug(
@@ -397,16 +449,17 @@ class StiebelEltronDataCoordinator(DataUpdateCoordinator[None]):
                 translation_placeholders={"field": field},
             ) from err
         except ModbusError as err:
+            if isinstance(err, _WRITE_NOT_EXECUTED):
+                possible = previous
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
                 translation_placeholders={"field": field},
             ) from err
         finally:
-            # Also after an error or a cancelled call: only the reply may be lost.
-            if sent:
-                self._unconfirmed_writes[(component, field)] = PendingWrite(
-                    value, self._refresh_generation
+            if possible is not previous:
+                self._unconfirmed_writes[(component, field)] = UnconfirmedWrites(
+                    possible, self._refresh_generation
                 )
 
         self._pending_writes[(component, field)] = PendingWrite(

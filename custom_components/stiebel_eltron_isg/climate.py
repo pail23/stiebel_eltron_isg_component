@@ -497,12 +497,25 @@ class StiebelEltronISGClimateEntity(StiebelEltronISGEntity, ClimateEntity):
         and an unknown mode.
         """
         async with self.coordinator.write_lock:
-            mode = self.operation_mode
-            if mode not in self._running_modes:
-                mode = self._mode_by_hvac[HVACMode.AUTO]
-            # A running mode is only written again if a command to leave it may
-            # have reached the heat pump.
-            await self._write_operating_mode_locked(mode)
+            shown = self.operation_mode
+            unconfirmed = self.coordinator.unconfirmed_values(
+                self.write_component, "operating_mode"
+            )
+            # Only a command to leave a running mode that may have reached the
+            # heat pump makes turn_on write while a running mode is shown.
+            if shown in self._running_modes and self._running_modes.issuperset(
+                unconfirmed
+            ):
+                return
+            running = [
+                mode
+                for mode in (shown, *unconfirmed)
+                if mode is not None and mode in self._running_modes
+            ]
+            await self._write_field(
+                "operating_mode",
+                running[-1] if running else self._mode_by_hvac[HVACMode.AUTO],
+            )
 
     @property
     def preset_mode(self) -> str | None:

@@ -10,9 +10,15 @@ write would change anything.
 import asyncio
 from unittest.mock import AsyncMock
 
-from homeassistant.components.climate.const import FAN_HIGH, FAN_LOW, HVACMode
+from homeassistant.components.climate.const import (
+    FAN_HIGH,
+    FAN_LOW,
+    PRESET_ECO,
+    HVACMode,
+)
 from homeassistant.exceptions import HomeAssistantError
 from modbus_connection import ModbusError
+from modbus_connection.exceptions import ClientClosedError, IllegalDataValueError
 import pytest
 
 from custom_components.stiebel_eltron_isg.climate import (
@@ -321,27 +327,23 @@ async def test_overlapping_writes_to_one_field_see_each_other() -> None:
     ]
 
 
-async def _lose_reply(coordinator, command) -> None:
-    """Run a command whose write reaches the device but gets no reply."""
-    component = coordinator._api.system_parameters
-    write = component.write
-
-    async def write_without_reply(field: str, value: float | int) -> None:
-        await write(field, value)
-        raise ModbusError("no reply")
-
-    component.write = write_without_reply
-    with pytest.raises(HomeAssistantError):
+async def _fail(
+    coordinator, command, error=None, component="system_parameters"
+) -> None:
+    """Run a command whose write fails, by default because the reply is lost."""
+    target = getattr(coordinator._api, component)
+    write = target.write
+    target.write = AsyncMock(side_effect=error or ModbusError("no reply"))
+    with pytest.raises((HomeAssistantError, asyncio.CancelledError)):
         await command
-    component.write = write
-    coordinator.writes.clear()
+    target.write = write
 
 
 async def test_turn_on_is_sent_after_a_turn_off_without_reply() -> None:
     """The heat pump may be off although the last poll still says it runs."""
     coordinator = _wpm_setup(PROGRAM_MODE)
     climate = _wpm_climate(coordinator)
-    await _lose_reply(coordinator, climate.async_turn_off())
+    await _fail(coordinator, climate.async_turn_off())
 
     assert climate.hvac_mode is HVACMode.AUTO
     await climate.async_turn_on()
@@ -356,7 +358,7 @@ async def test_turn_on_restores_the_running_mode_after_a_lost_reply() -> None:
     await climate.async_turn_on()
     assert coordinator.writes == []
 
-    await _lose_reply(coordinator, climate.async_turn_off())
+    await _fail(coordinator, climate.async_turn_off())
     await climate.async_turn_on()
 
     assert coordinator.writes == [("system_parameters", "operating_mode", COMFORT_MODE)]
@@ -370,7 +372,7 @@ async def test_a_setpoint_is_restored_after_a_write_without_reply(
     coordinator = _wpm_setup()
     climate = _wpm_climate(coordinator)
     number = _comfort_number(coordinator)
-    await _lose_reply(coordinator, climate.async_set_temperature(temperature=25.0))
+    await _fail(coordinator, climate.async_set_temperature(temperature=25.0))
 
     if through_number:
         await number.async_set_native_value(21.0)
@@ -393,7 +395,7 @@ async def test_the_mode_select_corrects_a_write_without_reply() -> None:
     select = _mode_select(coordinator)
     shown = select.current_option
     other = OPERATION_MODE_WPM_OPTIONS[ECO_MODE]
-    await _lose_reply(coordinator, select.async_select_option(other))
+    await _fail(coordinator, select.async_select_option(other))
 
     await select.async_select_option(shown)
 
@@ -404,26 +406,34 @@ async def test_a_switch_corrects_a_write_without_reply() -> None:
     """A switch whose turn-on got no reply can be turned off again."""
     writes: list[tuple] = []
     coordinator = make_coordinator(
-        FakeApi(writes, system_parameters={"sg_ready_input_1": False})
+        FakeApi(writes, energy_management_settings={"sg_ready_input_1": False})
     )
     coordinator.writes = writes
     switch = StiebelEltronISGSwitch.__new__(StiebelEltronISGSwitch)
-    switch.modbus_register = lambda api: api.system_parameters.sg_ready_input_1
-    switch.write_component = "system_parameters"
+    switch.modbus_register = lambda api: api.energy_management_settings.sg_ready_input_1
+    switch.write_component = "energy_management_settings"
     switch.write_field = "sg_ready_input_1"
     attach(coordinator, switch)
-    await _lose_reply(coordinator, switch.async_turn_on())
+    await _fail(
+        coordinator, switch.async_turn_on(), component="energy_management_settings"
+    )
 
     await switch.async_turn_off()
 
-    assert writes == [("system_parameters", "sg_ready_input_1", 0)]
+    assert writes == [("energy_management_settings", "sg_ready_input_1", 0)]
+
+    # The register is decoded to a bool, which has to confirm the written 0.
+    await poll(coordinator)
+    assert not coordinator.may_hold_another_value(
+        "energy_management_settings", "sg_ready_input_1", 1
+    )
 
 
 async def test_a_fan_stage_is_restored_after_a_write_without_reply() -> None:
     """The fan stage takes the same comparison as the setpoints."""
     climate = _lwz_climate(day_stage=3)
     coordinator = climate.coordinator
-    await _lose_reply(coordinator, climate.async_set_fan_mode(FAN_LOW))
+    await _fail(coordinator, climate.async_set_fan_mode(FAN_LOW))
 
     await climate.async_set_fan_mode(FAN_HIGH)
 
@@ -503,3 +513,70 @@ async def test_a_value_refused_locally_never_reached_the_device() -> None:
     assert not coordinator.may_hold_another_value(
         "system_parameters", "comfort_temperature_hk_1", 21.0
     )
+
+
+@pytest.mark.parametrize(
+    "error",
+    [ModbusError("no reply"), ClientClosedError("closed"), asyncio.CancelledError()],
+)
+@pytest.mark.parametrize("poll_between", [True, False])
+async def test_a_failed_correction_can_be_repeated(
+    error: BaseException, poll_between: bool
+) -> None:
+    """A second failure must not hide what the first write may have done."""
+    coordinator = _wpm_setup(COMFORT_MODE)
+    climate = _wpm_climate(coordinator)
+    await _fail(coordinator, climate.async_turn_off())
+    await _fail(coordinator, climate.async_turn_on(), error)
+    if poll_between:
+        await poll(coordinator)
+
+    await climate.async_turn_on()
+    await climate.async_turn_on()
+
+    assert coordinator.writes == [("system_parameters", "operating_mode", COMFORT_MODE)]
+
+
+async def test_a_refused_write_does_not_cause_another_one() -> None:
+    """The device answered that it did not take the value over."""
+    coordinator = _wpm_setup()
+    climate = _wpm_climate(coordinator)
+    await _fail(
+        coordinator,
+        climate.async_set_temperature(temperature=25.0),
+        IllegalDataValueError("refused"),
+    )
+
+    await climate.async_set_temperature(temperature=21.0)
+
+    assert coordinator.writes == []
+
+
+@pytest.mark.parametrize("reply_lost", [True, False])
+async def test_turn_on_keeps_a_running_mode_no_poll_reported_yet(
+    reply_lost: bool,
+) -> None:
+    """Between two running modes the heat pump is on either way."""
+    coordinator = _wpm_setup(PROGRAM_MODE)
+    climate = _wpm_climate(coordinator)
+    if reply_lost:
+        await _fail(coordinator, climate.async_set_preset_mode(PRESET_ECO))
+    else:
+        await climate.async_set_preset_mode(PRESET_ECO)
+        await poll(coordinator)
+        coordinator.writes.clear()
+
+    await climate.async_turn_on()
+
+    assert coordinator.writes == []
+
+
+async def test_turn_on_writes_the_running_mode_that_was_requested() -> None:
+    """The program must not replace eco operation chosen while standing by."""
+    coordinator = _wpm_setup(1)
+    climate = _wpm_climate(coordinator)
+    await _fail(coordinator, climate.async_set_preset_mode(PRESET_ECO))
+
+    await climate.async_turn_on()
+
+    assert coordinator.writes == [("system_parameters", "operating_mode", ECO_MODE)]
